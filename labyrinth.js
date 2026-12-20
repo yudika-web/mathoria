@@ -83,7 +83,7 @@ window.Labyrinth=(()=>{
    const type=topic===7?((run.room*3+run.seed)%7):topic;
    let current;
    do{current=makeQuestion(type,level,false)}while(q&&q.expr===current.expr&&q.answer===current.answer);
-   q=current;board=new CrystalMaze(run.room,mode,q,run.hp,notify);
+   q=current;board=new CrystalMaze(run.room,mode,q,run.hp,notify);board.gear=window.Rewards?.tier(user,2)||0;
    write('#wave','RUANG '+(run.room+1)+' / 10');write('.labyrinth .b-map',worlds[board.world]);
    $('#formula').innerHTML=q.expr.includes('?')?'Bagian berwarna? '+q.pic.match(/<div class="parts".*?<\/div>/)?.[0]:q.expr+' = ?';
    $('#bSound').innerHTML=icon(db.sound?'sound':'mute',19);
@@ -113,7 +113,7 @@ window.Labyrinth=(()=>{
    let coins=board.coins+(won?board.errors?5:10:0);
    run.gold+=coins;stats.gold+=coins;
    if(won){
-    user.stats[q.t][1]++;
+    user.stats[q.t][1]++;window.Rewards?.record(user,!board.errors);
     if(!board.errors){user.stats[q.t][0]++;run.score++}
     else run.review.push({expr:q.expr,answer:q.answer,reason:q.reason});
     run.room++;
@@ -347,6 +347,9 @@ function labArt(canvas,b,vertical,w,h,reduced,avatar){
   oval(0,22,26,9,'#12173971');c.translate(0,-bob);
   if(b.inv>0||b.shield>0){
    glow(0,0,42,'#76eeff');oval(0,0,33,34,'#3aceff2d','#92f5ff',2.6)
+  }
+  if(typeof Rewards!=='undefined'&&Rewards.draw(c,user,2,0,-4,59,66,.05*sin(t*6))){
+   if(b.got)gem(-20,13,.5,'#00e6ec');c.restore();return
   }
   let dx=vertical?Math.sign(Math.trunc(p.dir/13)):p.dir%13,dy=vertical?p.dir%13:Math.sign(Math.trunc(p.dir/13));
   for(let k of [-1,1]){

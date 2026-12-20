@@ -1,6 +1,7 @@
 'use strict';
 const $=s=>document.querySelector(s),main=$('main'),modal=$('dialog');
 const paths={
+ bag:'M4 7h16l1 14H3L4 7ZM8 10V6a4 4 0 0 1 8 0v4',
  home:'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z',
  book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
  pad:'M9 5h6q5-1 6 5l1 7q0 5-4 2l-3-3H9l-3 3q-4 3-4-2l1-7q1-6 6-5ZM6 11h4m-2-2v4m7-1h.1M18 10h.1',
@@ -22,7 +23,7 @@ let db={people:[fresh()],id:0,sound:true},current=0,ctx,session=null;
 function warn(){ $('#warning').textContent='Penyimpanan lokal tidak tersedia. Progres hanya berlaku selama halaman ini terbuka.' }
 try{let data=JSON.parse(localStorage.getItem(key));if(data?.people?.[data.id])db=data}catch{warn()}
 let user=db.people[db.id];
-function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{warn()}}
+function save(){try{localStorage.setItem(key,JSON.stringify(db));return true}catch{warn();return false}}
 function tone(notes){
  if(!db.sound)return;
  try{
@@ -34,17 +35,17 @@ function tone(notes){
  }catch{}
 }
 const stars=()=>user.stats.reduce((n,s)=>n+s[0],0);
-const labels=['Beranda','Belajar','Mini Game','Prestasi'];
+const labels=['Beranda','Belajar','Mini Game','Prestasi','Toko'];
 function header(){
  $('header').innerHTML=`<div class="wrap bar"><button class="logo" onclick="go(0)"><img src="art/hat.svg" alt="">Mathoria</button>
- <nav>${labels.map((v,i)=>`<button class="${current===i?'active':''}" onclick="go(${i})">${icon(['home','book','pad','trophy'][i])}${v}</button>`).join('')}</nav>
+ <nav>${labels.map((v,i)=>`<button class="${current===i?'active':''}" onclick="go(${i})">${icon(['home','book','pad','trophy','bag'][i])}${v}</button>`).join('')}</nav>
  <div class="tools"><button class="audio" aria-label="${db.sound?'Matikan':'Aktifkan'} suara" onclick="sound()">${icon(db.sound?'sound':'mute')}</button>
  <button class="coins" aria-label="${stars()} bintang, lihat prestasi" onclick="go(3)">${icon('star',23)}${stars()}</button>
  <button class="person" aria-label="Profil ${clean(user.name)}" onclick="profile()"><span class="avatar">${avatars[user.av]}</span><b>${clean(user.name)}</b>${icon('down',16)}</button></div></div>`
 }
 function sound(){db.sound=!db.sound;save();header();tone([640,840])}
 function popup(title,body){
- modal.innerHTML=`<button class="x" aria-label="Tutup" onclick="modal.close()">${icon('close')}</button><h2 id="dialogTitle">${title}</h2>${body}`;
+ modal.innerHTML=`<button class="x" aria-label="Tutup" onclick="modal.close()">${icon('close')}</button><h2 id="dialogTitle">${title}</h2>${window.Rewards?.loadout(games.indexOf(title))||''}${body}`;
  if(!modal.open)modal.showModal()
 }
 function profile(add=false){
@@ -101,17 +102,16 @@ function render(i){
  ${title('Pilih Topik','book','<button class="link jump" onclick="scrollToGames()">Gulir ke game '+icon('down',18)+'</button>')}${topicCards()}
  ${title('Mini Game','pad','<button class="link" onclick="go(2)">Lihat semua '+icon('right',16)+'</button>')}${gameCards()}`:
  i===1?`<h1>Pilih Topik Belajar</h1><p>Mulai dari gambar, lalu pecahkan lima soal. Kamu bisa mencoba lagi!</p>${topicCards(true)}<button class="primary mix" onclick="setup(7,-1,false)">Latihan Campuran ${icon('right',16)}</button>`:
- i===2?`<h1>Mini Game</h1><p>Pilih arena, topik, dan tingkat kesulitanmu.</p>${gameCards(true)}`:achievements();
+ i===2?`<h1>Mini Game</h1><p>Pilih arena, topik, dan tingkat kesulitanmu.</p>${gameCards(true)}${Rewards.strip()}`:i===4?Rewards.start():achievements();
 }
 function achievements(){
  let total=user.stats.reduce((n,s)=>n+s[1],0);
- let badges=[['🌱','Langkah Pertama',user.rounds>0,'Selesaikan satu ronde'],['🎯','Tepat Semua',user.perfect>0,'Raih 5 bintang dalam satu ronde'],['🕹️','Penjelajah',user.played.every(Boolean),'Selesaikan keempat mini game'],['🏆','Ahli Angka',user.stats.slice(0,7).every(s=>s[0]>=5),'Raih 5 bintang di setiap topik hitung']];
  return `<h1>Prestasi ${clean(user.name)}</h1><p>${stars()} bintang dari ${total} soal · ${user.rounds} ronde selesai</p>
- <div class="badges">${badges.map(([icon,name,ok,tip])=>`<div class="${ok?'won':''}"><span>${icon}</span><b>${name}</b><small>${ok?'Berhasil diraih!':tip}</small></div>`).join('')}</div>
- ${user.tank?'<p class="tank-record">Tank Angka · '+user.tank.wins+' kemenangan · '+user.tank.gold+' koin · Rekor '+user.tank.best+' bintang dari 10</p>':''}
- ${user.labyrinth?'<p class="tank-record">Bom Labirin · '+user.labyrinth.wins+' kemenangan · '+user.labyrinth.gold+' koin · Rekor '+user.labyrinth.best+' bintang dari 10</p>':''}
- ${user.orbit?'<p class="tank-record">Roket Bintang · '+user.orbit.wins+' kemenangan · '+user.orbit.gold+' koin · Rekor '+user.orbit.best+' bintang dari 10</p>':''}
- ${user.ocean?'<div class="o-record"><b>Pancing Pintar · '+user.ocean.wins+' kemenangan · '+user.ocean.gold+' koin · Rekor '+user.ocean.best+' bintang dari 10</b><button onclick="Ocean.collection()">Akuarium saya '+user.ocean.fish.filter(Boolean).length+' / '+FishingTrip.names.length+' '+icon('right',16)+'</button></div>':''}
+ ${Rewards.strip()}
+ ${user.tank?'<p class="tank-record">Tank Angka · '+user.tank.wins+' kemenangan · '+user.tank.gold+' koin diraih · Rekor '+user.tank.best+' bintang dari 10</p>':''}
+ ${user.labyrinth?'<p class="tank-record">Bom Labirin · '+user.labyrinth.wins+' kemenangan · '+user.labyrinth.gold+' koin diraih · Rekor '+user.labyrinth.best+' bintang dari 10</p>':''}
+ ${user.orbit?'<p class="tank-record">Roket Bintang · '+user.orbit.wins+' kemenangan · '+user.orbit.gold+' koin diraih · Rekor '+user.orbit.best+' bintang dari 10</p>':''}
+ ${user.ocean?'<div class="o-record"><b>Pancing Pintar · '+user.ocean.wins+' kemenangan · '+user.ocean.gold+' koin diraih · Rekor '+user.ocean.best+' bintang dari 10</b><button onclick="Ocean.collection()">Akuarium saya '+user.ocean.fish.filter(Boolean).length+' / '+FishingTrip.names.length+' '+icon('right',16)+'</button></div>':''}
  ${title('Hasil Belajar','trophy')}<div class="results"><p>Bintang diberikan untuk jawaban yang langsung tepat. Soal cerita dihitung di topik asalnya.</p>
  ${topics.slice(0,7).map((name,i)=>{let [n,m]=user.stats[i];return `<button onclick="setup(${i})">${name}<progress max="${m||1}" value="${n}"></progress>${icon('star',18)} ${n} / ${m} ${icon('right',16)}</button>`}).join('')}</div>`
 }
@@ -159,7 +159,7 @@ function answer(i){
    return
   }
  }
- let win=!s.tried.length;s.resolved=true;user.stats[q.t][1]++;
+ let win=!s.tried.length;s.resolved=true;user.stats[q.t][1]++;window.Rewards?.record(user,win);
  if(win){user.stats[q.t][0]++;s.score++}else{s.review.push(q)}
  if(ok)tone([523,659,784]);
  if(s.i===4){
@@ -178,7 +178,7 @@ function next(){
  if(++s.i<5)return question();
  s.done=true;window.scrollTo(0,0);tone([523,659,784,1047]);
  main.innerHTML=`<section class="quiz finish"><div class="medal">🏆</div><h1>${s.score===5?'Sempurna':'Ronde selesai'}, ${clean(user.name)}!</h1>
- <div class="bigStars">${seq(5,i=>`<span class="${i<s.score?'':'empty'}">${icon('star',44)}</span>`)}</div><p>${s.score} dari 5 soal langsung benar.</p>
+ <div class="bigStars">${seq(5,i=>`<span class="${i<s.score?'':'empty'}">${icon('star',44)}</span>`)}</div><p>${s.score} dari 5 soal langsung benar. +${25+5*s.score} XP · +${s.score*2} koin</p>
  <button class="primary" onclick="begin(session.t,session.l,session.story,session.g)">Main Lagi</button> <button class="plain" onclick="render(0)">Beranda</button>
  ${s.review.length?'<h3>Ayo pelajari kembali</h3>'+s.review.map(q=>`<details><summary>${q.prompt} → ${q.answer}</summary>${q.pic}${q.reason}</details>`).join(''):''}</section>`;
 }

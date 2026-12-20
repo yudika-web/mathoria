@@ -101,3 +101,22 @@ Tembakan roket berlangsung otomatis. Bidik kapal, ranjau, atau asteroid dengan g
 Setelah pertahanan runtuh, serangan berhenti. Hitung tanpa batas waktu untuk menembak inti. Jawaban pertama yang benar memberi satu bintang, sepuluh koin, dan pemulihan satu nyawa hingga batas maksimum sebelum misi berikutnya. Jawaban yang diperbaiki memberi lima koin. Mengalahkan bos memberi tambahan 15 koin.
 
 Simpanan lokal setiap profil memuat misi, soal, pilihan yang sudah dicoba, nyawa, koin, dan bintang. Jika keluar saat terbang, pertempuran misi aktif dimulai ulang dengan sisa nyawa. Jika keluar saat memilih jawaban, pemain langsung kembali ke soal yang sama. Saat nyawa habis, ulangi misi aktif dengan nyawa penuh. Skor matematika tidak berkurang karena tabrakan.
+
+## Toko Milo · V5.5
+
+Buka **Toko** lalu pilih **Buka peti** untuk mengambil 40 koin dan 1 kristal sekali per profil. Pilih game dan ketuk harga untuk meninjau pembelian. Setelah dikonfirmasi, barang langsung dipakai. Buka **Inventaris** untuk memasang atau melepas barang serta melihat akuarium. Satu tampilan dan satu alat dapat dipakai bersama di setiap game.
+
+- Satu soal selesai memberi 5 XP. Jawaban yang langsung tepat menambah 5 XP, 1 bintang, dan 2 koin. Setiap 100 XP menaikkan level dan memberi 1 kristal.
+- Koin dari misi keempat game masuk ke dompet yang sama. Catatan koin di Prestasi menunjukkan total yang pernah diraih di masing-masing game.
+- Dua belas lencana masing-masing memberi 1 kristal saat diklaim di **Toko → Lencana**. Kombo menghitung soal yang selesai dengan jawaban langsung tepat secara berurutan sejak V5.5.
+- Total XP dan saldo memperhitungkan bintang, jumlah soal selesai, dan koin misi yang sudah ada di profil lama. Barang, pengeluaran, serta klaim disimpan di profil yang sama. Tidak ada pembayaran uang asli.
+- Tiap game memiliki tampilan Zamrud seharga 40 koin dan Kerajaan seharga 4 kristal. Tampilan hanya mengubah gambar. Pilihan pesawat di Roket Bintang tetap menentukan kemampuan dasar.
+
+| Game | Alat | Efek per level |
+| --- | --- | --- |
+| Tank Angka | Meriam Kilat | Jeda tembak berkurang 10% dari jeda dasar |
+| Pancing Pintar | Joran Penyelamat | Tambahan 0,5 detik untuk lolos dari sengatan |
+| Bom Labirin | Sepatu Sayap | Kecepatan berlari bertambah 8% |
+| Roket Bintang | Perisai Bintang | Durasi perisai yang diaktifkan pemain bertambah 0,4 detik |
+
+Harga alat untuk level 1, 2, dan 3 berturut-turut 30, 60, dan 90 koin. Melepas alat mempertahankan level yang sudah dibeli.

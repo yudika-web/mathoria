@@ -117,7 +117,8 @@ const OrbitArt=(()=>{
     const x=px+side*size*.124,y=py+size*.33;
     ray(x,y,x,y+size*(.24+.06*Math.sin(32*t)),size*.09,'#119cfc');ray(x,y,x,y+size*.17,size*.053,'#adffff')
    }
-   sprite(c,g.ship,px,py,size,.024*Math.sin(4*t));
+   const tilt=.024*Math.sin(4*t);
+   if(typeof Rewards==='undefined'||!Rewards.draw(c,user,3,px,py,size,size*.97,tilt))sprite(c,g.ship,px,py,size,tilt);
    if(g.phase==='code'||g.phase==='finish'&&!g.explodeAt){
     const x=.5*W,y=.23*H,r=.089*S;
     for(let j=1;j<=3;j++){

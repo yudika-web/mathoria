@@ -115,7 +115,7 @@ window.Orbit=(()=>{
     for(let i=0;i<15;i++){n=makeQuestion(subject,level);if(!q||n.expr!==q.expr||n.answer!==q.answer)break}
     run.q={t:n.t,expr:n.expr,pic:n.pic,hint:n.hint,answer:n.answer,reason:n.reason,opts:n.opts}
    }
-   q=run.q;game=new Game(run,q,notify);art=OrbitArt.scene(canvas,game);
+   q=run.q;game=new Game(run,q,notify);game.gear=window.Rewards?.tier(user,3)||0;art=OrbitArt.scene(canvas,game);
    $('.codes').innerHTML=q.opts.map((v,k)=>`<button data-code="${k}" ${run.tried.includes(k)?'disabled':''}><small>${k+1}</small>${v}</button>`).join('');
    for(let b of cards.querySelectorAll('[data-code]'))b.onclick=()=>{if(!paused)game.choose(+b.dataset.code)};
    say('.opener span',({3:'Hindari tiga peluru yang menyebar',6:'Hancurkan ranjau pengejar',9:'Awas dua jalur laser sekaligus'})[run.i]||'Geser untuk membidik · Tembak otomatis');
@@ -147,7 +147,7 @@ window.Orbit=(()=>{
   }
   function reward(){
    const cleanHit=!run.tried.length,coins=(cleanHit?10:5)+(game.boss?15:0);
-   user.stats[q.t][1]++;stats.gold+=coins;run.coins+=coins;
+   user.stats[q.t][1]++;window.Rewards?.record(user,cleanHit);stats.gold+=coins;run.coins+=coins;
    if(cleanHit){run.score++;user.stats[q.t][0]++}else run.review.push({expr:eq(q),answer:q.answer,reason:q.reason});
    const restore=cleanHit&&run.hp<maxHP&&run.i<9;if(restore)run.hp++;
    run.i++;run.phase='ready';run.tried=[];delete run.q;

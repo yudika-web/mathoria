@@ -16,7 +16,7 @@ window.Tank=(()=>{
  function configure(t){
   const settings=(label,name,opts,selected)=>`<h4>${label}</h4><div class="levels">${opts.map((s,i)=>`<label><input type="radio" name="${name}" value="${i}" ${selected===i?'checked':''}><span>${s}</span></label>`).join('')}</div>`;
   popup("Tank Angka",`<form id="tankSetup"><div class="cover g0"><b>GREEN VALLEY · 10 MISI</b></div>
-  <p>Gerakkan tank biru. Tembak musuh bernomor jawaban benar. Hancurkan perisai Titan di tiga misi terakhir!</p>
+  <p>Gerakkan tank milikmu. Tembak musuh bernomor jawaban benar. Hancurkan perisai Titan di tiga misi terakhir!</p>
   <label for="choose">Topik</label><select id="choose" name="topic">${topics.map((x,i)=>`<option value="${i}" ${i===t?'selected':''}>${i===7?'Campuran':x}</option>`).join('')}</select>
   ${settings('Kesulitan soal','level',levels,user.level)}
   ${settings('Pertempuran','speed',names,user.tank?.mode??0)}
@@ -38,7 +38,7 @@ window.Tank=(()=>{
    <div class="b-life"><div class="b-map">GREEN VALLEY</div><div id="hearts"></div></div>
    <button id="mathCard" aria-label="Buka petunjuk matematika"><span id="wave"></span><strong id="formula"></strong><i>?</i></button>
    <div class="b-info"><b id="gold"></b><button id="bSound" aria-label="Atur suara"></button><button id="expand" aria-label="Layar penuh">⛶</button><button id="pause" aria-label="Jeda">Ⅱ</button></div></div>
-   <div class="stage"><canvas aria-label="Arena Green Valley, tank biru milikmu"></canvas>
+   <div class="stage"><canvas aria-label="Arena Green Valley, tank milikmu"></canvas>
    <div class="b-toast" role="status" hidden></div></div>
    <div class="console"><div class="stick" aria-label="Joystick gerak"><i></i></div>
    <div class="b-guide"><b id="objective"></b><span class="kb">WASD / panah · Klik sasaran · Q ganti target · Spasi tembak</span><span class="touch">Geser tuas · Ketuk musuh</span></div>
@@ -128,7 +128,7 @@ window.Tank=(()=>{
     unstick(f);f.a=angle(f,p);foes.push(f)
    }
    if(R.i===7)message('Titan datang! Tembak angka yang benar untuk merusak perisainya.',3,'boss');
-   if(R.i===0)message('Kamu tank biru. Ketuk musuh bernomor jawabanmu.',3);
+   if(R.i===0)message('Ketuk musuh bernomor jawabanmu.',3);
    if(R.i===2)message('Awas ranjau merah! Peti kayu bisa ditembak.',2.6);
    hud()
   }
@@ -154,7 +154,7 @@ window.Tank=(()=>{
    if(q.opts[f.i]!==q.answer){
     wrong++;charge=0;R.combo=0;p.cool=.85;message('Belum tepat. '+q.hint,3,'danger');tone([245,160]);hud();return
    }
-   finishTime=1.65;shots=[];mines=[];user.stats[q.t][1]++;
+   finishTime=1.65;shots=[];mines=[];user.stats[q.t][1]++;window.Rewards?.record(user,!wrong);
    if(!wrong){R.score++;user.stats[q.t][0]++;R.combo++;charge=Math.min(charge+1,3)}
    else R.review.push(q);
    const gain=wrong?5:10+Math.min(5,R.combo-1)*2;R.gold+=gain;user.tank.gold+=gain;
@@ -172,7 +172,7 @@ window.Tank=(()=>{
    if(!target)return;
    if(!f&&pointer){f=targetAt(pointer);if(f)target=f}
    if(special){charge=0;hud()}
-   p.a=angle(p,target);p.kick=.14;p.cool=.34;
+   p.a=angle(p,target);p.kick=.14;p.cool=.34*(1-.1*(window.Rewards?.tier(user,0)||0));
    shots.push({...dir(p,p.a,13),a:p.a,speed:special?1050:680,life:2.4,own:true,target:f,special});
    burst(dir(p,p.a,32),6,'#ffe765',85,.18);soundFX(special?970:310,54,.16,'square')
   }
@@ -318,7 +318,7 @@ window.Tank=(()=>{
    ${help?`<h3>${q.expr}</h3>${q.pic}<p>${q.hint}</p>`:`<p>${topics[q.t]} · ${levels[level]} · ${names[mode]}</p>`}
    <button id="resume" class="primary wide">▶ Lanjutkan</button>
    <details ${help?'':'open'}><summary>Cara bermain</summary>
-   <ul><li>Gerakkan tank biru dengan tuas atau WASD / panah. Ketuk atau klik angka untuk membidik dan menembak.</li>
+   <ul><li>Gerakkan tank milikmu dengan tuas atau WASD / panah. Ketuk atau klik angka untuk membidik dan menembak.</li>
    <li>Tekan Q untuk mengganti target, Spasi untuk menembak. Tank lapis baja perlu dua tembakan.</li>
    <li>Seberangi sungai lewat jembatan. Tembak peti kayu dua kali, lalu ambil isi peti. Batu menahan peluru.</li>
    <li>Hindari laser merah, peluru, dan ranjau. Tiga jawaban tepat mengisi Petir (E) yang menembus penghalang.</li>
@@ -496,6 +496,7 @@ window.Tank=(()=>{
  function tankArt(c,t,scale,time){
   const palettes=[['#ffb165','#f44b34','#9e2134'],['#ffe27e','#f29421','#ad4414'],['#efa5ff','#ad45df','#64227d'],['#ffafc7','#f34285','#972252'],['#c086ff','#6026ae','#31134a'],['#8ef4ff','#2189ff','#123aaa']];
   let k=t.kind??5,[light,mid,deep]=palettes[k],ink='#19283f';
+  if(k===5&&typeof Rewards!=='undefined'&&Rewards.draw(c,user,0,t.x,t.y,50*scale,67*scale,t.a+Math.PI/2))return;
   c.save();c.translate(t.x,t.y);c.scale(scale,scale);
   box(c,-21,-14,46,40,10,'#2f320c57');c.save();c.rotate(t.h);
   for(let y of [-17,17]){

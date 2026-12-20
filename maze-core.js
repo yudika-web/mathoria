@@ -172,7 +172,7 @@ class CrystalMaze {
    else if(Math.ceil(old)!==Math.ceil(b.left))this.notify('tick',b.i)
   }
   const p=this.player;
-  this.slide(p,dt,this.fast?7.2:5.2);
+  this.slide(p,dt,(this.fast?7.2:5.2)*(1+.08*(this.gear||0)));
   if(this.pulse&&(this.pulse.left-=dt)<=0){
    for(let i of this.pulse.tiles)this.fire.set(i,.48);
    this.notify('boom',this.pulse.i);this.pulse=null

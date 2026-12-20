@@ -146,7 +146,7 @@ window.Ocean=(()=>{
    reset();layer.hidden=true;state='play';note.hidden=true;alertUntil=0;stepAt=0;delay=0;
    let t=topic===7?run.deck[run.i]:topic,n;
    for(let k=0;k<20;k++){n=makeQuestion(t,level,false);if(!q||n.expr!==q.expr||n.answer!==q.answer)break}
-   q=n;sim=new Fish(run.i,mode,q,stats.fish,notify);art=OceanArt.scene(canvas,sim);
+   q=n;sim=new Fish(run.i,mode,q,stats.fish,notify);sim.shockLimit+=.5*(window.Rewards?.tier(user,1)||0);art=OceanArt.scene(canvas,sim);
    top();hud();checkpoint();tone([392,523,659]);
    if(run.i===(mode?0:1))flash('⚡ Jauhkan kail dan tali dari ubur-ubur.',3);
    if(run.i===4)flash('Terlilit gurita? Ketuk Gulung 3 kali.',3);
@@ -183,7 +183,7 @@ window.Ocean=(()=>{
    if(k==='land'){
     art.burst();reset();state='land';delay=.5;hud();
     const id=value.sp,novel=!stats.fish[id],right=!run.mistake,coins=(right?10:5)+[0,2,5,10][id%4];
-    stats.fish[id]++;stats.gold+=coins;run.coins+=coins;user.stats[q.t][1]++;
+    stats.fish[id]++;stats.gold+=coins;run.coins+=coins;user.stats[q.t][1]++;window.Rewards?.record(user,right);
     if(right){user.stats[q.t][0]++;run.score++}
     else run.review.push({expr:q.expr,answer:q.answer,reason:q.reason});
     run.mistake=false;run.i++;stats.best=Math.max(stats.best,run.score);

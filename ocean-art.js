@@ -111,9 +111,11 @@ const OceanArt=(()=>{
   c.rotate(-.13);
   path('M-21 -16Q-22 -37 0 -37Q19 -37 21 -13Z',grad(-36,-12,'#ffec84','#d5831e'),edge,2);
   box(-21,-24,42,7,3,'#f15248');oval(0,-16,32,5,'#ffc440',edge,1.8);c.restore();
+  if(typeof Rewards==='undefined'||!Rewards.draw(c,user,1,0,-4,148,49)){
   path('M-70 -15Q-15 -5 68 -16L53 6Q20 16 -50 9Z',grad(-18,13,'#ffcb61','#e28331','#953922'),edge,2.7);
   path('M-69 -15Q-15 -5 68 -16',null,'#ffe099',5);path('M-56 1Q-12 7 53 0',null,'#923c24',2);
   for(let xx of [-37,36]){oval(xx,-4,7,7,'#552512','#ffce6b',2);oval(xx,-4,4,4,'#27576c')}
+  }
   const tip=pulling?-50:-62;
   c.beginPath();c.moveTo(2,-15);c.quadraticCurveTo(42,-90,76,tip);c.strokeStyle='#452432';c.lineWidth=4;c.stroke();
   c.strokeStyle='#ffd062';c.lineWidth=1.9;c.stroke();

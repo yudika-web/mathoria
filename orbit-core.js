@@ -40,7 +40,7 @@ class OrbitBattle {
  }
  pulse(){
   if(this.phase!=='play'||this.cool>0)return;
-  this.cool=[8,8.5,7][this.ship];this.shield=this.ship===2?3:2.2;
+  this.cool=[8,8.5,7][this.ship];this.shield=(this.ship===2?3:2.2)+.4*(this.gear||0);
   for(const h of this.hazards)this.event('spark',h);
   this.hazards=[];this.event('shield')
  }
