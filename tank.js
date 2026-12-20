@@ -60,7 +60,7 @@ window.Tank=(()=>{
   function message(s,seconds=2,style=''){toast.hidden=false;toast.className='b-toast '+style;toast.textContent=s;messageEnd=clock+seconds}
   function hud(){
    text('#wave',`${R.i>=7?'TITAN':'MISI'}  ${R.i+1} / 10`);
-   let el=$('#hearts');el.innerHTML='♥'.repeat(R.hp)+'<span>'+'♥'.repeat(hpMax-R.hp)+'</span>';el.setAttribute('aria-label',R.hp+' nyawa');
+   let el=$('#hearts');el.innerHTML='♥'.repeat(R.hp)+'<span aria-hidden="true">'+'♥'.repeat(hpMax-R.hp)+'</span>';el.setAttribute('aria-label',R.hp+' nyawa');
    text('#gold','🪙 '+R.gold);$('#boost').disabled=charge<3;text('#boost span',charge===3?'Petir':charge+'/3');
    text('#objective',R.i>=7?`Titan · ${10-R.i} perisai`:R.combo?`Kombo ×${R.combo}  ·  ★ ${R.score}`:'Bidik hasil hitungan!');
    $('#bSound').innerHTML=icon(db.sound?'sound':'mute',19)
@@ -86,7 +86,7 @@ window.Tank=(()=>{
     for(let a of [p,...foes,...items,...mines,...(boss?[boss]:[])]){
      a.x*=W/ow;a.y*=H/oh;unstick(a)
     }
-    pointer=null;shots=[];marks=[];fx=[];terrain=paintMap(W,H,water,bridges,reach,river,blocks);
+    pointer=null;shots=[];marks=[];fx=[];navAt=-1;terrain=paintMap(W,H,water,bridges,reach,river,blocks);
    }
    draw()
   }
@@ -150,7 +150,7 @@ window.Tank=(()=>{
   function hit(f,powered){
    if(f.dead||finishTime||state!=='play')return;
    if(!powered&&--f.armor>0){burst(f,8,'#fff797');message('Lapis baja retak! Tembak sekali lagi.',1.4);return}
-   f.dead=true;explode(f);lock=null;held=false;
+   f.dead=true;explode(f);lock=null;held=false;keys.delete('Space');
    if(q.opts[f.i]!==q.answer){
     wrong++;charge=0;R.combo=0;p.cool=.85;message('Belum tepat. '+q.hint,3,'danger');tone([245,160]);hud();return
    }
@@ -170,6 +170,7 @@ window.Tank=(()=>{
    let f=lock&&!lock.dead?lock:null,target=f||pointer;
    if(!target){selectNext();target=f=lock}
    if(!target)return;
+   if(!f&&pointer){f=targetAt(pointer);if(f)target=f}
    if(special){charge=0;hud()}
    p.a=angle(p,target);p.kick=.14;p.cool=.34;
    shots.push({...dir(p,p.a,13),a:p.a,speed:special?1050:680,life:2.4,own:true,target:f,special});
@@ -347,7 +348,9 @@ window.Tank=(()=>{
    return {x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*H/b.height}
   }
   function targetAt(a){
-   return foes.filter(f=>!f.dead).map(f=>[f,Math.min(distance(a,f),distance(a,f.tag||f))]).sort((x,y)=>x[1]-y[1]).find(k=>k[1]<39)?.[0]
+   const active=foes.filter(f=>!f.dead);
+   const label=active.find(f=>f.tag&&Math.abs(f.tag.x-a.x)<=f.tag.w/2+3&&Math.abs(f.tag.y-a.y)<=f.tag.h/2+3);
+   return label||active.map(f=>[f,Math.min(distance(a,f),distance(a,f.tag||f))]).sort((x,y)=>x[1]-y[1]).find(k=>k[1]<39)?.[0]
   }
   function joystick(e){
    if(e.pointerId!==stickID)return;
@@ -441,26 +444,28 @@ window.Tank=(()=>{
    for(let f of fx){c.globalAlpha=clamp(f.life/f.max,0,1);dot(c,f.x,f.y,f.r*(1.6-c.globalAlpha),f.color)}c.globalAlpha=1;
    if(state==='play'&&!finishTime){
     let occupied=[],targets=foes.filter(f=>!f.dead);
-    const touch=canvas.clientWidth<530;
+    const unit=canvas.clientWidth/W, touch=unit<.76;
+    const fontSize=clamp(Math.round(15.5/unit),20,29);
+    const hovering=pointer&&targetAt(pointer);
     for(let a of targets){
-     let num=q.opts[a.i],w=Math.max(touch?62:54,num.length*(touch?15:13)+17),h=touch?36:32;
-     let x=clamp(a.x,w/2+4,W-w/2-4),y=a.y-48;
-     for(let off of [-48,49,-86,88,-125]){
+     let num=q.opts[a.i],w=Math.max(touch?64:54,num.length*fontSize*.65+17),h=fontSize+13;
+     let x=clamp(a.x,w/2+4,W-w/2-4),y=a.y-50;
+     for(let off of [-50,51,-94,96,-139,139]){
       let cy=clamp(a.y+off,h/2+3,H-h/2-3);
       if(!occupied.some(t=>Math.abs(x-t.x)<(t.w+w)/2+2&&Math.abs(cy-t.y)<h+3)&&
       ![...targets,p].some(t=>Math.abs(x-t.x)<w/2+17&&Math.abs(cy-t.y)<h/2+14)){y=cy;break}
      }
      y=clamp(y,h/2+3,H-h/2-3);
-     a.tag={x,y,w};occupied.push(a.tag);
+     a.tag={x,y,w,h};occupied.push(a.tag);
      if(Math.abs(y-a.y)>53)line2(c,x,y,a.x,a.y,'#37314e',3);
-     const focused=lock===a||pointer&&targetAt(pointer)===a;
+     const focused=lock===a||hovering===a;
      if(focused){
       c.save();c.translate(a.x,a.y);c.rotate(clock*.7);
       for(let i=0;i<4;i++){c.rotate(Math.PI/2);c.beginPath();c.arc(0,0,34,.25,1.32);c.strokeStyle='#fff351';c.lineWidth=5;c.stroke()}c.restore()
      }
      box(c,x-w/2,y-h/2+3,w,h,10,'#37264287');
      box(c,x-w/2,y-h/2,w,h,10,focused?'#ffdf51':'#fffefa','#362845',2.5);
-     label(c,num,x,y+1,touch?23:20,'#25203e');
+     label(c,num,x,y+1,fontSize,'#25203e');
      if(a.armor>1){for(let i=0;i<2;i++)box(c,x-15+i*16,y+h/2-2,14,5,2,'#ffa426','#753718',1)}
     }
     if(age<3.8&&R.i===0){let y=p.y>H-65?p.y-44:p.y+44;box(c,p.x-30,y-12,60,24,8,'#133464');label(c,'KAMU',p.x,y,13,'#fff')}

@@ -53,7 +53,7 @@ body.in-battle{overflow:hidden;height:100dvh;min-height:0}
 .battle #boost span,.battle #shoot span{font-size:16px;color:#fff}
 .battle #shoot:active,.battle #boost:active{transform:translateY(2px)}
 .stick,.touch{display:none}
-.b-layer{position:absolute;inset:0;display:grid;place-items:center;background:#101c3bbf;backdrop-filter:blur(5px);padding:12px;touch-action:pan-y}
+.b-layer{z-index:5;position:absolute;inset:0;display:grid;place-items:center;background:#101c3bbf;backdrop-filter:blur(5px);padding:12px;touch-action:pan-y}
 .b-menu{width:min(425px,100%);max-height:calc(100dvh - 32px - env(safe-area-inset-bottom) - env(safe-area-inset-top));overflow-y:auto;overscroll-behavior:contain;border:2px solid #5075aa;background:linear-gradient(#294473,#182e51);border-radius:26px;text-align:center;padding:22px;box-shadow:0 6px #101c39;touch-action:pan-y}
 .b-menu h2{justify-content:center;font-size:26px;color:#ffdf81}
 .b-menu h3{margin-block:15px}.b-menu p,.b-menu li{color:#e0ecff;font-size:15px;margin:10px 0}
