@@ -1,0 +1,102 @@
+/* Jejak Kristal */
+dialog:has(#labSetup){width:min(455px,95vw);padding:21px}
+dialog:has(#labSetup) h2{margin:0 40px 13px 0}
+#labSetup .cover{max-width:none;aspect-ratio:2.35}
+#labSetup .cover b{position:absolute;bottom:9px;left:10px;background:#240f4fde;padding:7px 12px;letter-spacing:1px;font-size:12px;border-radius:22px;color:white}
+#labSetup p{text-align:left;margin:12px 0;font-size:15px}
+#labSetup h4{margin:12px 0 7px}
+#labSetup .levels span{padding:8px 4px}
+#labSetup small{display:block;margin:8px 0}
+#labSetup .primary{margin-top:11px}
+.labContinue{width:100%;padding:12px 7px;background:#dcf8eb;color:#137858;border:1px solid #6ad5b0;border-radius:14px}
+@media(max-height:710px){#labSetup .cover{display:none}}
+.labyrinth.battle{
+ --labA:#121637;--labB:#503e80;--gem:#b8f588;
+ grid-template-columns:minmax(108px,1fr) minmax(0,min(70vw,102vh)) minmax(108px,1fr);
+ grid-template-rows:auto minmax(0,1fr) auto;
+ grid-template-areas:'hud hud hud' 'left board right' 'message message message';
+ background:radial-gradient(circle at 50% 20%,var(--labB),var(--labA) 74%);
+ isolation:isolate;gap:12px 4px
+}
+.labyrinth:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.2;background-image:radial-gradient(#ffffffcc 1px,transparent 2px),radial-gradient(var(--gem) 1px,transparent 1.6px);background-position:0 0,13px 16px;background-size:80px 77px,69px 111px}
+.labyrinth .b-head{grid-area:hud;margin:auto;width:min(100%,1320px);gap:9px}
+.labyrinth .b-map{letter-spacing:.5px;font-size:clamp(14px,1.6vw,21px);color:var(--gem)}
+.labyrinth .b-info button{background:linear-gradient(#ffffff2e,#ffffff10);border:1px solid #ffffff40}
+.labyrinth #hearts{font-family:Arial,sans-serif}
+.labyrinth .lStage{grid-area:board;min-height:0;min-width:0;display:grid;place-items:center;grid-template:100% / 100%}
+.lStage canvas{cursor:pointer;touch-action:none;border-radius:14px;outline:2px solid #ffffff45;box-shadow:0 0 0 6px #110a2c73,0 7px 0 3px #110b2b,0 13px 35px #08062363;max-width:100%;max-height:100%;display:block}
+.lInfo{grid-area:message;text-align:center;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}
+#labStatus{font-size:clamp(15px,1.6vw,20px);color:#ffe587;font-weight:1000}
+#labSub{color:#dcdefd;font-size:14px;display:block;margin-top:4px}
+.labSide{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;height:100%;container-type:inline-size}
+.leftSide{grid-area:left}.rightSide{grid-area:right}
+.labPad{width:94%;max-width:172px;aspect-ratio:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3px;padding:2px}
+.labPad i{grid-area:2/2;background:#ffffff21;box-shadow:inset 0 2px 7px #080a3560;border-radius:50%;margin:8%}
+.labPad button{background:linear-gradient(#8d8dff,#6446de);box-shadow:inset 0 2px #ffffff60,0 4px #33277c,0 6px 10px #11112a5c;border:1px solid #a6abff;border-radius:30%;touch-action:none}
+.labPad button.pressed,.labPad button:active{translate:0 3px;box-shadow:0 1px #201468;background:#9b87ff}
+.labPad button:nth-child(1){grid-area:1/2}
+.labPad button:nth-child(1) svg,.labPad button:nth-child(3) svg{rotate:180deg}
+.labPad button:nth-child(2){grid-area:2/1}
+.labPad button:nth-child(3){grid-area:2/3}
+.labPad button:nth-child(4){grid-area:3/2}
+.labPad svg{width:62%;height:auto;stroke-width:3}
+.labPad button:first-child svg,.labPad button:nth-child(4) svg{width:72%}
+.labyrinth #bombDrop{
+ width:min(80%,112px);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;gap:1px;
+ background:linear-gradient(165deg,#ffb12d,#f9494d 71%);border:3px solid #ffcd88;
+ box-shadow:inset 0 3px #ffe8a373,inset 0 -6px #bb223662,0 6px #9d1b54,0 9px 19px #120c40a8;
+ font-size:clamp(14px,15cqw,19px);text-shadow:0 1px 2px #722551;
+ touch-action:manipulation
+}
+#bombDrop span{font-size:clamp(23px,28cqw,44px)}
+#bombStock{display:block;background:#120e2b77;color:#ffdf86;border-radius:18px;padding:5px 12px;font-size:16px}
+.labReward{background:#182645;border-radius:12px;color:#ffd553;font-weight:900;padding:11px;margin:16px 0}
+.labyrinth .b-menu small:not(.plate small){color:#dde5ff}
+.labyrinth .b-menu{overscroll-behavior:contain}
+@media(orientation:portrait){
+ .labyrinth.battle{grid-template-columns:min(35vw,155px) minmax(0,1fr) min(23vw,122px);
+ grid-template-rows:auto minmax(0,1fr) min(17dvh,145px);
+ grid-template-areas:'hud hud hud' 'board board board' 'left message right';
+ padding-inline:8px;gap:10px 3px}
+ .labyrinth .b-head{grid-template-columns:1fr auto;gap:6px}
+ .labyrinth #mathCard{grid-area:2/1/3/3;min-height:45px;flex-direction:row;gap:9px;padding:5px 28px 5px 5px}
+ .labyrinth .b-map{font-size:clamp(11px,3.1vw,17px);letter-spacing:0;white-space:nowrap}
+ .labyrinth .b-life{display:flex;gap:6px}
+ .labyrinth #hearts{font-size:19px;letter-spacing:0}
+ .labyrinth .b-info{gap:5px}
+ .labPad{height:100%;width:auto;max-width:100%;gap:2px}
+ .labyrinth .lInfo{max-width:100%}
+ #labStatus{font-size:clamp(12px,3.3vw,18px)}
+ #labSub{font-size:clamp(11px,2.9vw,15px)}
+ .rightSide{gap:9px}
+ #bombStock{font-size:13px;padding:2px 10px}
+ .labyrinth #bombDrop{width:min(94%,11.6dvh,98px)}
+}
+@media(orientation:portrait) and (max-width:380px){
+ .labyrinth .b-map{display:none}
+ .labyrinth.battle{grid-template-columns:31vw minmax(0,1fr) 22vw;gap:9px 2px;grid-template-rows:auto minmax(0,1fr) min(17dvh,114px)}
+ .labyrinth #hearts{font-size:21px}
+ .labyrinth #mathCard{min-height:39px}
+ .labyrinth #mathCard strong{font-size:19px}
+ .labyrinth .b-info button{height:31px;width:31px}
+}
+@media(orientation:landscape) and (max-width:1000px){
+ .labyrinth.battle{grid-template-columns:18% minmax(0,1fr) 15%}
+ .labyrinth .b-map{font-size:13px}
+ .labPad{width:97%}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .labyrinth.battle{gap:7px 3px;grid-template-columns:minmax(96px,1fr) minmax(0,min(59vw,108dvh)) minmax(72px,1fr)}
+ .labyrinth #mathCard{min-height:39px}
+ .labyrinth .lInfo{min-height:26px}
+ #labStatus{font-size:14px}
+ #labSub{display:none}
+ .labyrinth .b-map{font-size:11px}
+ .labyrinth #bombDrop{max-width:88px}
+}
+@media(orientation:landscape) and (max-width:650px){
+ .labyrinth.battle{grid-template-columns:21% minmax(0,1fr) 16%}
+ .labyrinth #bombDrop{border-width:2px}
+ .labyrinth #hearts{letter-spacing:0}
+ .labyrinth #gold{font-size:13px}
+}

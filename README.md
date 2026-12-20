@@ -25,7 +25,7 @@ Mathoria adalah aplikasi numerasi berbahasa Indonesia untuk anak. Milo si kucing
 
 - **Tank Angka** – kemudikan tank di Green Valley dan hancurkan tiga perisai Titan.
 - **Pancing Pintar** – tangkap ikan yang membawa hasil hitungan.
-- **Bom Labirin** – arahkan pemain di labirin dan gunakan bom untuk membuka peti jawaban.
+- **Bom Labirin** – temukan kristal jawaban dan bawa ke portal di sepuluh ruang.
 - **Roket Bintang** – pindahkan roket ke jalur yang tepat untuk meraih bintang.
 
 ## Menjalankan aplikasi
@@ -50,3 +50,16 @@ Pilih topik, kesulitan matematika, dan tingkat pertempuran secara terpisah. Sant
 Tank merah mengejar, tank oranye perlu dua tembakan, penembak ungu membidik dengan laser, dan tank merah muda menebar ranjau. Seberangi sungai lewat jembatan. Gunakan batu untuk berlindung. Peti kayu yang hancur memberi nyawa atau perisai. Tiga jawaban tepat beruntun mengisi serangan petir yang menembus penghalang. Jawaban keliru mengosongkan energi petir dan memunculkan petunjuk. Tembakan yang mengenai dinding tidak mengurangi bintang.
 
 Bintang, koin, rekor akhir, dan jumlah kemenangan tersimpan per profil. Posisi pertempuran tidak disimpan ketika halaman ditutup.
+
+## Bom Labirin · Jejak Kristal
+
+Satu ekspedisi memuat 10 ruang di lima dunia. Jelajahi Hutan Ajaib, Tambang Kristal, Piramida Surya, Kastel Es, dan Sarang Naga. Setiap ruang memiliki satu soal dan empat peti bernomor. Pilih kesulitan hitungan secara terpisah dari gerak monster.
+
+1. Ketuk peti untuk berjalan mendekatinya. Gunakan WASD, tombol panah, atau tombol arah layar untuk bergerak sendiri.
+2. Pasang bom di samping peti dengan tombol Bom atau Spasi. Segera berbelok ke luar petak merah. Sumbu bertahan tiga detik dan bisa terpicu lebih awal oleh ledakan lain. Dinding batu menghentikan api, peti kayu bisa hancur.
+3. Ambil kristal yang sesuai dengan hitungan. Jawaban yang langsung tepat memberi satu bintang. Jika meleset, pelajari gambar petunjuk lalu cari kristal lain.
+4. Ikuti jejak hijau dan masuk ke portal. Koin dan bintang tercatat saat ruang selesai. Setiap dua ruang yang selesai memulihkan satu nyawa hingga batas maksimum.
+
+Ketuk soal untuk petunjuk. Gunakan tombol jeda, P, atau Esc untuk beristirahat. Peti kayu dapat memberi tambahan bom, jangkauan api, sepatu, perisai, pembeku monster, atau magnet. Hindari zona serangan naga di ruang terakhir.
+
+Progres tiap profil tersimpan di awal ruang berikutnya. Keluar di tengah ruang akan mengulang ruang itu dengan susunan baru saat dilanjutkan. Jika nyawa habis, ekspedisi berakhir. Rekor, koin, dan bintang yang diperoleh tetap tersimpan.
