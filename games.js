@@ -94,6 +94,7 @@ function launch(){
 window.addEventListener('keydown',e=>{
  if(!canMove()||e.target.closest('summary'))return;
  let d={ArrowUp:-7,ArrowDown:7,ArrowLeft:-1,ArrowRight:1}[e.key];
- if(d){e.preventDefault();move(d)}
- if(e.code==='Space'&&!e.repeat){e.preventDefault();session.g===2?blast():session.g!==1&&launch()}
+ if(session.g===1)return;
+ if(d&&(session.g===2||Math.abs(d)===1)){e.preventDefault();move(d)}
+ if(e.code==='Space'&&!e.repeat&&!e.target.closest('button')){e.preventDefault();session.g===2?blast():launch()}
 });

@@ -82,12 +82,19 @@ function topicCards(detail=false){
 function gameCards(detail=false){
  return `<div class="games">${games.map((v,i)=>`<button class="game" onclick="setup(7,${i})"><div class="cover g${i}"></div><div class="gameTitle">${v}<span>${icon('play',16)}</span></div>${detail?`<p>${descriptions[i]}</p>`:''}</button>`).join('')}</div>`
 }
+function scrollToGames(){
+ const row=$('.games');
+ if(!row)return;
+ const heading=row.previousElementSibling;
+ heading.querySelector('button')?.focus({preventScroll:true});
+ heading.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+}
 function render(i){
  modal.close();session=null;current=i;header();window.scrollTo(0,0);main.className='wrap';
  main.innerHTML=i===0?`<section class="hero"><h1>Petualangan<br><em>Angka Ajaib!</em></h1>
  <p>Belajar matematika sambil bermain bersama Milo.</p>
  <button class="primary" onclick="go(1)">${icon('play',19)}Mulai Belajar</button></section>
- ${title('Pilih Topik','book')}${topicCards()}
+ ${title('Pilih Topik','book','<button class="link jump" onclick="scrollToGames()">Gulir ke game '+icon('down',18)+'</button>')}${topicCards()}
  ${title('Mini Game','pad','<button class="link" onclick="go(2)">Lihat semua '+icon('right',16)+'</button>')}${gameCards()}`:
  i===1?`<h1>Pilih Topik Belajar</h1><p>Mulai dari gambar, lalu pecahkan lima soal. Kamu bisa mencoba lagi!</p>${topicCards(true)}<button class="primary mix" onclick="setup(7,-1,false)">Latihan Campuran ${icon('right',16)}</button>`:
  i===2?`<h1>Mini Game</h1><p>Pilih arena, topik, dan tingkat kesulitanmu.</p>${gameCards(true)}`:achievements();

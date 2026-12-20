@@ -29,7 +29,7 @@ header{background:white;border-bottom:1px solid var(--line)}
 .avatar{display:grid;place-items:center;font-size:27px;background:#ffead3;border:2px solid #ffdbab;width:43px;height:43px;border-radius:50%}
 main.wrap{padding:28px 0 66px}
 .hero{position:relative;isolation:isolate;overflow:hidden;border-radius:30px;padding:clamp(28px,3vw,40px) 4.5%;background:#d9d3ff;box-shadow:0 5px 0 #d6d4fb}
-.hero:before,.cover:before{content:'';inset:0;position:absolute;background:url(art/milo.webp) center 44% / cover no-repeat;z-index:-1}
+.cover:before{content:'';inset:0;position:absolute;background-repeat:no-repeat;z-index:-1}
 .hero:after{content:'';position:absolute;inset:0;background:linear-gradient(95deg,#eeeaffed 1%,#e2deffce 27%,transparent 49%);z-index:-1}
 .hero h1{font-size:clamp(43px,4.5vw,61px);line-height:1.035;letter-spacing:-2.4px;color:#262052;font-weight:1000}
 .hero em{font-style:normal;color:var(--purple)}
@@ -136,13 +136,13 @@ summary{cursor:pointer;color:var(--purple);font-weight:900}details[open]{backgro
 @media(max-width:1110px){
  .bar nav button{padding:11px 10px;font-size:15px}.tools,.bar{gap:9px}.bar nav{gap:2px}.logo{font-size:28px}.logo img{width:43px}
  .hero p{max-width:37%}.topics{gap:10px}.topics button{font-size:13px}.games{gap:15px}.gameTitle{font-size:17px;padding:11px}
- .large button{font-size:18px}.hero:before{background-position:54% center}
+ .large button{font-size:18px}
 }
 @media(max-width:970px){
  .bar nav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:white;box-shadow:0 -3px 15px #372c6712;padding:8px 4px max(8px,env(safe-area-inset-bottom));justify-content:space-around}
  .bar nav button{flex-direction:column;padding:5px 0;font-size:13px;gap:2px;flex:1}
  main.wrap{padding-bottom:110px}.bar{height:69px}.topics{grid-template-columns:repeat(4,1fr);gap:15px}.topics button{font-size:15px}
- .hero:before{background-position:57% center}.games,.badges{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .games,.badges{grid-template-columns:repeat(2,minmax(0,1fr))}
  .hero:after{background:linear-gradient(90deg,#eae7ff 0%,#dedaffd9 30%,transparent 54%)}
  .hero p{font-size:16px}.hero h1{font-size:42px}.large button{padding:18px 6px}
 }
@@ -151,7 +151,7 @@ summary{cursor:pointer;color:var(--purple);font-weight:900}details[open]{backgro
  .person b,.person svg{display:none}.person{padding:0}.coins,.audio,.avatar{height:36px}.avatar,.audio{width:36px;font-size:22px}
  .tools{gap:7px}.coins{padding:0 9px;font-size:15px;gap:3px}
  main.wrap{padding-top:17px}.hero{border-radius:21px;padding:24px 5%;background:linear-gradient(100deg,#eeeaff,#a8affb)}
- .hero:before{background-size:auto 100%;background-position:65% center}
+ 
  .hero:after{background:linear-gradient(90deg,#e9e5ff 0%,#e0ddffe8 32%,transparent 55%)}
  .hero h1{font-size:clamp(25px,5.8vw,39px);letter-spacing:-1px}
  .hero p{font-size:14px;max-width:43%;margin:10px 0 16px}.primary,.plain{font-size:15px;padding:11px 17px;border-radius:13px}
@@ -169,13 +169,13 @@ summary{cursor:pointer;color:var(--purple);font-weight:900}details[open]{backgro
  .dots{padding:4px}.quiz{scroll-margin-bottom:94px}#feedback{scroll-margin-bottom:92px}
 }
 @media(max-width:510px){
- .hero{padding:20px 4.5%}.hero:before{background-position:65% center}.hero p{font-size:13px;line-height:1.35}
+ .hero{padding:20px 4.5%}.hero p{font-size:13px;line-height:1.35}
  .hero .primary{font-size:14px;padding:10px 14px;gap:6px}.hero .primary svg{width:15px}
  .topics{gap:11px 7px}.gameTitle{padding:9px;letter-spacing:-.5px;font-size:14px}.cover{aspect-ratio:1.45}.gameTitle span{width:22px;height:22px}
  .gameTitle svg{width:12px}.topics button{letter-spacing:-.3px}
 }
 @media(max-width:370px){
- .hero:before{background-position:66% center}.hero p{font-size:12px}.hero h1{font-size:22px}.topics button{font-size:10px}.large button{font-size:14px}
+ .hero p{font-size:12px}.hero h1{font-size:22px}.topics button{font-size:10px}.large button{font-size:14px}
  .person .avatar,.audio{width:32px;height:32px}.logo{font-size:21px}.tools{gap:5px}.gameTitle{font-size:13px}.gameTitle span{display:none}
  .mazeButtons button{padding:5px 8px}.target{font-size:14px}.roundBar progress{display:none}
 }
@@ -188,3 +188,108 @@ summary{cursor:pointer;color:var(--purple);font-weight:900}details[open]{backgro
 .field3 .target{width:22%}.field3 .target svg{width:min(62px,90%)}
 .field0 .target b,.field3 .target b,.field1 .target b{white-space:nowrap}
 @media(max-width:390px){.field0 .target b{font-size:15px}.maze .box{font-size:12px}}
+
+/* Keep the document scrollable even when a mobile browser changes its bar height. */
+html{overflow-y:auto;scrollbar-gutter:stable;scrollbar-color:#9a86e9 #efedf9;scroll-padding-block:12px var(--below,20px)}
+body{min-height:100vh;min-height:100dvh}
+html:has(dialog[open]){overflow:hidden}
+dialog{max-height:90vh;max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-color:#ab9bef #f3f0ff}
+dialog .cover{aspect-ratio:1.75;max-width:315px;margin-inline:auto}
+dialog .cover+p{text-align:center;margin-block:10px 16px}
+.switch button,.person b{overflow-wrap:anywhere;min-width:0}
+.bar nav button,.gameTitle{white-space:nowrap}
+.sectionTitle .link{min-height:36px}
+.jump{padding:6px 12px;background:#ece7ff;border-radius:20px;color:#5e38d7}
+.jump:hover{background:#e3daff}
+.hero{background:linear-gradient(108deg,#edeaff,#c9c8ff 48%,#abaffb 70%)}
+.hero:before{content:'';position:absolute;inset:0 0 0 auto;height:100%;aspect-ratio:3;background:url(art/milo.webp) center / contain no-repeat;mask-image:linear-gradient(to right,transparent,#000 32%);z-index:-1}
+.hero:after{background:linear-gradient(95deg,#eeeaffaf,transparent 50%)}
+.hero p{max-width:44%}
+.cover{aspect-ratio:1.48}
+.g0:before{background-position:0 13%}.g1:before{background-position:100% 12%}.g2:before{background-position:0 88%}.g3:before{background-position:100% 87%}
+@media(min-width:971px){
+ .hero{padding-block:clamp(24px,3.6vh,40px)}
+ .hero h1{font-size:clamp(43px,min(4.6vw,7vh),60px)}
+ .hero p{margin:10px 0 18px}
+ main.wrap{padding-top:clamp(16px,2.8vh,28px)}
+ .sectionTitle{margin:clamp(20px,3vh,32px) 0 14px}
+ .bar{height:clamp(62px,10vh,80px)}
+ .bar nav button{padding-inline:clamp(9px,calc(4vw - 33px),17px)}
+}
+@media(min-width:971px) and (max-height:720px){
+ .bar{gap:12px}.logo{font-size:28px}.logo img{width:43px}
+ .hero{padding-block:20px 23px;border-radius:24px}
+ .hero h1{font-size:clamp(40px,7.6vh,50px);letter-spacing:-1.7px}
+ .hero p{font-size:16px;margin:7px 0 14px;max-width:48%}
+ .hero .primary{padding:11px 22px;font-size:16px;border-radius:14px}
+ .sectionTitle{margin:18px 0 10px}.sectionTitle h2{font-size:24px}
+ .topics:not(.large) button{padding:10px 0 11px;gap:6px;border-radius:17px}
+ .topics:not(.large) svg{width:46px;height:46px}
+ .round{padding-top:10px!important}.roundBar{margin-bottom:8px}
+ .quiz{padding:12px 24px}.quiz h2{font-size:31px;margin:5px auto 8px}
+ .quiz .word{font-size:20px}.maze{max-width:355px}.field{height:225px}
+ .tip{margin-bottom:7px}
+}
+@media(min-width:971px) and (max-width:1060px){
+ .person b{max-width:70px}.bar{gap:6px}.bar nav button{gap:6px}
+ .topics:not(.large){gap:9px}
+}
+@media(max-width:970px){
+ html{--below:calc(86px + env(safe-area-inset-bottom))}
+ main.wrap{padding-bottom:calc(var(--below) + 14px)}
+ .bar nav{padding-bottom:calc(6px + env(safe-area-inset-bottom));padding-top:6px}
+ .bar nav button{min-width:0;line-height:1.3}
+ .hero:before{max-width:100%;background-size:auto 100%;background-position:62% center}
+ .hero:after{background:linear-gradient(90deg,#edeaff 0%,#e0ddffed 28%,transparent 53%)}
+ .hero{padding-block:23px}.hero h1{font-size:clamp(32px,4.6vw,42px)}
+ .hero p{max-width:42%;margin:9px 0 16px}
+ .hero .primary{padding:11px 18px}
+ .sectionTitle{margin:20px 0 11px}
+ .quiz,#feedback{scroll-margin-bottom:0}
+ .controls button{min-width:44px}
+}
+@media(max-width:700px){
+ .bar{height:59px}.bar nav button{font-size:12px}
+ main.wrap{padding-top:13px}
+ .hero{padding:18px 4% 21px}
+ .hero h1{font-size:clamp(22px,6.2vw,36px);letter-spacing:-.8px}
+ .hero p{font-size:clamp(12px,3.3vw,14px);line-height:1.35;margin:8px 0 13px;max-width:45%}
+ .hero .primary{font-size:14px;padding:10px 13px;gap:6px}
+ .hero:before{background-position:62% center;mask-image:none}
+ .sectionTitle{margin:17px 0 9px}.sectionTitle .link{font-size:13px;gap:3px}
+ .sectionTitle h2{font-size:21px;gap:7px}
+ .jump{padding:5px 9px}
+ .cover{aspect-ratio:1.36}.gameTitle{white-space:normal;gap:5px}
+ .gameTitle span{flex-shrink:0}
+ .topics:not(.large) button{padding:10px 0}
+ .topics:not(.large) svg{width:40px;height:40px}
+ .results button{grid-template-columns:95px minmax(0,1fr) 18px auto 16px;gap:4px}
+ progress{min-width:0}
+ .bar nav{padding-inline:3px}
+}
+@media(max-width:380px){
+ .hero{padding-block:16px 19px}.hero:before{background-position:61% center}
+ .hero .primary{font-size:13px;padding:10px 11px}
+ .topics:not(.large){grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .topics:not(.large) button{flex-direction:row;gap:6px;font-size:12px;letter-spacing:-.3px;padding:9px 4px}
+ .topics:not(.large) svg{width:29px;height:29px}
+ .sectionTitle h2{font-size:19px}
+ .controls button{min-width:40px}
+ .roundBar progress{display:none}
+}
+@media(max-width:970px) and (max-height:500px){
+ .bar{height:53px}.bar nav button{flex-direction:row;gap:5px;padding:5px 0;font-size:12px}
+ .bar nav{padding-block:4px calc(4px + env(safe-area-inset-bottom))}
+ html{--below:calc(55px + env(safe-area-inset-bottom))}
+ .bar nav svg{width:17px;height:17px}
+ main.wrap{padding-top:10px}
+ .bar,.wrap{padding-inline:max(env(safe-area-inset-left),env(safe-area-inset-right))}
+ .hero{padding-block:14px 17px}.hero h1{font-size:30px}.hero p{margin:6px 0 10px;font-size:14px}
+ .quiz{padding-block:12px}.quiz h2{font-size:25px;margin:5px 0 10px}.quiz .word{font-size:18px}
+ .maze{max-width:318px}.field{height:200px}
+ dialog .cover{display:none}
+}
+@media(max-height:570px){
+ dialog{padding-block:18px 24px}dialog h2{font-size:22px;margin-bottom:12px}
+ dialog .cover{max-width:200px}
+}
