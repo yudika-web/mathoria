@@ -24,7 +24,7 @@ Mathoria adalah aplikasi numerasi berbahasa Indonesia untuk anak. Milo si kucing
 ## Arena permainan
 
 - **Tank Angka** – kemudikan tank di Green Valley dan hancurkan tiga perisai Titan.
-- **Pancing Pintar** – jelajahi empat perairan dan kumpulkan 16 jenis ikan di akuarium.
+- **Pancing Pintar** – jelajahi empat perairan dan kumpulkan 32 jenis ikan di akuarium.
 - **Bom Labirin** – temukan kristal jawaban dan bawa ke portal di sepuluh ruang.
 - **Roket Bintang** – pindahkan roket ke jalur yang tepat untuk meraih bintang.
 
@@ -64,14 +64,21 @@ Ketuk soal untuk petunjuk. Gunakan tombol jeda, P, atau Esc untuk beristirahat. 
 
 Progres tiap profil tersimpan di awal ruang berikutnya. Keluar di tengah ruang akan mengulang ruang itu dengan susunan baru saat dilanjutkan. Jika nyawa habis, ekspedisi berakhir. Rekor, koin, dan bintang yang diperoleh tetap tersimpan.
 
-## Pancing Pintar · Ocean Explorer
+## Pancing Pintar · Ocean Explorer V5.3.2
 
 Satu ekspedisi berisi 10 misi di Teluk Karang, Hutan Lamun, Fjord Senja, dan Laut Bintang. Kesulitan soal dan kondisi laut bisa dipilih secara terpisah. Mode Tenang memberi lima umpan, Berarus empat, dan Ganas tiga.
 
 1. Hitung hasil soal. Ketuk ikan atau label angka untuk membidik dan menurunkan kail secara otomatis. Di keyboard, angka 1–4 memilih ikan dari baris atas ke bawah. Untuk mengemudi manual, tahan kiri/kanan atau A/D dan ulur kail dengan bawah atau S.
 2. Saat ikan menyambar, tahan **Gulung** (panah atas, W, atau Spasi). Lepaskan sebentar saat jarum masuk warna jingga di sebelah kanan. Tekan lagi sebelum jarum keluar dari zona hijau di sebelah kiri.
-3. Hindari sengatan ubur-ubur dan karang. Jika dililit gurita, ketuk **Gulung** tiga kali. Saat hiu menyerang, pindahkan ikan keluar dari jalur merah dengan mengatur kedalaman.
+3. Jauhi karang. Ubur-ubur mengejar kail dan bisa menyengat tali. Saat tersengat, tahan panah kemudi yang menyala sampai bebas. Jika dililit gurita, ketuk **Gulung** tiga kali. Saat hiu menyerang, pindahkan ikan keluar dari jalur merah dengan mengatur kedalaman.
 4. Ketuk soal untuk membuka bantuan visual. Tekan P atau Esc untuk menjeda. Ikan yang keliru tidak menghabiskan umpan. Menjawab tepat sejak pilihan pertama menghasilkan satu bintang. Kehilangan umpan akibat kendala memancing tidak mengurangi nilai matematika.
-5. Buka **Akuarium Saya** dari Pancing Pintar atau Prestasi. Tersedia 16 ikan fantasi dalam empat kelompok kelangkaan. Setiap profil memiliki koleksi dan rekor sendiri.
+5. Buka **Akuarium Saya** dari Pancing Pintar atau Prestasi. Tersedia 32 jenis ikan dalam empat kelompok kelangkaan. Setiap profil memiliki koleksi dan rekor sendiri.
 
 Simpanan lokal diperbarui setelah misi selesai, jawaban salah, atau umpan hilang. Saat ekspedisi dilanjutkan, soal di misi aktif diacak kembali dan status percobaan pertama tetap tercatat. Posisi kail tidak disimpan.
+
+
+### Tantangan laut
+
+- Ikan lincah berubah kecepatan. Ikan berliku lebih sering berpindah kedalaman. Penyelam menarik kail lebih dalam saat tali kendur. Petarung meronta lebih kuat dan lebih sering. Lepaskan Gulung sebentar jika tegangan melonjak mendekati jingga.
+- Ubur-ubur muncul sejak misi kedua di mode Tenang dan sejak awal di Berarus atau Ganas. Waktu membebaskan kail berturut-turut 4,5 detik, 3,5 detik, dan 2,8 detik. Gagal menghindar menghabiskan satu umpan. Berhasil lolos membuat ubur-ubur tidak berbahaya selama sembilan detik. Pilih kembali sasaran jika kail kosong, atau gulung lagi jika ikan masih terkait.
+- Setiap perairan memiliki delapan jenis. Ikon gembok menandai ikan yang belum pernah ditangkap. Jenis yang belum dimiliki lebih sering muncul sebagai hadiah. Setelah mendapatkan Raja Bintang, pemain berkesempatan menemukan Phoenix Laut pada misi terakhir. Data 16 jenis awal tetap memakai nomor koleksi yang sama.

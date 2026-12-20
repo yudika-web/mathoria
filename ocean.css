@@ -1,8 +1,9 @@
 /* Pancing Pintar — Ocean Explorer */
 dialog:has(#fishSetup){width:min(458px,95vw);padding:20px 23px}
 dialog:has(#fishSetup) h2{margin:0 40px 12px 0}
-#fishSetup .cover{max-width:none;aspect-ratio:2.55}
-#fishSetup .cover b{position:absolute;bottom:9px;left:10px;background:#073d59df;padding:7px 12px;letter-spacing:1px;font-size:12px;border-radius:22px;color:white}
+.o-banner{background:linear-gradient(#014672a8,#00577708),url(art/oceans.webp) 0 20% / 200% auto;display:grid;grid-template-columns:repeat(4,1fr);position:relative;padding:28px 6px 5px;border-radius:18px}
+.o-banner canvas{display:block;width:100%;filter:drop-shadow(0 3px 4px #0025497a)}
+.o-banner b{position:absolute;top:4px;left:7px;background:#073d59df;padding:7px 12px;letter-spacing:1px;font-size:12px;border-radius:22px;color:white}
 #fishSetup p{font-size:14px;margin:12px 0 10px;text-align:left}
 #fishSetup h4{margin:12px 0 7px}
 #fishSetup .levels span{padding:8px 3px}
@@ -17,13 +18,13 @@ dialog:has(#fishBook){width:min(625px,95vw);padding:22px}
 #fishBook p{margin:10px 0;color:#146385}
 .species{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .species>div{display:flex;flex-direction:column;align-items:center;border-radius:13px;gap:3px;padding:3px 0 7px;background:#ddf7fa;color:#126384;text-align:center}
-.species canvas{width:80%;height:auto}
+.species canvas{width:94%;height:auto}
 .species b{font-size:13px}.species small{font-size:11px;font-weight:900;color:inherit}
 .species .rarity1{background:#e2eaff;color:#324d9f}
 .species .rarity2{background:#eee5fd;color:#7544c7}
 .species .rarity3{background:#fff1c8;color:#965213}
-.species .unseen{filter:grayscale(.7);opacity:.8}
-.species .unseen canvas{filter:brightness(.39) saturate(.25)}
+.species .unseen{background:#eaf0f8;color:#415276}
+.species .unseen canvas{filter:saturate(.78);opacity:.85}
 .ocean.battle{background:radial-gradient(ellipse at 50% 27%,#175f7f,#0a304e 60%,#071c37);grid-template-rows:auto minmax(0,1fr) auto;gap:12px}
 .ocean .b-map{font-size:clamp(15px,1.6vw,22px);color:#87f2ec;letter-spacing:.1px;white-space:nowrap}
 .ocean .b-info button,.helm button{background:linear-gradient(#3982a1,#1c5375);border:1px solid #73acbf;box-shadow:0 3px #06182e}
@@ -59,7 +60,7 @@ dialog:has(#fishBook){width:min(625px,95vw);padding:22px}
  .ocean .b-map{font-size:14px;margin:0}
  #bait{font-size:13px}
 }
-@media(max-height:740px){#fishSetup .cover{display:none}}
+@media(max-height:610px){.o-banner{display:none}}
 @media(max-width:760px) and (orientation:portrait){
  .ocean .b-life{display:block}
  .ocean .b-map{display:block;font-size:14px}
@@ -78,7 +79,7 @@ dialog:has(#fishBook){width:min(625px,95vw);padding:22px}
 @media(max-width:420px){
  dialog:has(#fishBook){padding:20px 12px}
  dialog:has(#fishSetup){padding:20px 16px}
- .species{gap:5px}.species b{font-size:11px}.species small{font-size:10px}
+ .species{gap:5px}.species b{font-size:11px}.species small{font-size:10px;overflow-wrap:anywhere}
  #fishBook p{font-size:14px}
 }
 @media(max-width:355px) and (orientation:portrait){
@@ -111,4 +112,20 @@ dialog:has(#fishBook){width:min(625px,95vw);padding:22px}
  .helm button{width:39px}
  #seaSub{font-size:11px}
  .gaugeWords span:nth-child(2){display:none}
+}
+
+.oStyle{margin:0 auto 12px;color:#8df7e5;font-size:15px}
+.shock .bay{outline:3px solid #ff98f0}
+.shock .seaNotice{background:#611658;color:#fff1a3}
+.shock #seaStatus{color:#ffdb72}
+.shock .reels button{opacity:.54}
+.helm button.rescue{background:#ffb925;color:#431458;border:2px solid #fffbd6;outline:3px solid #ff96f5;box-shadow:0 0 17px #ff69eb}
+.helm button.rescue svg{width:32px;height:32px}
+.helm button.rescue.pressed{background:#5af5cd}
+@media(max-width:390px){
+ .species{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .species b,.species small{font-size:11px}
+}
+@media(max-width:335px){
+ .species{grid-template-columns:repeat(2,minmax(0,1fr))}
 }

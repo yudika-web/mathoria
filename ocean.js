@@ -3,7 +3,7 @@ window.Ocean=(()=>{
  const levelsSea=['Tenang','Berarus','Ganas'];
  const Fish=FishingTrip;
  const say=(sel,text)=>{const n=$(sel);if(n&&n.textContent!==String(text))n.textContent=text};
- const book=()=>user.ocean?.fish||Array(16).fill(0);
+ const book=()=>Fish.inventory(user.ocean?.fish);
  let live,collectionFrame;
  function dispose(){
   cancelAnimationFrame(collectionFrame);
@@ -14,14 +14,15 @@ window.Ocean=(()=>{
  }
  function collection(back=false){
   cancelAnimationFrame(collectionFrame);
+  OceanArt.preload();
   const counts=book(),swimmers=counts.map((n,i)=>n?i:-1).filter(i=>i>=0);
   popup('Akuarium Saya',`<div id="fishBook">
     <canvas width="840" height="295" aria-label="Akuarium koleksi pemain"></canvas>
-    <p>${swimmers.length} dari 16 jenis · ${counts.reduce((a,v)=>a+v,0)} ikan terkumpul</p>
+    <p>${swimmers.length} dari ${Fish.names.length} jenis · ${counts.reduce((a,v)=>a+v,0)} ikan terkumpul</p>
     ${!swimmers.length?'<small>Tangkap ikan pertama dengan menjawab soal di Pancing Pintar.</small>':''}
-    ${Fish.zones.map((name,j)=>`<h4>${name}</h4><div class="species">${seq(4,k=>{
-      let n=j*4+k;
-      return `<div class="rarity${k} ${counts[n]?'':'unseen'}"><canvas width="180" height="125" data-id="${n}"></canvas><b>${counts[n]?Fish.names[n]:'?'}</b><small>${Fish.tiers[k]}${counts[n]?' ×'+counts[n]:''}</small></div>`
+    ${Fish.zones.map((name,j)=>`<h4>${name}</h4><div class="species">${seq(8,k=>{
+      let n=Fish.species(j)[k];
+      return `<div class="rarity${n%4} ${counts[n]?'':'unseen'}"><canvas width="180" height="125" data-id="${n}"></canvas><b>${Fish.names[n]}</b><small>${Fish.tiers[n%4]}${counts[n]?' ×'+counts[n]:' · 🔒'}</small></div>`
     })}</div>`).join('')}
     <button id="oReturn" class="primary wide">${back?'Kembali':'Main Pancing Pintar'}</button></div>`);
   $('#oReturn').onclick=()=>configure(7);
@@ -41,15 +42,17 @@ window.Ocean=(()=>{
   const saved=user.ocean?.checkpoint;
   const option=(label,key,list,active)=>`<h4>${label}</h4><div class="levels">${list.map((name,i)=>`<label><input type="radio" name="${key}" value="${i}" ${active===i?'checked':''}><span>${name}</span></label>`).join('')}</div>`;
   popup('Pancing Pintar',`<form id="fishSetup">
-   <div class="cover g1"><b>OCEAN EXPLORER · 10 MISI</b></div>
-   <p>Ketuk ikan dengan jawaban benar. Saat ikan menyambar, tahan dan lepas <b>Gulung</b> agar penanda tetap di zona hijau.</p>
-   <button type="button" id="aquariumLink">🐠 Akuarium Saya · ${book().filter(Boolean).length}/16 ${icon('right',15)}</button>
+   <div class="o-banner"><b>OCEAN EXPLORER · 10 MISI</b>
+   ${[0,19,32,31].map(id=>`<canvas width="210" height="156" data-life="${id}"></canvas>`).join('')}</div>
+   <p>Ketuk ikan dengan jawaban benar. Saat ikan menyambar, tahan dan lepas <b>Gulung</b> agar penanda tetap di zona hijau. <b>⚡ Tersengat?</b> Tahan panah yang menyala sebelum umpan lepas.</p>
+   <button type="button" id="aquariumLink">🐠 Akuarium Saya · ${book().filter(Boolean).length}/${Fish.names.length} ${icon('right',15)}</button>
    ${saved?`<button type="button" id="fishContinue">Lanjut misi ${saved.i+1} · ${Fish.zones[Fish.zone(saved.i)]} ›</button>`:''}
    <label for="choose">Topik</label><select name="topic" id="choose">${topics.map((x,i)=>`<option value="${i}" ${t===i?'selected':''}>${i===7?'Campuran':x}</option>`).join('')}</select>
    ${option('Kesulitan soal','level',levels,user.level)}
    ${option('Kondisi laut','mode',levelsSea,user.ocean?.mode||0)}
    <small id="seaGuide"></small><button class="primary wide">${icon('play',16)} ${saved?'Mulai dari awal':'Mulai Bermain'}</button>
   </form>`);
+  for(let el of modal.querySelectorAll('[data-life]'))OceanArt.portrait(el,+el.dataset.life);
   const form=$('#fishSetup');modal.scrollTop=0;
   const guide=()=>say('#seaGuide',['5 umpan · Ikan santai dan tali lebih kuat','4 umpan · Ikan lincah dan arus berubah','3 umpan · Tarikan kuat dan hiu muncul lebih awal'][form.elements.mode.value]);
   guide();form.onchange=guide;
@@ -70,7 +73,7 @@ window.Ocean=(()=>{
  function start(run){
   dispose();modal.close();session=null;current=2;user.level=run.level;
   const {mode,level,topic}=run,stock=5-mode;
-  user.ocean??={fish:Array(16).fill(0),gold:0,wins:0,best:0};const stats=user.ocean;stats.mode=mode;
+  user.ocean??={fish:Fish.inventory(),gold:0,wins:0,best:0};const stats=user.ocean;stats.mode=mode;stats.fish=book();
   const R=live={abort:new AbortController(),frame:0},on=(el,k,fn)=>el.addEventListener(k,fn,{signal:R.abort.signal});
   document.body.classList.add('in-battle');main.className='battle ocean';window.scrollTo(0,0);
   main.innerHTML=`<div class="b-head">
@@ -110,6 +113,20 @@ window.Ocean=(()=>{
   function hud(){
    if(sim.t> alertUntil)note.hidden=true;
    if(state==='land'){say('#seaStatus','Ikan tertangkap!');meter.hidden=true;return}
+   const shock=sim.stun>0;
+   main.classList.toggle('shock',shock);
+   for(const b of buttons){
+    const k=b.dataset.hold;
+    b.classList.toggle('rescue',shock&&k===(sim.direction===1?'right':'left'))
+   }
+   if(shock){
+    const seconds=sim.stun.toFixed(1).replace('.',',');
+    const dir=sim.direction===1?'kanan →':'kiri ←';
+    meter.hidden=true;$('#seaSub').hidden=false;
+    say('#seaStatus','⚡ Tahan panah '+dir);
+    say('#seaSub',seconds+' detik lagi · Bebas '+Math.floor(sim.escape*100)+'%');
+    main.classList.remove('biting');return
+   }
    const reel=!!sim.catch;
    meter.hidden=!reel;$('#seaSub').hidden=reel;
    if(reel){needle.style.left=(100*sim.tension)+'%'}
@@ -119,7 +136,8 @@ window.Ocean=(()=>{
    else if(reel){
     title=!sim.started?'Tahan Gulung untuk menarik':sim.tension>.69?'Lepas Gulung sekarang!':sim.tension<.20?'Tahan Gulung sekarang!':keys.up?'Tarik… jaga di hijau':'Tahan Gulung lagi';
    }else if(sim.flow)sub='Arus '+(sim.current>0?'ke kanan →':'ke kiri ←')+' · Ketuk ikan untuk membidik';
-   if(sim.stun>0)title='Sengatan ubur-ubur!';
+   if(sim.surge>0&&sim.started)title=sim.tension>.51?'Lepas! Ikan meronta!':sim.tension<.20?'Tahan Gulung sekarang!':'Ikan meronta! Jaga di hijau';
+   if(sim.charge&&!reel){title='⚡ Awas sengatan!';sub='Jauhi lingkaran merah muda'}
    if(sim.wrap>0)title='Ketuk Gulung '+sim.wrap+'× lagi!';
    say('#seaStatus',title);say('#seaSub',sub);
    main.classList.toggle('biting',reel||sim.wrap>0)
@@ -130,10 +148,10 @@ window.Ocean=(()=>{
    for(let k=0;k<20;k++){n=makeQuestion(t,level,false);if(!q||n.expr!==q.expr||n.answer!==q.answer)break}
    q=n;sim=new Fish(run.i,mode,q,stats.fish,notify);art=OceanArt.scene(canvas,sim);
    top();hud();checkpoint();tone([392,523,659]);
-   if(run.i===2)flash('Jauhi ubur-ubur merah muda.',2.8);
+   if(run.i===(mode?0:1))flash('⚡ Jauhkan kail dan tali dari ubur-ubur.',3);
    if(run.i===4)flash('Terlilit gurita? Ketuk Gulung 3 kali.',3);
    if(run.i===(mode===2?3:6))flash('Hiu datang! Jauhi jalur merah.',3);
-   if(run.i===9)flash('Misi terakhir · Tangkap Raja Bintang!',3);
+   if(run.i===9)flash('Misi terakhir · Kejar ikan legendaris!',3);
    previous=performance.now()
   }
   function notify(k,value){
@@ -141,7 +159,13 @@ window.Ocean=(()=>{
    if(k==='bite'){
     reset();tone([587,740,880]);art.burst();flash('Ikan menyambar! Tahan Gulung.',2.1)
    }
-   if(k==='shock'){tone([290,140]);flash('Kail tersengat sesaat.',1.1)}
+   if(k==='shock'){
+    reset();tone([440,123,370,92]);flash('⚡ Tersengat! Tahan '+(value>0?'kanan →':'kiri ←'),sim.shockLimit);hud()
+   }
+   if(k==='escape'){
+    reset();tone([410,640,880]);art.burst();flash(value?'Bebas! Tahan Gulung lagi.':'Bebas! Ketuk ikan lagi.',2);hud()
+   }
+   if(k==='surge'){tone([275,206]);if(sim.shark.phase!=='warn')flash('Ikan meronta! Awas tali putus.',.85)}
    if(k==='warn'){tone([220,185]);flash('Hiu! Keluar dari jalur merah.',1.25)}
    if(k==='wrap'){reset();tone([270,195]);flash('Lepaskan gurita! Ketuk Gulung 3×.',2)}
    if(k==='wiggle')tone([390+70*(3-value)]);
@@ -151,7 +175,7 @@ window.Ocean=(()=>{
     show('wrong','Coba lagi',`<p>Ikan bernomor ${value.answer} belum tepat. ${q.hint}</p>${q.pic}`)
    }
    if(k==='loss'){
-    run.bait--;checkpoint();say('#bait','Umpan '+run.bait+'/'+stock);
+    note.hidden=true;hud();run.bait--;checkpoint();say('#bait','Umpan '+run.bait+'/'+stock);
     tone([380,290,185]);
     if(!run.bait)return summary(false,value);
     show('loss','Umpan terlepas',`<p>${value}</p><p>Sisa umpan ${run.bait}. Kamu masih bisa mendapatkan bintang untuk soal ini.</p>`)
@@ -171,7 +195,7 @@ window.Ocean=(()=>{
   function landed(){
    const {id,novel,right,coins}=remaining;
    show('caught',novel?'Koleksi baru!':'Ikan tertangkap!',`<canvas class="caughtFish" width="270" height="172"></canvas>
-    <h3>${Fish.names[id]}</h3><div class="oPrize">${Fish.tiers[id%4]} · ${right?'★ +1 · ':''}+${coins} koin</div>
+    <h3>${Fish.names[id]}</h3><div class="oStyle">${Fish.styles[Fish.style(id)]} · ${Fish.zones[sim.zone]}</div><div class="oPrize">${Fish.tiers[id%4]} · ${right?'★ +1 · ':''}+${coins} koin</div>
     <p>${q.expr.includes('?')?'Bagian berwarna':q.expr} = <b>${q.answer}</b></p>
     <details><summary>Cara menghitung</summary>${q.pic}${q.reason}</details>`);
    OceanArt.portrait($('.caughtFish'),id)
@@ -191,7 +215,9 @@ window.Ocean=(()=>{
      <li>Ketuk ikan atau tekan 1–4 sesuai urutan ikan dari atas. Tunggu kail sampai di sasaran.</li>
      <li>Kemudi manual memakai ← → atau A/D. Tahan ↓ atau S untuk mengulur, ↑ atau W atau Spasi untuk menggulung.</li>
      <li>Setelah ikan menyambar, tahan Gulung sampai mendekati jingga. Lepas sebentar lalu tahan lagi sebelum tali kendur.</li>
-     <li>Jauhi karang dan ubur-ubur. Ketuk Gulung tiga kali jika gurita melilit. Hindari serangan hiu dengan mengubah kedalaman.</li>
+     <li>Ketika ikan meronta, tegangan naik lebih cepat. Lepas Gulung sebentar jika penanda mendekati jingga.</li>
+     <li>⚡ Ubur-ubur bisa menyengat kail atau tali. Tahan kemudi yang menyala sampai bebas. Jika terlambat, satu umpan hilang. Ubur-ubur yang memudar tidak menyengat selama 9 detik.</li>
+     <li>Jauhi karang. Ketuk Gulung tiga kali jika gurita melilit. Hindari serangan hiu dengan mengubah kedalaman.</li>
      <li>Ketuk soal untuk bantuan. Koin dan ikan tersimpan setelah setiap tangkapan.</li></ul></details>`:''}
     ${kind==='finish'?'<button class="plain wide" id="oView">Lihat Akuarium</button>':''}
     <button id="oLeave" class="plain wide">Keluar ke Mini Game</button>`;
@@ -214,6 +240,7 @@ window.Ocean=(()=>{
   }
   function press(dir,id){
    if(state!=='play'||holds.has(id))return;
+   if(sim.stun&&dir!=='left'&&dir!=='right')return;
    if(dir==='up'&&sim.wrap){sim.wiggle();return}
    holds.set(id,dir);keys[dir]=true;
    buttons.find(b=>b.dataset.hold===dir).classList.add('pressed')
