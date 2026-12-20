@@ -26,7 +26,7 @@ Mathoria adalah aplikasi numerasi berbahasa Indonesia untuk anak. Milo si kucing
 - **Tank Angka** – kemudikan tank di Green Valley dan hancurkan tiga perisai Titan.
 - **Pancing Pintar** – jelajahi empat perairan dan kumpulkan 32 jenis ikan di akuarium.
 - **Bom Labirin** – temukan kristal jawaban dan bawa ke portal di sepuluh ruang.
-- **Roket Bintang** – pindahkan roket ke jalur yang tepat untuk meraih bintang.
+- **Roket Bintang** – terbang melewati empat wilayah, kalahkan tiga bos, dan pecahkan kode angka di tiap misi.
 
 ## Menjalankan aplikasi
 
@@ -82,3 +82,22 @@ Simpanan lokal diperbarui setelah misi selesai, jawaban salah, atau umpan hilang
 - Ikan lincah berubah kecepatan. Ikan berliku lebih sering berpindah kedalaman. Penyelam menarik kail lebih dalam saat tali kendur. Petarung meronta lebih kuat dan lebih sering. Lepaskan Gulung sebentar jika tegangan melonjak mendekati jingga.
 - Ubur-ubur muncul sejak misi kedua di mode Tenang dan sejak awal di Berarus atau Ganas. Waktu membebaskan kail berturut-turut 4,5 detik, 3,5 detik, dan 2,8 detik. Gagal menghindar menghabiskan satu umpan. Berhasil lolos membuat ubur-ubur tidak berbahaya selama sembilan detik. Pilih kembali sasaran jika kail kosong, atau gulung lagi jika ikan masih terkait.
 - Setiap perairan memiliki delapan jenis. Ikon gembok menandai ikan yang belum pernah ditangkap. Jenis yang belum dimiliki lebih sering muncul sebagai hadiah. Setelah mendapatkan Raja Bintang, pemain berkesempatan menemukan Phoenix Laut pada misi terakhir. Data 16 jenis awal tetap memakai nomor koleksi yang sama.
+
+
+## Roket Bintang · V5.4
+
+Satu perjalanan berisi sepuluh misi. Pilih Komet untuk tembakan cepat, Kilat untuk manuver lincah, atau Titan untuk satu nyawa tambahan dan perisai lebih lama. Pilih topik serta kesulitan soal terpisah dari kecepatan musuh. Mode Santai, Seru, dan Ekstrem memberi lima, empat, dan tiga nyawa sebelum bonus Titan.
+
+| Aksi | Komputer | HP |
+| --- | --- | --- |
+| Terbang dan membidik | Panah, WASD, atau seret di arena | Geser di arena atau tahan arah |
+| Perisai | Spasi | Ketuk Perisai |
+| Menembak inti | Angka 1–4 dari kiri atau klik jawaban | Ketuk hasil hitungan |
+| Bantuan visual | Klik soal | Ketuk soal |
+| Jeda | P, Esc, atau tombol jeda | Tombol jeda |
+
+Tembakan roket berlangsung otomatis. Bidik kapal, ranjau, atau asteroid dengan garis pemandu. Ambil perisai biru untuk menahan serangan atau petir ungu untuk mempercepat tembakan. Pada misi 4, Capit Merah menyebar tiga peluru. Pada misi 7, Kumbang Surya melepas ranjau yang mengejar. Pada misi 10, Naga Kosmik membidik dua jalur laser. Tinggalkan area merah sebelum laser menyala.
+
+Setelah pertahanan runtuh, serangan berhenti. Hitung tanpa batas waktu untuk menembak inti. Jawaban pertama yang benar memberi satu bintang, sepuluh koin, dan pemulihan satu nyawa hingga batas maksimum sebelum misi berikutnya. Jawaban yang diperbaiki memberi lima koin. Mengalahkan bos memberi tambahan 15 koin.
+
+Simpanan lokal setiap profil memuat misi, soal, pilihan yang sudah dicoba, nyawa, koin, dan bintang. Jika keluar saat terbang, pertempuran misi aktif dimulai ulang dengan sisa nyawa. Jika keluar saat memilih jawaban, pemain langsung kembali ke soal yang sama. Saat nyawa habis, ulangi misi aktif dengan nyawa penuh. Skor matematika tidak berkurang karena tabrakan.

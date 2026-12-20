@@ -1,0 +1,96 @@
+/* Roket Bintang */
+dialog:has(#hangar){width:min(465px,95vw);padding:21px 23px}
+dialog:has(#hangar) h2{margin:0 36px 6px 0}
+#hangar p{font-size:14px;margin:7px 0 10px;text-align:left}
+#hangar h4{margin:10px 0 6px}
+#hangar .levels span{padding:8px 0}
+#hangar [name=ship]+span{color:#f8faff;background:linear-gradient(#19234f9c,#090a30ed),url(art/galaxy.webp) 0 0/230% auto;border:3px solid #2b305b;font-weight:1000;padding:7px 0;gap:3px}
+#hangar [name=ship]:checked+span{border-color:#21d6ff;box-shadow:0 0 0 2px #5a36ce;color:#fff2a0}
+#hangar canvas{display:block;width:min(92%,99px);height:auto}
+#hangar small{font-size:12px;color:#c8d5ff}
+#hangar label[for=choose]{margin-top:13px}
+#hangar #launchInfo{display:block;color:#5d5e80;margin:11px 0 0;font-size:14px}
+#hangar .primary{margin-top:10px}
+#resumeTrip{display:block;width:100%;padding:10px;border-radius:12px;background:#e0f7ff;color:#2251a2}
+.orbit.battle{background:radial-gradient(ellipse at top,#283561,#100e2e 67%);grid-template-rows:auto minmax(0,1fr) auto;gap:11px}
+.orbit .b-map{color:#9cedff;letter-spacing:.5px}
+.orbit .b-life{display:block}.orbit #hearts{font-size:21px;letter-spacing:1px;margin-top:4px}
+.orbitField{isolation:isolate;position:relative;width:min(100%,152dvh);height:100%;min-height:0;margin:auto;overflow:hidden;outline:2px solid #89baff80;border-radius:22px;background:#05082b;box-shadow:0 4px #02051d}
+.orbitField>canvas{display:block;position:absolute;width:100%;height:100%;inset:0;touch-action:none;outline:none;cursor:crosshair}
+.missionHUD,.opener,.coreLock,.signal{position:absolute;left:50%;transform:translateX(-50%);text-align:center}
+.missionHUD{top:7px;pointer-events:none;background:#07092aa6;border-radius:16px;padding:5px 14px 8px;width:min(54%,320px);font-size:13px;color:#e9edff}
+.enemyBar{height:5px;background:#433361;border-radius:8px;margin-top:4px;overflow:hidden}
+.enemyBar i{width:100%;display:block;background:linear-gradient(90deg,#fe4c85,#ffcf5e);height:100%;transition:width .15s}
+.opener{width:max-content;max-width:95%;top:52%;display:grid;place-items:center;gap:11px;pointer-events:none}
+#takeoff{border-radius:20px;padding:14px 32px;background:linear-gradient(#894eff,#602be5);box-shadow:0 5px #391497,0 0 28px #8470ff94;border:2px solid #cdabff;font-size:20px;pointer-events:auto}
+.opener span,.signal,.coreLock>b{background:#0b0d35df;padding:6px 14px;border-radius:15px;font-size:15px;color:#e1edff}
+.signal{top:10%;color:#ffec93;width:max-content;max-width:94%;pointer-events:none}
+.coreLock{width:min(94%,685px);top:42%;display:grid;justify-items:center;gap:13px}
+.codes{display:grid;width:100%;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.4vw,16px)}
+.codes button{position:relative;padding:20px 3px 14px;min-height:64px;background:linear-gradient(#3e62ad,#181a53);border:2px solid #8decff;box-shadow:0 4px #114785,inset 0 0 12px #4ab9ff55;border-radius:19px;font-size:clamp(18px,3.4vw,32px);font-weight:1000;overflow-wrap:anywhere}
+.codes small{position:absolute;left:8px;top:4px;font-size:12px;color:#94eaff}
+.codes button:disabled{opacity:.5;text-decoration:line-through;border-color:#ff726c}
+.codes button:hover:enabled{border-color:#ffe072;background:#523bb4}
+.orbitKeys{width:min(100%,1120px);margin:auto;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.jetKeys{display:flex;gap:9px}
+.orbitKeys button{height:54px;background:linear-gradient(#384f8a,#283264);border:1px solid #7184be;box-shadow:0 3px #050821;border-radius:16px;min-width:64px;touch-action:none;-webkit-touch-callout:none}
+.jetKeys button.pressed{background:#6350de;transform:translateY(2px)}
+#pulse{min-width:138px;padding:0 10px;background:linear-gradient(#148edb,#2548b4);border:2px solid #73ecff;box-shadow:0 3px #101669}
+#pulse:disabled{filter:saturate(.45)}
+.radioPilot{display:grid;justify-items:center;text-align:center;gap:3px}
+.radioPilot b{font-size:18px;color:#ffe291}.radioPilot small{color:#c4d6ff;font-size:14px}
+.orbit .b-menu{background:linear-gradient(#2a3265,#1b1642);border-color:#716dbe}
+.orbit .shipMedal{display:block;width:150px;margin:14px auto 0;filter:drop-shadow(0 3px 17px #7b74ff88)}
+.orbit .prize{color:#ffec85;font-weight:1000}
+.orbit .b-menu h3{margin:10px 0}
+@media(max-width:760px){
+ .orbit .b-map{font-size:12px}
+ .orbit #hearts{font-size:17px;margin:1px 0}
+ .orbitKeys{gap:7px}
+ .jetKeys{gap:6px}
+ .orbitKeys button{min-width:45px;height:47px;border-radius:13px}
+ #pulse{min-width:90px;font-size:14px;padding:0 6px;gap:4px}
+ .radioPilot small{display:none}.radioPilot b{font-size:14px}
+ .orbitField{border-radius:14px}
+ .signal,.opener span,.coreLock>b{font-size:13px}
+ .missionHUD{font-size:12px}
+}
+@media(max-width:440px){
+ dialog:has(#hangar){padding:19px 15px}
+ #hangar small{font-size:10px}
+ .orbit #mathCard{gap:6px}
+ .orbit #formula{font-size:20px}
+ .codes button{font-size:clamp(15px,4.9vw,22px);min-height:55px;padding:16px 0 8px;border-radius:14px}
+ .opener span{font-size:12px;padding:5px 7px}
+ .radioPilot b{font-size:13px}
+ #pulse{min-width:76px;font-size:13px}
+}
+@media(max-width:355px){
+ .orbit #gold,#pulse svg{display:none}
+ .orbit #wave{font-size:10px}
+ #hangar .levels{gap:6px}
+ .orbit #formula{font-size:18px}
+ .orbitKeys button{min-width:41px}
+}
+@media(orientation:landscape) and (max-height:510px){
+ .orbit.battle{gap:7px}
+ .orbit .b-map{display:none}
+ .orbit #hearts{font-size:16px}
+ .orbitKeys button{height:40px;border-radius:11px}
+ .radioPilot small{display:none}
+ .radioPilot b{font-size:14px}
+ .orbitField{width:min(100%,168dvh);border-radius:13px}
+ .missionHUD{top:2px;font-size:10px;padding:2px 10px 4px;width:42%}
+ .enemyBar{margin-top:1px;height:4px}
+ .opener{gap:7px;top:51%}
+ #takeoff{padding:7px 24px;font-size:16px}
+ .signal{top:1px}
+ .opener span{display:none}
+ .coreLock{top:37%;gap:5px}
+ .coreLock>b{font-size:12px;padding:3px 7px}
+ .codes button{min-height:43px;font-size:19px;padding:11px 0 5px;border-radius:11px}
+ .codes small{font-size:10px;top:2px}
+ .orbit .shipMedal{width:85px}
+}
+@media(max-height:655px){#hangar canvas{width:64px}#hangar p{font-size:13px}}
+
