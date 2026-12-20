@@ -13,7 +13,7 @@ const paths={
 };
 function icon(k,size=21){return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" fill="${k==='play'?'currentColor':k==='star'?'#ffcb24':'none'}" stroke="${k==='star'?'#f49a06':'currentColor'}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`}
 const games=['Tank Angka','Pancing Pintar','Bom Labirin','Roket Bintang'];
-const descriptions=['Bidik target dengan hasil yang tepat.','Tangkap ikan pembawa jawaban.','Jelajahi labirin dan buka peti angka.','Pilih jalur menuju bintang yang tepat.'];
+const descriptions=['Hindari ranjau dan kalahkan Titan di Green Valley.','Tangkap ikan pembawa jawaban.','Jelajahi labirin dan buka peti angka.','Pilih jalur menuju bintang yang tepat.'];
 const avatars=['🐱','🐼','🐰','🦊','🐯','🐸','🐨','🦁','🐶','🐵','🦉','🐧'];
 const clean=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const fresh=(name='Petualang',av=0)=>({name,av,stats:topics.map(()=>[0,0]),rounds:0,played:[0,0,0,0],perfect:0,level:0});
@@ -90,6 +90,7 @@ function scrollToGames(){
  heading.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
 }
 function render(i){
+ window.Tank?.dispose();
  modal.close();session=null;current=i;header();window.scrollTo(0,0);main.className='wrap';
  main.innerHTML=i===0?`<section class="hero"><h1>Petualangan<br><em>Angka Ajaib!</em></h1>
  <p>Belajar matematika sambil bermain bersama Milo.</p>
@@ -104,10 +105,12 @@ function achievements(){
  let badges=[['🌱','Langkah Pertama',user.rounds>0,'Selesaikan satu ronde'],['🎯','Tepat Semua',user.perfect>0,'Raih 5 bintang dalam satu ronde'],['🕹️','Penjelajah',user.played.every(Boolean),'Selesaikan keempat mini game'],['🏆','Ahli Angka',user.stats.slice(0,7).every(s=>s[0]>=5),'Raih 5 bintang di setiap topik hitung']];
  return `<h1>Prestasi ${clean(user.name)}</h1><p>${stars()} bintang dari ${total} soal · ${user.rounds} ronde selesai</p>
  <div class="badges">${badges.map(([icon,name,ok,tip])=>`<div class="${ok?'won':''}"><span>${icon}</span><b>${name}</b><small>${ok?'Berhasil diraih!':tip}</small></div>`).join('')}</div>
+ ${user.tank?'<p class="tank-record">Tank Angka · '+user.tank.wins+' kemenangan · '+user.tank.gold+' koin · Rekor '+user.tank.best+' bintang dari 10</p>':''}
  ${title('Hasil Belajar','trophy')}<div class="results"><p>Bintang diberikan untuk jawaban yang langsung tepat. Soal cerita dihitung di topik asalnya.</p>
  ${topics.slice(0,7).map((name,i)=>{let [n,m]=user.stats[i];return `<button onclick="setup(${i})">${name}<progress max="${m||1}" value="${n}"></progress>${icon('star',18)} ${n} / ${m} ${icon('right',16)}</button>`}).join('')}</div>`
 }
 function setup(t,g=-1,story=t===7&&g===-1){
+ if(g===0)return Tank.configure(t);
  popup(g!==-1?games[g]:story?'Soal Cerita':t===7?'Latihan Campuran':topics[t],`<form onsubmit="start(event,${g})">
  ${g!==-1?`<div class="cover g${g}"></div><p>${descriptions[g]}</p>`:''}
  <label for="choose">Topik</label><select id="choose">${[...topics.slice(0,7),'Campuran'].map((v,i)=>`<option value="${i}" ${t===i?'selected':''}>${v}</option>`).join('')}</select>

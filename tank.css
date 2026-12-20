@@ -1,0 +1,122 @@
+/* Tank Angka · Green Valley */
+.tank-record{padding:15px 20px;margin:23px 0;background:#e7f2ff;border-radius:14px;color:#305795}
+#tankSetup .cover{max-width:none;aspect-ratio:2.4}
+#tankSetup .cover b{position:absolute;bottom:10px;left:10px;font-size:12px;color:#fff;background:#102541d9;padding:7px 12px;border-radius:20px;letter-spacing:1px}
+#tankSetup p{font-size:14px;margin:10px 0 16px;text-align:left}
+#tankSetup h4{margin:12px 0 8px}
+#tankSetup .levels span{padding:8px}
+#pace{display:block;margin-top:10px;font-size:13px}
+dialog:has(#tankSetup){width:min(460px,95vw);padding:22px 24px}
+dialog:has(#tankSetup) h2{margin-bottom:12px}
+@media(max-height:710px){#tankSetup .cover{display:none}#tankSetup p{margin:6px 0 10px}}
+@media(max-width:395px){dialog:has(#tankSetup){padding:19px 15px}#tankSetup .levels span{padding:9px 3px}}
+html:has(.in-battle){scrollbar-gutter:auto;overflow:hidden}
+body.in-battle{overflow:hidden;height:100dvh;min-height:0}
+.in-battle>header{display:none}
+.in-battle #warning:not(:empty){position:fixed;bottom:0;z-index:21;font-size:10px;padding:2px;pointer-events:none}
+.battle{position:fixed;inset:0;z-index:20;height:100vh;height:100dvh;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;color:white;user-select:none;-webkit-user-select:none;touch-action:none;
+ background:radial-gradient(ellipse at 50% 18%,#334b80,#172844 67%,#101a33);
+ padding:max(9px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.battle [hidden]{display:none!important}
+.battle button{touch-action:manipulation;color:white;line-height:1.16;-webkit-tap-highlight-color:transparent}
+.battle:fullscreen{width:100vw;height:100dvh}
+.b-head,.console{display:flex;align-items:center;width:min(100%,1440px);margin:auto;gap:18px;justify-content:space-between}
+.b-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,36%) minmax(0,1fr)}
+.b-life{display:flex;gap:16px;align-items:center}
+.b-map{font-size:clamp(13px,1.4vw,19px);font-weight:1000;letter-spacing:1.4px;color:#c6ed86}
+#hearts{font:900 25px/1 Arial;color:#ff6573;white-space:nowrap;letter-spacing:2px;text-shadow:0 3px #9d2045}
+#hearts span{color:#526283;text-shadow:0 2px #0d213d}
+#mathCard{position:relative;display:flex;flex-direction:column;background:linear-gradient(#fffce9,#ffeab7);border:2px solid #fff3c8;box-shadow:0 4px #b67736,inset 0 -2px #ffd56e;border-radius:16px;padding:5px 29px;gap:2px;min-height:63px}
+#mathCard strong{font-size:clamp(23px,2.2vw,32px);font-weight:1000;color:#26234c;display:flex;justify-content:center;align-items:center;gap:9px;white-space:nowrap}
+#mathCard i{position:absolute;right:9px;top:calc(50% - 12px);font-style:normal;border-radius:50%;background:#f6d387;color:#795111;font-size:17px;width:23px;line-height:23px}
+#mathCard .parts{width:91px;border-color:#584c9d;background:#584c9d}
+#mathCard .parts i{position:static;height:24px;border-radius:0;width:auto;background:white}
+#mathCard .parts i.paint{background:#a582fa}
+#formula:has(.parts){font-size:17px}
+#wave{color:#946021;letter-spacing:1.8px;font-size:12px}
+.b-info{display:flex;align-items:center;gap:9px;justify-content:flex-end}
+.b-info button,#boost,#shoot{border-radius:14px;background:linear-gradient(#405984,#304670);border:1px solid #6480b3;box-shadow:0 3px #0c1832}
+.b-info button{height:43px;width:43px;font-size:22px;flex-shrink:0}
+#gold{color:#ffda61;background:#111e38;padding:8px 12px;border-radius:30px;font-size:18px;white-space:nowrap}
+.stage{position:relative;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;isolation:isolate}
+.stage canvas{border-radius:21px;box-shadow:0 0 0 3px #819fc755,0 6px 0 #0d1c34,0 12px 30px #050a1c38;touch-action:none;cursor:crosshair;outline:none;display:block;max-width:100%;max-height:100%}
+.b-toast{position:absolute;max-width:min(92%,590px);padding:9px 16px;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;border-radius:18px;box-shadow:0 3px 0 #11274b4d;background:#132343e8;color:white;pointer-events:none;text-align:center;font-size:clamp(13px,1.4vw,18px);font-weight:900}
+.b-toast.win{background:#125639f5;color:#fff7af}.b-toast.danger{background:#872338eb}.b-toast.boss{background:#572389ea}
+.console{justify-content:center;min-height:56px}
+.b-guide{text-align:left;display:flex;flex-direction:column;gap:4px}
+.b-guide>b{color:#ffe484;font-size:17px}
+.b-guide span{font-size:14px;color:#cbd9f5}
+.battle #shoot,.battle #boost{height:49px;padding:0 20px;gap:6px;font-size:24px}
+.battle #shoot{background:linear-gradient(#ffb838,#fa7021);border-color:#ffcd67;box-shadow:0 4px #b14b1c;text-shadow:0 2px #a44413}
+.battle #boost{background:linear-gradient(#a068ff,#7442ee);border-color:#cf9bff;box-shadow:0 4px #5022b8;color:#ffed84}
+.battle #boost:disabled{filter:saturate(.48);opacity:.8}
+.battle #boost span,.battle #shoot span{font-size:16px;color:#fff}
+.battle #shoot:active,.battle #boost:active{transform:translateY(2px)}
+.stick,.touch{display:none}
+.b-layer{position:absolute;inset:0;display:grid;place-items:center;background:#101c3bbf;backdrop-filter:blur(5px);padding:12px;touch-action:pan-y}
+.b-menu{width:min(425px,100%);max-height:calc(100dvh - 32px - env(safe-area-inset-bottom) - env(safe-area-inset-top));overflow-y:auto;overscroll-behavior:contain;border:2px solid #5075aa;background:linear-gradient(#294473,#182e51);border-radius:26px;text-align:center;padding:22px;box-shadow:0 6px #101c39;touch-action:pan-y}
+.b-menu h2{justify-content:center;font-size:26px;color:#ffdf81}
+.b-menu h3{margin-block:15px}.b-menu p,.b-menu li{color:#e0ecff;font-size:15px;margin:10px 0}
+.b-menu .wide{margin-top:12px}.b-menu button.plain{color:#533bae}
+.b-menu .plate{color:#352f6a}.b-menu details{background:#162a4d;padding:11px;margin-top:14px}
+.b-menu summary{color:#cbdcff}.b-menu ul{text-align:left;margin:0;padding-left:17px}
+.emblem{font-size:60px}
+@media(max-width:1040px){.b-life{display:block}.b-map{font-size:12px;margin-bottom:3px}.b-info{gap:6px}.b-info button{width:37px;height:37px}#gold{padding:7px 9px;font-size:15px}}
+@media(pointer:coarse),(max-width:860px),(max-height:480px){
+ .console{gap:12px;justify-content:space-evenly}
+ .b-guide .kb{display:none}.b-guide .touch{display:block}
+ .stick{width:86px;aspect-ratio:1;position:relative;display:grid;place-items:center;touch-action:none;border:2px solid #617ca6;border-radius:50%;background:radial-gradient(#516897,#152a51 65%);box-shadow:inset 0 4px 10px #081933}
+ .stick:before,.stick:after{content:'';position:absolute;width:90%;height:3px;background:#a9c7ff66}
+ .stick:after{transform:rotate(90deg)}
+ .stick i{width:51%;aspect-ratio:1;border-radius:50%;background:linear-gradient(150deg,#bddeff,#5d98ef);border:2px solid #b6d6ff;box-shadow:0 4px #224278,0 6px 10px #0e2145;z-index:1;pointer-events:none}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .battle{padding-inline:7px;gap:9px}
+ .b-head{grid-template-columns:1fr auto;gap:7px;padding-inline:2px}
+ .b-life{display:flex;gap:9px}.b-map{font-size:10px;letter-spacing:.8px;margin:0}
+ #hearts{font-size:20px;letter-spacing:1px}
+ #mathCard{grid-area:2/1/3/3;min-height:48px;flex-direction:row;gap:13px;padding:6px 24px 6px 6px;border-radius:13px}
+ #wave{font-size:11px;letter-spacing:.6px}
+ #mathCard strong{font-size:23px}
+ #mathCard #formula:has(.parts){font-size:14px;gap:5px}#mathCard .parts{width:72px}
+ .b-info button{width:33px;height:33px;border-radius:10px;font-size:18px}
+ #gold{font-size:14px;padding:6px}
+ .console{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;padding-inline:4px}
+ .b-guide>b{font-size:12px}.b-guide span{font-size:11px;line-height:1.3}
+ .stick{width:clamp(73px,22vw,98px)}
+ .battle #boost,.battle #shoot{padding:0;flex-direction:column;width:60px;height:60px;border-radius:50%;gap:0}
+ .battle #boost span,.battle #shoot span{font-size:12px}
+ .stage canvas{border-radius:14px}
+}
+@media(max-width:380px) and (orientation:portrait){
+ .b-map{display:none}.b-head{gap:6px}.b-guide .touch{font-size:10px}
+ .console{gap:5px;padding:0}.battle #boost,.battle #shoot{width:53px;height:53px}
+ #mathCard #formula:has(.parts){font-size:12px}#mathCard .parts{width:62px}
+}
+@media(orientation:landscape) and (max-width:920px),(orientation:landscape) and (max-height:480px){
+ .battle{grid-template-rows:auto minmax(0,1fr);padding:5px max(env(safe-area-inset-right),8px) max(env(safe-area-inset-bottom),7px) max(env(safe-area-inset-left),8px);gap:7px}
+ .b-head{gap:6px;grid-template-columns:1fr 38% 1fr}
+ #mathCard{min-height:42px;padding:4px 23px 4px 5px;flex-direction:row;gap:7px}
+ #mathCard i{right:4px;top:calc(50% - 9px);width:18px;line-height:18px;font-size:14px}
+ #mathCard strong{font-size:20px}#wave{font-size:10px;letter-spacing:.5px}
+ #mathCard #formula:has(.parts){font-size:12px;gap:4px}#mathCard .parts{width:60px}
+ #hearts{font-size:19px}.b-info button{height:32px;width:32px;border-radius:10px;font-size:17px}
+ #gold{font-size:14px;padding:6px}.b-map{font-size:10px}
+ .stage{margin-inline:84px 68px}
+ .battle .console{display:flex;position:absolute;inset:55px max(env(safe-area-inset-right),6px) max(env(safe-area-inset-bottom),8px) max(env(safe-area-inset-left),6px);flex-direction:column;align-items:flex-end;justify-content:center;pointer-events:none;width:auto}
+ .console .b-guide{display:none}.console>*{pointer-events:auto}
+ .stick{position:absolute;left:0;width:76px;display:grid}
+ .battle #boost,.battle #shoot{width:59px;height:59px;border-radius:50%;flex-direction:column;gap:0;padding:0}
+ .battle #boost span,.battle #shoot span{font-size:11px}
+ .b-toast{padding:6px 10px;font-size:12px}
+}
+@media(orientation:landscape) and (max-width:690px){
+ .b-info #bSound,.b-map,#wave{display:none}
+ .stage{margin-inline:65px 55px}.stick{width:62px}
+ .battle #boost,.battle #shoot{width:48px;height:48px}
+ #mathCard #formula:has(.parts){white-space:normal}
+}
+@media(orientation:landscape) and (max-width:510px){
+ .b-info #expand,#gold{display:none}#hearts{font-size:16px}#mathCard strong{font-size:16px}
+}
+.battle:has(.b-layer:not([hidden])){touch-action:auto}

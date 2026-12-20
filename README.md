@@ -7,7 +7,7 @@ Mathoria adalah aplikasi numerasi berbahasa Indonesia untuk anak. Milo si kucing
 ## Rancangan belajar
 
 1. Pilih nama panggilan dan avatar dari menu profil. Gunakan profil terpisah jika perangkat dipakai bergantian.
-2. Pilih topik dan tingkat Mudah, Sedang, atau Sulit. Setiap ronde berisi lima soal acak. Anak dapat berlatih tanpa batas waktu.
+2. Pilih topik dan tingkat Mudah, Sedang, atau Sulit. Latihan biasa berisi lima soal acak. Satu ekspedisi Tank Angka memuat sepuluh misi. Anak dapat berlatih tanpa batas waktu.
 3. Amati benda, kelompok, blok nilai tempat, garis bilangan, model luas, atau potongan pecahan. Buka petunjuk bila diperlukan.
 4. Coba lagi jika jawaban pertama meleset. Pelajari cara menghitung sebelum melanjutkan.
 5. Cek bintang, lencana, dan hasil per topik di Prestasi. Setiap soal menghasilkan satu bintang jika dijawab tepat pada percobaan pertama.
@@ -23,7 +23,7 @@ Mathoria adalah aplikasi numerasi berbahasa Indonesia untuk anak. Milo si kucing
 
 ## Arena permainan
 
-- **Tank Angka** – bidik dan tembak sasaran bernomor.
+- **Tank Angka** – kemudikan tank di Green Valley dan hancurkan tiga perisai Titan.
 - **Pancing Pintar** – tangkap ikan yang membawa hasil hitungan.
 - **Bom Labirin** – arahkan pemain di labirin dan gunakan bom untuk membuka peti jawaban.
 - **Roket Bintang** – pindahkan roket ke jalur yang tepat untuk meraih bintang.
@@ -33,3 +33,20 @@ Mathoria adalah aplikasi numerasi berbahasa Indonesia untuk anak. Milo si kucing
 Unduh ZIP dari GitHub, ekstrak semua berkas, lalu buka `index.html` di peramban modern. Untuk alamat penyimpanan yang konsisten, gunakan GitHub Pages atau jalankan `python -m http.server 8000` dari folder proyek. Aplikasi memakai HTML, CSS, dan JavaScript tanpa proses build.
 
 Progres disimpan dengan localStorage di peramban yang digunakan. Nama dan hasil belajar tidak dikirim oleh aplikasi ke server. Profil pada peramban yang sama bisa dibuka oleh pengguna perangkat lain. Gunakan nama panggilan. Menghapus data situs atau keluar dari sesi privat dapat menghapus simpanan.
+
+## Tank Angka · Green Valley
+
+Pilih topik, kesulitan matematika, dan tingkat pertempuran secara terpisah. Santai memberi lima nyawa, Normal empat, dan Ahli tiga. Kalahkan empat tipe tank bernomor sepanjang sepuluh misi. Pada misi 8–10, tembak jawaban yang tepat untuk menghancurkan perisai Titan satu per satu.
+
+| Aksi | Komputer | Layar sentuh |
+|---|---|---|
+| Gerak | WASD atau tombol panah | Tuas virtual |
+| Bidik dan tembak | Klik tank atau label angka | Ketuk tank atau angka |
+| Tembak lagi | Spasi, Q mengganti sasaran | Tahan Tembak |
+| Petir | E | Tombol petir |
+| Jeda | Esc atau P | Tombol jeda |
+| Petunjuk visual | Klik soal | Ketuk soal |
+
+Tank merah mengejar, tank oranye perlu dua tembakan, penembak ungu membidik dengan laser, dan tank merah muda menebar ranjau. Seberangi sungai lewat jembatan. Gunakan batu untuk berlindung. Peti kayu yang hancur memberi nyawa atau perisai. Tiga jawaban tepat beruntun mengisi serangan petir yang menembus penghalang. Jawaban keliru mengosongkan energi petir dan memunculkan petunjuk. Tembakan yang mengenai dinding tidak mengurangi bintang.
+
+Bintang, koin, rekor akhir, dan jumlah kemenangan tersimpan per profil. Posisi pertempuran tidak disimpan ketika halaman ditutup.
