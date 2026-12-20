@@ -110,6 +110,7 @@ const OceanArt=(()=>{
   const c=canvas.getContext('2d',{alpha:false}),{path,line,oval,box,grad,glow}=ink(c);
   const bg=sheetImage();
   let W,H,water,deep,sz,ship,img=null,loaded=false,orientation=1;
+  const tagsByRow=new Map();
   let tags=[],sparkles=[],reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function background(){
    const tile=document.createElement('canvas');tile.width=canvas.width;tile.height=canvas.height;
@@ -207,7 +208,13 @@ const OceanArt=(()=>{
     }
     swimmer(c,f.sp,x,y,sz,f.dir,t);
     const font=cl(sz*20,15,24),w=Math.max(38,13+f.answer.length*font*.63),h=font+9;
-    const tx=x+(x<W/2?1:-1)*(sz*39+w/2+3),ty=y;
+    // Keep labels on the same side while crossing the middle of the bay.
+    let side=tagsByRow.get(f)??(x<W/2?1:-1);
+    const gap=sz*59+w+5;
+    if(x+gap>W)side=-1;
+    else if(x-gap<0)side=1;
+    tagsByRow.set(f,side);
+    const tx=x+side*(sz*(side===f.dir?39:58)+w/2+3),ty=y;
     box(tx-w/2,ty-h/2+2,w,h,10,'#103460a3');
     box(tx-w/2,ty-h/2,w,h,10,aim?'#ffe36d':'#fff','#193d68',1.6);
     c.fillStyle='#142b50';c.textAlign='center';c.textBaseline='middle';c.font='1000 '+font+'px Nunito, sans-serif';c.fillText(f.answer,tx,ty+1);
@@ -232,7 +239,7 @@ const OceanArt=(()=>{
  function portrait(canvas,id,motion=0){
   if(!canvas)return;
   let c=canvas.getContext('2d');c.clearRect(0,0,canvas.width,canvas.height);c.lineCap='round';c.lineJoin='round';
-  swimmer(c,id,canvas.width*.55,canvas.height*.56,Math.min(canvas.width/109,canvas.height/78),1,motion)
+  swimmer(c,id,canvas.width*.55,canvas.height*.59,Math.min(canvas.width/109,canvas.height/84),1,motion)
  }
  function aquarium(canvas,ids,t){
   const c=canvas.getContext('2d'),{oval,grad,box}=ink(c),w=canvas.width,h=canvas.height;
@@ -242,8 +249,8 @@ const OceanArt=(()=>{
   for(let j=0;j<40;j++)oval((j*143)%w,h-((t*32+j*41)%h),j%5+1,j%5+1,'#ffffff11','#ffffff55',1.2);
   ids.forEach((id,j)=>{
    let a=(t*(.074+j%4*.016)+j*1.7)%2;
-   swimmer(c,id,w*(.115+.77*(a<=1?a:2-a)),h*(.19+(j%4)*.204+.037*sin(t*2+j)),ids.length>6?.85:1.3,a<1?1:-1,t+j)
+   swimmer(c,id,w*(.115+.77*(a<=1?a:2-a)),h*(.265+(j%4)*.174+.032*sin(t*2+j)),ids.length>6?.85:1.3,a<1?1:-1,t+j)
   })
  }
- return {scene,portrait,aquarium}
+ return {scene,portrait,aquarium,preload:sheetImage}
 })();

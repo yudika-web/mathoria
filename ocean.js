@@ -36,6 +36,7 @@ window.Ocean=(()=>{
   modal.scrollTop=0;animate(0)
  }
  function configure(t){
+  OceanArt.preload();
   cancelAnimationFrame(collectionFrame);
   const saved=user.ocean?.checkpoint;
   const option=(label,key,list,active)=>`<h4>${label}</h4><div class="levels">${list.map((name,i)=>`<label><input type="radio" name="${key}" value="${i}" ${active===i?'checked':''}><span>${name}</span></label>`).join('')}</div>`;
@@ -108,6 +109,7 @@ window.Ocean=(()=>{
   }
   function hud(){
    if(sim.t> alertUntil)note.hidden=true;
+   if(state==='land'){say('#seaStatus','Ikan tertangkap!');meter.hidden=true;return}
    const reel=!!sim.catch;
    meter.hidden=!reel;$('#seaSub').hidden=reel;
    if(reel){needle.style.left=(100*sim.tension)+'%'}
@@ -155,7 +157,7 @@ window.Ocean=(()=>{
     show('loss','Umpan terlepas',`<p>${value}</p><p>Sisa umpan ${run.bait}. Kamu masih bisa mendapatkan bintang untuk soal ini.</p>`)
    }
    if(k==='land'){
-    art.burst();reset();state='land';delay=.5;
+    art.burst();reset();state='land';delay=.5;hud();
     const id=value.sp,novel=!stats.fish[id],right=!run.mistake,coins=(right?10:5)+[0,2,5,10][id%4];
     stats.fish[id]++;stats.gold+=coins;run.coins+=coins;user.stats[q.t][1]++;
     if(right){user.stats[q.t][0]++;run.score++}
