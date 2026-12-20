@@ -17,11 +17,14 @@ const games=['Tank Angka','Pancing Pintar','Bom Labirin','Roket Bintang'];
 const descriptions=['Hindari ranjau dan kalahkan Titan di Green Valley.','Hindari sengatan dan koleksi 32 jenis ikan.','Ledakkan peti, hindari monster, dan bawa kristal ke portal.','Tembus pertahanan musuh dan taklukkan tiga bos galaksi.'];
 const avatars=['🐱','🐼','🐰','🦊','🐯','🐸','🐨','🦁','🐶','🐵','🦉','🐧'];
 const clean=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const fresh=(name='Petualang',av=0)=>({name,av,stats:topics.map(()=>[0,0]),rounds:0,played:[0,0,0,0],perfect:0,level:0});
+const fresh=(name='Petualang',av=0)=>({name,av,stats:Array.from({length:11},()=>[0,0]),rounds:0,played:[0,0,0,0],perfect:0,level:0});
 const key='mathoria-v1';
 let db={people:[fresh()],id:0,sound:true},current=0,ctx,session=null;
 function warn(){ $('#warning').textContent='Penyimpanan lokal tidak tersedia. Progres hanya berlaku selama halaman ini terbuka.' }
 try{let data=JSON.parse(localStorage.getItem(key));if(data?.people?.[data.id])db=data}catch{warn()}
+for(const profile of db.people){
+ while(profile.stats.length<11)profile.stats.push([0,0])
+}
 let user=db.people[db.id];
 function save(){try{localStorage.setItem(key,JSON.stringify(db));return true}catch{warn();return false}}
 function tone(notes){
@@ -68,18 +71,6 @@ function go(i){
  else render(i)
 }
 function title(t,i,more=''){return `<div class="sectionTitle"><h2><span class="marker">${icon(i,25)}</span>${t}</h2>${more}</div>`}
-const colors=[['#e2f8eb','#20c781','#069965'],['#e4f2ff','#409eff','#2075df'],['#fff0d9','#ffad25','#f17609'],['#f1e8ff','#ae71fa','#8646e8'],['#ffe7ee','#fc7199','#e64271'],['#def8f8','#1acec1','#009d9a'],['#fff6cf','#ffbd1d','#f69111'],['#eaeaff','#8981ff','#544edb']];
-function symbol(i){
- let shapes=['M32 13v38M13 32h38','M13 32h38','M18 18l28 28M46 18 18 46','M13 32h38M32 12h.1M32 52h.1'];
- let body=i<4?`<path d="${shapes[i]}" stroke="url(#s${i})" stroke-width="12" stroke-linecap="round"/>`:
- i<6?`<text x="32" y="46" text-anchor="middle" font-size="${i===4?38:45}" stroke="url(#s${i})" stroke-width="1.7" fill="url(#s${i})" font-weight="1000">${i===4?'0,5':'x²'}</text>`:
- i===6?'<path d="M29 6A26 26 0 1 0 58 35H29Z" fill="url(#s6)"/><path d="M35 4V29H60Q58 7 35 4" fill="#ff8650"/>':
- '<rect x="5" y="14" width="54" height="39" rx="5" fill="#6766ea"/><path d="M32 18Q22 10 8 11V46Q22 45 32 52Q44 45 56 46V11Q42 10 32 18" fill="white" stroke="#948fff" stroke-width="3"/><path d="M32 18V50M14 22l11 3M14 30l11 3M39 25l11-3M39 33l11-3" stroke="#8d83f8" stroke-width="3" stroke-linecap="round"/><path d="M42 10v16l4-4 4 3V9" fill="#ff9153"/>';
- return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="s${i}" gradientUnits="userSpaceOnUse" x2="0" y2="57"><stop stop-color="${colors[i][1]}"/><stop offset="1" stop-color="${colors[i][2]}"/></linearGradient></defs>${body}</svg>`
-}
-function topicCards(detail=false){
- return `<div class="topics ${detail?'large':''}">${topics.map((v,i)=>`<button style="--bg:${colors[i][0]};--ink:${colors[i][2]}" onclick="setup(${i})">${symbol(i)}${v}${detail?`<small>${['Gabungkan dua kumpulan','Cari tahu sisanya','Hitung kelompok yang sama','Bagi benda sama rata','Lompat di garis bilangan','Perkalian berulang','Bagian dari satu utuh','Matematika sehari-hari'][i]}</small>`:''}</button>`).join('')}</div>`
-}
 function gameCards(detail=false){
  return `<div class="games">${games.map((v,i)=>`<button class="game" onclick="setup(7,${i})"><div class="cover g${i}"></div><div class="gameTitle">${v}<span>${icon('play',16)}</span></div>${detail?`<p>${descriptions[i]}</p>`:''}</button>`).join('')}</div>`
 }
@@ -99,9 +90,9 @@ function render(i){
  main.innerHTML=i===0?`<section class="hero"><h1>Petualangan<br><em>Angka Ajaib!</em></h1>
  <p>Belajar matematika sambil bermain bersama Milo.</p>
  <button class="primary" onclick="go(1)">${icon('play',19)}Mulai Belajar</button></section>
- ${title('Pilih Topik','book','<button class="link jump" onclick="scrollToGames()">Gulir ke game '+icon('down',18)+'</button>')}${topicCards()}
+ ${title('Pilih Topik','book','<button class="link jump" onclick="scrollToGames()">Gulir ke game '+icon('down',18)+'</button>')}${Study.cards(true)}
  ${title('Mini Game','pad','<button class="link" onclick="go(2)">Lihat semua '+icon('right',16)+'</button>')}${gameCards()}`:
- i===1?`<h1>Pilih Topik Belajar</h1><p>Mulai dari gambar, lalu pecahkan lima soal. Kamu bisa mencoba lagi!</p>${topicCards(true)}<button class="primary mix" onclick="setup(7,-1,false)">Latihan Campuran ${icon('right',16)}</button>`:
+ i===1?Study.page():
  i===2?`<h1>Mini Game</h1><p>Pilih arena, topik, dan tingkat kesulitanmu.</p>${gameCards(true)}${Rewards.strip()}`:i===4?Rewards.start():achievements();
 }
 function achievements(){
@@ -113,39 +104,36 @@ function achievements(){
  ${user.orbit?'<p class="tank-record">Roket Bintang · '+user.orbit.wins+' kemenangan · '+user.orbit.gold+' koin diraih · Rekor '+user.orbit.best+' bintang dari 10</p>':''}
  ${user.ocean?'<div class="o-record"><b>Pancing Pintar · '+user.ocean.wins+' kemenangan · '+user.ocean.gold+' koin diraih · Rekor '+user.ocean.best+' bintang dari 10</b><button onclick="Ocean.collection()">Akuarium saya '+user.ocean.fish.filter(Boolean).length+' / '+FishingTrip.names.length+' '+icon('right',16)+'</button></div>':''}
  ${title('Hasil Belajar','trophy')}<div class="results"><p>Bintang diberikan untuk jawaban yang langsung tepat. Soal cerita dihitung di topik asalnya.</p>
- ${topics.slice(0,7).map((name,i)=>{let [n,m]=user.stats[i];return `<button onclick="setup(${i})">${name}<progress max="${m||1}" value="${n}"></progress>${icon('star',18)} ${n} / ${m} ${icon('right',16)}</button>`}).join('')}</div>`
+ ${Study.ids.map(i=>{let name=Study.names[i],[n,m]=user.stats[i];return `<button onclick="setup(${i})">${name}<progress max="${m||1}" value="${n}"></progress>${icon('star',18)} ${n} / ${m} ${icon('right',16)}</button>`}).join('')}</div>`
 }
 function setup(t,g=-1,story=t===7&&g===-1){
  if(g===0)return Tank.configure(t);
  if(g===1)return Ocean.configure(t);
  if(g===2)return Labyrinth.configure(t);
  if(g===3)return Orbit.configure(t);
- popup(g!==-1?games[g]:story?'Soal Cerita':t===7?'Latihan Campuran':topics[t],`<form onsubmit="start(event,${g})">
- ${g!==-1?`<div class="cover g${g}"></div><p>${descriptions[g]}</p>`:''}
- <label for="choose">Topik</label><select id="choose">${[...topics.slice(0,7),'Campuran'].map((v,i)=>`<option value="${i}" ${t===i?'selected':''}>${v}</option>`).join('')}</select>
- <h4>Tingkat kesulitan</h4><div class="levels">${levels.map((x,i)=>`<label><input type="radio" name="level" value="${i}" ${i===user.level?'checked':''}><span>${x}</span></label>`).join('')}</div>
- ${g<0?`<label class="story"><input type="checkbox" name="story" ${story?'checked':''}> Gunakan soal cerita</label>`:''}
- <button class="primary wide">${icon('play',17)} Mulai ${g<0?'Latihan':'Bermain'}</button></form>`)
+ Study.setupForm(t,story)
 }
 function start(e,g){
  e.preventDefault();let data=new FormData(e.target);user.level=+data.get('level');save();
  begin(+$('#choose').value,user.level,!!data.get('story'),g)
 }
 function begin(t,l,story,g){
- modal.close();session={t,l,story,g,list:newSet(t,l,story),i:0,score:0,review:[]};
+ modal.close();session={t,l,story,g,list:Study.set(t,l,story),i:0,score:0,review:[]};
  current=g<0?1:2;header();tone([520,680]);question()
 }
 function display(str){return str.replace(/(\d+)\/(\d+)/g,'<span class="frac"><span>$1</span><span>$2</span></span>')}
 function question(){
  let s=session,q=s.q=s.list[s.i];s.tried=[];s.lock=false;s.resolved=false;
- let game=s.g>=0;
- main.className='wrap round';window.scrollTo(0,0);
- main.innerHTML=`<div class="roundBar"><button aria-label="Kembali" onclick="go(current)">${icon('back')}</button><b>${game?games[s.g]:s.story?'Soal Cerita':topics[q.t]}</b><span>${s.i+1} / 5</span><progress value="${s.i+1}" max="5"></progress>${icon('star')}${s.score}</div>
- <section class="quiz"><small>${topics[q.t]} · ${levels[s.l]}</small><h2 class="${s.story||q.expr.includes('?')?'word':''}">${s.story?q.prompt:display(q.expr)+(q.expr.includes('?')?'':' = ?')}</h2>
- ${!game||q.expr.includes('?')?q.pic:''}
- ${game?arena(s):`<div class="answers">${q.opts.map((x,i)=>`<button data-opt="${i}" onclick="answer(${i})">${display(x)}</button>`).join('')}</div>`}
+ main.className='wrap round s-round';window.scrollTo(0,0);
+ main.innerHTML=`<div class="roundBar"><button aria-label="Kembali" onclick="go(current)">${icon('back')}</button><b>${Study.names[q.t]}</b><span>${s.i+1} / 5</span><progress value="${s.i+1}" max="5"></progress>${icon('star')}${s.score}</div>
+ <section class="quiz s-quiz" style="--tint:${['#dbf8ef','#e2f1ff','#fff1d7','#f3eaff'][q.t%4]}">
+ <small>${s.story?'Soal Cerita · ':''}${levels[s.l]}</small>
+ <h2 class="${s.story||q.expr.includes('?')?'word':''}">${s.story?q.prompt:display(q.expr)+(q.expr.includes('?')?'':' = ?')}</h2>
+ ${Study.visual(q)}
+ <div class="answers ${q.opts.some(x=>x.length>9)?'s-long':''}">${q.opts.map((x,i)=>`<button data-opt="${i}" onclick="answer(${i})" aria-label="${x}">${display(x)}</button>`).join('')}</div>
  <div id="feedback" aria-live="polite"></div>
- <details><summary>💡 Petunjuk</summary>${game&&!q.expr.includes('?')?q.pic:''}${s.story&&!q.expr.includes('?')?q.expr+' = ? · ':''}${q.hint}</details></section>`
+ <details class="s-hint"><summary>${Study.item(14)} Petunjuk Milo</summary>${s.story&&!q.expr.includes('?')?q.expr+' = ? · ':''}${q.hint}</details></section>`;
+ Study.mount()
 }
 function answer(i){
  let s=session;if(!s||s.lock||s.resolved||s.tried.includes(i))return;
@@ -155,7 +143,7 @@ function answer(i){
   s.tried.push(i);tone([290,210]);
   if(s.tried.length===1){
    f.className='retry';f.textContent='Coba lagi! '+q.hint;
-   if(s.g===2)resetMaze();
+   f.scrollIntoView({block:'nearest'});
    return
   }
  }
@@ -171,15 +159,16 @@ function answer(i){
  f.className=ok?'correct':'retry';
  f.innerHTML=`<b>${win?'Tepat! +1 ⭐':ok?'Berhasil diperbaiki!':'Jawaban yang tepat adalah '+q.answer+'.'}</b><div>${s.story&&!q.expr.includes('?')?q.expr+' = '+q.answer+'. ':''}${q.reason}</div>
  <button class="primary" onclick="next()">${s.i===4?'Lihat Hasil':'Soal Berikutnya'} ${icon('right',16)}</button>`;
- f.scrollIntoView({block:'nearest',behavior:'smooth'})
+ f.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
 }
 function next(){
  let s=session;if(!s?.resolved||s.done)return;
  if(++s.i<5)return question();
  s.done=true;window.scrollTo(0,0);tone([523,659,784,1047]);
- main.innerHTML=`<section class="quiz finish"><div class="medal">🏆</div><h1>${s.score===5?'Sempurna':'Ronde selesai'}, ${clean(user.name)}!</h1>
+ main.innerHTML=`<section class="quiz finish"><div class="s-cup">${Study.item(15)}</div><h1>${s.score===5?'Sempurna':'Ronde selesai'}, ${clean(user.name)}!</h1>
  <div class="bigStars">${seq(5,i=>`<span class="${i<s.score?'':'empty'}">${icon('star',44)}</span>`)}</div><p>${s.score} dari 5 soal langsung benar. +${25+5*s.score} XP · +${s.score*2} koin</p>
- <button class="primary" onclick="begin(session.t,session.l,session.story,session.g)">Main Lagi</button> <button class="plain" onclick="render(0)">Beranda</button>
- ${s.review.length?'<h3>Ayo pelajari kembali</h3>'+s.review.map(q=>`<details><summary>${q.prompt} → ${q.answer}</summary>${q.pic}${q.reason}</details>`).join(''):''}</section>`;
+ <button class="primary" onclick="begin(session.t,session.l,session.story,session.g)">Latihan Lagi</button> <button class="plain" onclick="render(1)">Pilih Topik</button>
+ ${s.review.length?'<h3>Ayo pelajari kembali</h3>'+s.review.map(q=>`<details><summary>${q.prompt}</summary>${Study.visual(q)}<b>Jawaban · ${q.answer}</b><div>${q.reason}</div></details>`).join(''):''}</section>`;
+ Study.mount()
 }
 render(0);

@@ -1,0 +1,155 @@
+/* Kelas Ajaib */
+.s-art,.s-item{display:inline-block;flex:none;aspect-ratio:1;vertical-align:middle;background:url(art/subjects.webp) no-repeat;width:48px}
+.s-item{background-image:url(art/counters.webp);width:30px}
+.s-hero{background:#dfdaff url(art/classroom.webp) 50% 47%/cover;border-radius:28px;padding:clamp(25px,3vw,40px) 4%;box-shadow:0 5px #d9d8fa}
+.s-hero h1{font-size:clamp(32px,3.6vw,49px);letter-spacing:-1.6px;line-height:1.1}
+.s-hero em{font-style:normal;color:var(--purple)}
+.s-hero p{margin:10px 0 20px;max-width:43%;color:#443964;font-weight:800}
+.s-progress{display:inline-flex;align-items:center;gap:8px;background:#ffffffda;color:#5532b7;font-size:14px;font-weight:900;padding:8px 13px;border-radius:30px}
+.s-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.s-cards button{position:relative;min-width:0;text-align:left;justify-content:start;padding:16px 12px;gap:14px;background:linear-gradient(115deg,var(--tint),color-mix(in srgb,var(--tint) 45%,white));border-radius:22px;border:1px solid color-mix(in srgb,var(--tint) 86%,#734e98);box-shadow:0 4px color-mix(in srgb,var(--tint) 80%,#7759b4)}
+.s-icon{display:grid;place-items:center;flex:none;border-radius:18px;background:#ffffff78;width:82px;height:82px}
+.s-icon i{width:68px;transition:transform .18s;filter:drop-shadow(0 4px 3px #3220711f)}
+.s-capt{display:grid;gap:5px}
+.s-capt b{font-size:clamp(17px,1.48vw,20px);letter-spacing:-.45px}
+.s-capt small{line-height:1.3;color:#595775;font-size:14px}
+.s-mark{display:flex;align-items:center;gap:4px;font-size:13px;color:#493b67;margin-left:auto}
+.s-capt{min-width:0;overflow-wrap:anywhere}.s-mark{flex:none}
+.s-home{grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}
+.s-home button{padding:11px 6px;gap:7px;justify-content:center;text-align:center;flex-direction:column;border-radius:17px}
+.s-home .s-capt b{font-size:15px}
+.s-home .s-icon{width:49px;height:49px;background:transparent}
+.s-home .s-icon i{width:100%}
+@media(hover:hover){
+ .s-cards button:hover{transform:translateY(-3px)}
+ .s-cards button:hover .s-art{transform:rotate(-6deg) scale(1.1)}
+}
+dialog:has(.s-form){width:min(486px,94%);scrollbar-gutter:stable}
+#dialogTitle .s-art{width:46px}
+.s-example{padding:12px 4px;text-align:center;color:#45336e}
+.s-example summary{list-style:none;padding:3px 0}
+.s-example summary:after{content:' ＋'}.s-example[open] summary:after{content:' −'}
+.s-example p{margin:8px 0;color:#6246ae}
+.s-example .plain{margin-top:10px;font-size:15px}
+.s-round{max-width:830px}
+.s-round .roundBar{font-size:17px}
+.s-quiz{background:linear-gradient(180deg,color-mix(in srgb,var(--tint) 55%,white),white 175px);box-shadow:0 5px 0 #e5e2f8,0 9px 28px #48327d0d}
+.s-quiz .word{max-width:690px;font-size:clamp(18px,2.2vw,24px);text-wrap:pretty}
+.s-quiz .answers{grid-template-columns:repeat(4,minmax(0,1fr))}
+.s-quiz .s-long{grid-template-columns:repeat(2,minmax(0,1fr))}
+.s-quiz .answers button{color:#44288a;min-height:59px;line-height:1.2;padding:7px;font-size:22px;overflow-wrap:anywhere}
+.s-quiz .answers.s-long button{font-size:19px}
+.s-hint{margin:14px auto 0;padding:6px 8px}
+.s-hint summary{display:flex;align-items:center;justify-content:center;gap:7px;min-height:36px}
+.s-hint summary:after{content:'＋'}.s-hint[open] summary:after{content:'−'}
+.s-hint .s-item{width:35px}
+.s-cup .s-item{width:100px;margin-bottom:14px}
+.finish>button{margin:6px}
+.s-visual,.s-old .plate{margin:12px 0 18px;padding:14px;border-radius:20px;background:linear-gradient(125deg,#f4f2ff,#eaf8ff);border:1px solid #dfebff;text-align:center}
+.s-visual canvas{display:block;width:min(100%,435px);height:auto;aspect-ratio:2;margin:0 auto;user-select:none;-webkit-user-select:none}
+.s-visual small,.s-old small{display:block;margin-top:7px;font-weight:800;color:#565779}
+.s-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-top:10px}
+.s-controls button,.s-count{border-radius:12px;border:1px solid #dcd4fb;background:white;padding:8px 13px;color:#5c3cbb;font-size:14px;min-height:40px;min-width:41px;box-shadow:0 2px #ded5fa}
+.s-controls button[aria-pressed=true]{color:white;background:#7046f4;box-shadow:0 2px #5436bd}
+.s-controls [data-action=left],.s-controls [data-action=right]{font-size:23px;line-height:1}
+.s-data{margin:0 auto;max-width:500px;font-size:16px}
+.s-data> b{display:block;color:#3c3266;margin-bottom:9px}
+.s-chart{display:flex;justify-content:center}
+.s-chart>div{flex:1;min-width:0}
+.s-col{height:134px;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;background:repeating-linear-gradient(to top,#a29bc72b 0 1px,transparent 1px 25%);border-bottom:2px solid #aba9c9}
+.s-col span{display:block;width:min(46%,47px);border-radius:9px 9px 0 0;background:linear-gradient(90deg,#0001,#fff3 28%,transparent 55%,#0001),var(--bar);box-shadow:inset 0 2px 1px #ffffff92}
+.s-col strong{font-weight:1000;color:#3b3260}
+.s-chart .s-item{display:block;margin:6px auto 3px;width:32px}
+.s-chart b,.s-picto b{font-size:14px}
+.s-data table{border-collapse:collapse;margin:0 auto;width:min(100%,330px);background:white;border-radius:13px;overflow:hidden}
+.s-data th,.s-data td{text-align:left;padding:4px 15px;font-size:15px}
+.s-data tr:nth-child(even){background:#f5f2ff}.s-data td,.s-data th+th{text-align:center}
+.s-data thead{background:#6846ce;color:white}.s-data .s-item{width:26px}
+.s-data th i{margin-right:7px}
+.s-picto{margin:auto;text-align:left}
+.s-picto>div{display:grid;grid-template-columns:76px 1fr;align-items:center;border-bottom:1px solid #d2d6e9;padding:4px}
+.s-picto span{display:flex;gap:2px;flex-wrap:wrap}
+.s-picto small{text-align:center}
+.s-old [hidden]{display:none!important}
+.s-old .plate>div{gap:8px}
+.s-old .plate .s-controls{display:flex;justify-content:center}
+.s-old .pile{background:#e2ddff;border-color:#d3cbf9;box-shadow:0 3px #c1bce0}
+.s-old .pile:last-child{background:#ffead6;border-color:#ffdaab;box-shadow:0 3px #eac9a9}
+.s-old .pile .s-item,.s-old .plate>div>del .s-item,.s-old .plate>div>.s-item{width:clamp(24px,3vw,38px)}
+.s-old del{position:relative}.s-old del:after{content:'';position:absolute;height:3px;background:#b10245;inset:49% 0;transform:rotate(-45deg)}
+.s-old .s-count{margin-top:12px}
+.s-old .counted{outline:2px solid #804ff1;border-radius:8px;box-shadow:0 0 0 3px #fff}
+.s-old .dots{background:#fff;border:1px solid #c3bcfd;box-shadow:0 3px #cbc7eb;border-radius:14px;gap:2px;padding:6px}
+.s-old .dots.counted{background:#c4f9dc;outline:2px solid #00ad87}
+.s-old .dots .s-item{width:clamp(13px,2.1vw,21px);background:transparent url(art/counters.webp) no-repeat;border-radius:0}
+.s-old .square .s-tile{border-radius:4px;background:linear-gradient(150deg,#5feacc,#009f9d);box-shadow:inset 0 -2px #067c8b,inset 1px 1px #a8fff9}
+.s-old .parts{border-radius:9px}.s-old .parts .paint{background:linear-gradient(#c4a6ff,#9861fd);box-shadow:inset 0 -4px #8551ec}
+.s-old .blocks b{border-radius:8px;padding:6px;box-shadow:inset 0 -3px #37124e16;font-size:15px}
+.s-old .s-pie{width:min(34%,142px);aspect-ratio:1;border-radius:50%;border:2px solid #5239bc;background:repeating-conic-gradient(#6144cb 0deg 1.5deg,transparent 1.5deg var(--step)),conic-gradient(#a880ff var(--end),#fff var(--end));box-shadow:0 4px #d7d1ef}
+.s-example .s-visual,.s-example .plate{padding:9px 6px}
+.s-example .s-chart b{font-size:12px}
+.s-example .s-controls button{font-size:13px;padding:7px}
+@media(max-width:1050px){
+ .s-cards:not(.s-home){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .s-hero{background-position:54% center}.s-hero h1{max-width:49%}
+ .s-home .s-capt b{font-size:13px}
+}
+@media(max-width:810px){
+ .s-home{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .s-cards button{gap:9px;padding:10px}.s-icon{width:66px;height:66px}.s-icon i{width:56px}
+ .s-capt small{font-size:13px}
+ .s-round #feedback{scroll-margin-bottom:calc(var(--below,88px) + 8px)}
+}
+@media(max-width:700px){
+ .s-cards{gap:12px 10px}
+ .s-cards:not(.s-home) button{flex-direction:column;justify-content:flex-start;text-align:center;padding:13px 6px;gap:6px;border-radius:17px}
+ .s-cards:not(.s-home) .s-icon{width:100%;height:61px;background:transparent}
+ .s-capt b{font-size:16px}.s-capt small{font-size:12px}.s-capt{gap:4px}
+ .s-mark{font-size:12px;min-height:18px;margin:0}
+ .s-mark.s-arrow{display:none}
+ .s-home{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 7px}
+ .s-home button{border-radius:14px;gap:4px;padding:8px 2px}
+ .s-home .s-icon{width:37px;height:37px}
+ .s-home .s-capt b{font-size:clamp(11px,3vw,14px);letter-spacing:-.3px}
+ .s-hero{background-position:63% 40%;padding:21px 4%;border-radius:20px;background-image:linear-gradient(90deg,#e5e3ff 0%,#e5e3ffed 28%,transparent 61%),url(art/classroom.webp)}
+ .s-hero h1{max-width:49%;font-size:clamp(24px,5.8vw,34px);letter-spacing:-.85px}
+ .s-hero p{margin:9px 0 12px;font-size:14px;max-width:46%}.s-progress{gap:5px;font-size:12px;padding:6px 9px}
+ .s-round .roundBar{font-size:14px;gap:6px}
+ .s-quiz .answers{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .s-quiz .answers button{font-size:20px;min-height:50px}
+ .s-quiz .answers.s-long button{font-size:16px}
+ .s-quiz .word{font-size:18px;line-height:1.32}
+ .s-visual,.s-old .plate{padding:9px 5px;margin:8px 0 13px;border-radius:15px}
+ .s-visual small,.s-old small{font-size:12px}
+ .s-controls button,.s-example .s-controls button{font-size:13px;padding:7px 9px;min-width:37px}
+ .s-controls{gap:5px}.s-controls [data-action=left],.s-controls [data-action=right]{font-size:20px}
+ .s-old .plate>div{gap:5px}.s-old .dots{padding:4px}
+ .s-old .blocks b{padding:4px;font-size:13px}
+ .s-chart b,.s-example .s-chart b{font-size:clamp(10px,2.8vw,13px);letter-spacing:-.3px}
+ .s-chart .s-col{height:110px}.s-chart .s-item{width:23px}
+ .s-data .s-picto .s-item{width:19px}.s-picto>div{grid-template-columns:65px 1fr;padding:3px 0}
+ .s-picto b{font-size:13px}
+ .s-example .s-controls button{padding-inline:6px}.s-example .s-controls{gap:4px}
+}
+@media(max-width:385px){
+ .s-hero{background-position:64% center}.s-hero p{font-size:12px}.s-progress{font-size:11px}
+ .s-quiz{padding-inline:8px}.s-quiz .word{font-size:17px}
+ .s-quiz .answers.s-long button{font-size:15px}
+ .s-round .roundBar progress{display:none}
+ .s-capt b{font-size:15px}.s-controls button,.s-example .s-controls button{padding-inline:6px;font-size:12px}
+ .s-visual .s-controls{gap:4px}
+ .s-visual .s-controls button{min-width:31px}
+ .s-example .s-chart b{font-size:9px}
+}
+@media(max-height:570px) and (orientation:landscape){
+ .s-visual canvas{width:300px}
+ .s-home button{flex-direction:row}.s-home .s-icon{width:29px;height:29px}
+}
+
+.s-visual .s-size{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;font-size:14px}
+.s-size b{background:#ffffffcf;border-radius:8px;padding:5px 8px;color:#3b306a}
+.s-form .s-example[open]{scroll-margin-top:10px}
+.s-quiz .s-old .plate>div:has(>.parts){gap:4px}
+.s-quiz .s-old .plate .parts:not(:only-child){width:41%}
+@media(max-width:600px){.s-visual .s-size{font-size:12px}.s-size b{padding-inline:5px}}
+@media(min-width:1051px) and (max-width:1200px){.s-icon{width:64px;height:64px}.s-icon i{width:56px}.s-cards button{gap:8px}}

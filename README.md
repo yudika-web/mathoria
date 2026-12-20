@@ -120,3 +120,20 @@ Buka **Toko** lalu pilih **Buka peti** untuk mengambil 40 koin dan 1 kristal sek
 | Roket Bintang | Perisai Bintang | Durasi perisai yang diaktifkan pemain bertambah 0,4 detik |
 
 Harga alat untuk level 1, 2, dan 3 berturut-turut 30, 60, dan 90 koin. Melepas alat mempertahankan level yang sudah dibeli.
+
+## Kelas Ajaib Milo · V6.0
+
+Pilih **Belajar**, lalu pilih salah satu dari sepuluh topik. **Soal Cerita** dan **Latihan Campuran** memilih lima topik berbeda. Pilihan topik di empat mini game tetap memakai tujuh materi hitung.
+
+Buka **Pelajari contoh bersama Milo** untuk mencoba model dan membaca cara menghitung sebelum mulai. Contoh tidak memengaruhi bintang atau XP. Satu ronde terdiri dari lima soal. Setelah selesai, buka soal yang perlu dipelajari kembali untuk mencoba modelnya lagi.
+
+| Topik | Mudah | Sedang | Sulit |
+| --- | --- | --- | --- |
+| Data | Baca jumlah dan bandingkan penjualan | Hitung jumlah dan selisih | Rata-rata, median, jangkauan, dan data yang hilang |
+| Geometri 2D | Kenali bentuk, sisi, titik sudut | Luas dan keliling | Cari ukuran yang belum diketahui dan terapkan luas |
+| Geometri 3D | Kenali kubus, balok, prisma segitiga, dan limas segi empat | Hitung sisi, rusuk, titik sudut dan volume | Volume, tinggi, luas permukaan dan panjang seluruh rusuk |
+
+- Ubah penyajian data dari diagram batang ke tabel atau piktogram untuk membandingkan informasi yang sama.
+- Nyalakan titik sudut dan petak satuan pada model datar yang mendukungnya. Pada model ruang, geser untuk memutar atau gunakan tombol panah. Nyalakan rusuk dan titik untuk melihat bagian yang tersembunyi.
+- Hitung benda atau kelompok secara bertahap dan bandingkan pecahan dengan model batang atau lingkaran.
+- Prestasi menyimpan hasil per topik asal. Profil lama memperoleh tiga tempat pencatatan baru tanpa mengubah hasil lama. Persyaratan lencana Ahli Angka tetap memakai tujuh topik hitung awal.
