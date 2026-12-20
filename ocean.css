@@ -1,0 +1,114 @@
+/* Pancing Pintar — Ocean Explorer */
+dialog:has(#fishSetup){width:min(458px,95vw);padding:20px 23px}
+dialog:has(#fishSetup) h2{margin:0 40px 12px 0}
+#fishSetup .cover{max-width:none;aspect-ratio:2.55}
+#fishSetup .cover b{position:absolute;bottom:9px;left:10px;background:#073d59df;padding:7px 12px;letter-spacing:1px;font-size:12px;border-radius:22px;color:white}
+#fishSetup p{font-size:14px;margin:12px 0 10px;text-align:left}
+#fishSetup h4{margin:12px 0 7px}
+#fishSetup .levels span{padding:8px 3px}
+#seaGuide{display:block;margin:8px 0 0;font-size:13px}
+#fishSetup .primary{margin-top:13px}
+#aquariumLink,#fishContinue,.o-record button{width:100%;color:#046985;background:#ddf7ff;border-radius:13px;padding:10px;margin:0 0 10px;font-size:15px}
+#fishContinue{background:#d5faed;color:#196753}
+.o-record{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;background:#e4f7ff;color:#205975;border-radius:18px;margin:20px 0;flex-wrap:wrap}
+.o-record button{width:auto;margin:0;color:#046985;background:white}
+dialog:has(#fishBook){width:min(625px,95vw);padding:22px}
+#fishBook>canvas{display:block;width:100%;height:auto;border-radius:18px;background:#1a95bd}
+#fishBook p{margin:10px 0;color:#146385}
+.species{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.species>div{display:flex;flex-direction:column;align-items:center;border-radius:13px;gap:3px;padding:3px 0 7px;background:#ddf7fa;color:#126384;text-align:center}
+.species canvas{width:80%;height:auto}
+.species b{font-size:13px}.species small{font-size:11px;font-weight:900;color:inherit}
+.species .rarity1{background:#e2eaff;color:#324d9f}
+.species .rarity2{background:#eee5fd;color:#7544c7}
+.species .rarity3{background:#fff1c8;color:#965213}
+.species .unseen{filter:grayscale(.7);opacity:.8}
+.species .unseen canvas{filter:brightness(.39) saturate(.25)}
+.ocean.battle{background:radial-gradient(ellipse at 50% 27%,#175f7f,#0a304e 60%,#071c37);grid-template-rows:auto minmax(0,1fr) auto;gap:12px}
+.ocean .b-map{font-size:clamp(15px,1.6vw,22px);color:#87f2ec;letter-spacing:.1px;white-space:nowrap}
+.ocean .b-info button,.helm button{background:linear-gradient(#3982a1,#1c5375);border:1px solid #73acbf;box-shadow:0 3px #06182e}
+#bait{font-weight:1000;font-size:14px;color:#ffe4a2;white-space:nowrap}
+.bay{position:relative;overflow:hidden;min-height:0;border-radius:22px;outline:2px solid #9beeff4d;box-shadow:0 5px #051c38}
+.bay canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:crosshair;outline:none}
+.seaNotice{position:absolute;left:50%;top:9px;width:max-content;max-width:92%;transform:translateX(-50%);font-size:15px;font-weight:900;text-align:center;border-radius:20px;background:#123350ea;color:#fff1c8;padding:7px 15px;pointer-events:none}
+.reelDeck{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;margin:auto;width:min(100%,1060px)}
+.helm,.reels{display:flex;justify-content:center;gap:10px}
+.reelDeck button{height:58px;border-radius:18px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+.helm button{width:69px}.helm button+button svg{transform:rotate(180deg)}
+.reels button{padding:0 21px;min-width:104px;text-shadow:0 2px #0003;font-size:17px;gap:7px}
+.reels span{font-size:23px}
+.reels [data-hold=up]{background:linear-gradient(#ffb430,#f17b1a);box-shadow:0 4px #ac4811;border:2px solid #ffd777}
+.reels [data-hold=down]{background:linear-gradient(#35cfd5,#0986b3);box-shadow:0 4px #085375;border:2px solid #81dbe8}
+.biting .reels [data-hold=up]{outline:3px solid #fff9b885;outline-offset:3px}
+.reelDeck button.pressed{transform:translateY(3px);box-shadow:inset 0 3px 8px #07193838;filter:saturate(1.25)}
+.readout{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;min-height:64px;justify-content:center}
+#seaStatus{font-size:clamp(16px,1.65vw,21px);color:#ffe293}
+#seaSub{font-size:14px;color:#cff5ff;line-height:1.23}
+#lineMeter{width:min(100%,420px);padding:4px 3px 0}
+.lineTrack{position:relative;height:13px;border-radius:18px;background:linear-gradient(90deg,#ff5e6a 0 9%,#ffb349 9% 20%,#33d88b 20% 69%,#ffb349 69% 85%,#ff5060 85%);box-shadow:0 0 0 2px #10283e}
+.lineTrack i{position:absolute;top:-4px;height:calc(100% + 8px);width:8px;border-radius:6px;background:white;box-shadow:0 0 0 2px #073556;transform:translateX(-50%)}
+.gaugeWords{display:flex;justify-content:space-between;font-size:12px;color:#d6edfa;line-height:1.2;margin-top:6px}
+.caughtFish{width:min(100%,205px);height:auto;margin:12px auto 2px;border-radius:50%;background:radial-gradient(#53ceed80,transparent 68%)}
+.ocean .b-menu h3{font-size:23px;margin:6px 0}
+.oPrize{color:#ffebaa;background:#142341a8;padding:8px 12px;border-radius:24px;display:inline-block}
+@media(max-width:900px){
+ .ocean .b-head{gap:8px}
+ .helm button{width:51px}.reels button{padding:0 10px;min-width:80px;gap:4px}
+ .reelDeck{gap:12px}.reelDeck button{height:51px}
+ #seaSub{font-size:13px}
+ .ocean .b-map{font-size:14px;margin:0}
+ #bait{font-size:13px}
+}
+@media(max-height:740px){#fishSetup .cover{display:none}}
+@media(max-width:760px) and (orientation:portrait){
+ .ocean .b-life{display:block}
+ .ocean .b-map{display:block;font-size:14px}
+ .ocean .b-head{grid-template-columns:minmax(0,1fr) auto;gap:5px}
+ .ocean #mathCard{min-height:44px}
+ .ocean.battle{padding-bottom:max(11px,env(safe-area-inset-bottom));gap:10px}
+ .bay{border-radius:16px}
+ .reelDeck{grid-template-columns:1fr 1.38fr;gap:5px 10px}
+ .helm,.reels{gap:7px}.helm{justify-content:flex-start}.reels{justify-content:flex-end}
+ .readout{grid-area:1/1/2/3;min-height:60px;gap:2px}
+ #seaStatus{font-size:16px}#seaSub{font-size:12px}
+ .reels button,.helm button{width:100%;min-width:0;max-width:106px;height:49px;font-size:15px;padding:0 4px;border-radius:14px}
+ .reels span{font-size:18px}
+ .seaNotice{font-size:12px;top:6px;padding:5px 9px}
+}
+@media(max-width:420px){
+ dialog:has(#fishBook){padding:20px 12px}
+ dialog:has(#fishSetup){padding:20px 16px}
+ .species{gap:5px}.species b{font-size:11px}.species small{font-size:10px}
+ #fishBook p{font-size:14px}
+}
+@media(max-width:355px) and (orientation:portrait){
+ .ocean .b-map{font-size:12px}
+ .reels span{display:none}
+ .reels button,.helm button{height:44px}
+ .helm button{max-width:55px}
+ .reelDeck{gap:4px 8px}
+ #seaStatus{font-size:14px}.gaugeWords{font-size:11px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .ocean.battle{gap:8px;padding-bottom:max(7px,env(safe-area-inset-bottom))}
+ .ocean .b-map{font-size:12px}#bait{font-size:11px}
+ .ocean .b-head{gap:6px}
+ .bay{border-radius:14px}
+ .reelDeck{gap:11px}.reelDeck button{height:44px;border-radius:13px}
+ .reels button{min-width:66px;padding:0 9px;font-size:14px;gap:3px}
+ .reels span{font-size:17px}.helm button{width:46px}
+ .helm,.reels{gap:7px}
+ .readout{min-height:49px;gap:2px}
+ #seaStatus{font-size:14px}#seaSub{font-size:12px}
+ .gaugeWords{font-size:10px;margin-top:4px}
+ .lineTrack{height:9px}
+ .seaNotice{font-size:12px;top:4px;padding:4px 12px}
+ .caughtFish{width:120px;margin-top:5px}
+}
+@media(orientation:landscape) and (max-width:670px){
+ .reels span,.ocean .b-map{display:none}
+ .reelDeck{gap:7px}.reels button{min-width:50px;padding:0 6px;font-size:13px}
+ .helm button{width:39px}
+ #seaSub{font-size:11px}
+ .gaugeWords span:nth-child(2){display:none}
+}
