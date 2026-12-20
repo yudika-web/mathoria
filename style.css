@@ -180,3 +180,11 @@ summary{cursor:pointer;color:var(--purple);font-weight:900}details[open]{backgro
  .mazeButtons button{padding:5px 8px}.target{font-size:14px}.roundBar progress{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.pile{display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:wrap;width:43%;background:#e3e7ff;border:1px solid #c8d0ff;border-radius:14px;padding:10px}
+.pile:last-child{background:#ffeedb;border-color:#ffdbb3}
+.field0 .target.aim{outline-offset:1px;outline-width:3px}
+.field1 .target{max-width:21%}
+@media(max-width:430px){.field0 .target{width:18vw}.pile{padding:6px 2px;gap:2px}.plate>div:has(.pile){gap:3px}.plate>div:has(.pile) span{font-size:18px}.topics button{letter-spacing:-.4px}}
+.field3 .target{width:22%}.field3 .target svg{width:min(62px,90%)}
+.field0 .target b,.field3 .target b,.field1 .target b{white-space:nowrap}
+@media(max-width:390px){.field0 .target b{font-size:15px}.maze .box{font-size:12px}}

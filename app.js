@@ -63,7 +63,7 @@ function saveProfile(e,add){
 }
 function switchTo(id){db.id=id;user=db.people[id];save();modal.close();render(0)}
 function go(i){
- if(session&&!session.done)popup('Keluar dari ronde?',`<p>Hasil soal yang sudah selesai tetap tercatat.</p><button class="primary wide" onclick="render(${i})">Keluar</button><button class="plain wide" onclick="modal.close()">Lanjutkan ronde</button>`);
+ if(session&&!session.done&&!(session.i===4&&session.resolved))popup('Keluar dari ronde?',`<p>Hasil soal yang sudah selesai tetap tercatat.</p><button class="primary wide" onclick="render(${i})">Keluar</button><button class="plain wide" onclick="modal.close()">Lanjutkan ronde</button>`);
  else render(i)
 }
 function title(t,i,more=''){return `<div class="sectionTitle"><h2><span class="marker">${icon(i,25)}</span>${t}</h2>${more}</div>`}
@@ -74,7 +74,7 @@ function symbol(i){
  i<6?`<text x="32" y="46" text-anchor="middle" font-size="${i===4?38:45}" stroke="url(#s${i})" stroke-width="1.7" fill="url(#s${i})" font-weight="1000">${i===4?'0,5':'x²'}</text>`:
  i===6?'<path d="M29 6A26 26 0 1 0 58 35H29Z" fill="url(#s6)"/><path d="M35 4V29H60Q58 7 35 4" fill="#ff8650"/>':
  '<rect x="5" y="14" width="54" height="39" rx="5" fill="#6766ea"/><path d="M32 18Q22 10 8 11V46Q22 45 32 52Q44 45 56 46V11Q42 10 32 18" fill="white" stroke="#948fff" stroke-width="3"/><path d="M32 18V50M14 22l11 3M14 30l11 3M39 25l11-3M39 33l11-3" stroke="#8d83f8" stroke-width="3" stroke-linecap="round"/><path d="M42 10v16l4-4 4 3V9" fill="#ff9153"/>';
- return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="s${i}" x2="0" y2="1"><stop stop-color="${colors[i][1]}"/><stop offset="1" stop-color="${colors[i][2]}"/></linearGradient></defs>${body}</svg>`
+ return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="s${i}" gradientUnits="userSpaceOnUse" x2="0" y2="57"><stop stop-color="${colors[i][1]}"/><stop offset="1" stop-color="${colors[i][2]}"/></linearGradient></defs>${body}</svg>`
 }
 function topicCards(detail=false){
  return `<div class="topics ${detail?'large':''}">${topics.map((v,i)=>`<button style="--bg:${colors[i][0]};--ink:${colors[i][2]}" onclick="setup(${i})">${symbol(i)}${v}${detail?`<small>${['Gabungkan dua kumpulan','Cari tahu sisanya','Hitung kelompok yang sama','Bagi benda sama rata','Lompat di garis bilangan','Perkalian berulang','Bagian dari satu utuh','Matematika sehari-hari'][i]}</small>`:''}</button>`).join('')}</div>`

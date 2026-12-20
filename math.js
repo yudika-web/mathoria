@@ -23,7 +23,8 @@ function addPic(a,b,sub,emoji){
  let op=sub?'−':'+';
  if(a+b<=22 || (sub&&a<=20)){
   let line=n=>seq(n,()=>`<span>${emoji}</span>`);
-  return sub?plate(line(a-b)+`<del>${line(b)}</del>`,`Dari ${a} benda, coret ${b}.`):plate(line(a)+` <strong>+</strong> `+line(b),'Gabungkan kedua kumpulan.')
+  let pile=n=>'<div class="pile">'+line(n)+'</div>';
+  return sub?plate(line(a-b)+seq(b,()=>'<del>'+emoji+'</del>'),`Dari ${a} benda, coret ${b}.`):plate(pile(a)+'<strong>+</strong>'+pile(b),'Gabungkan kedua kumpulan.')
  }
  return plate(blocks(a)+`<strong>${op}</strong>`+blocks(b),sub?'Kurangi mulai dari satuan. Tukar satu puluhan menjadi 10 satuan jika perlu.':'Gabungkan satuan, puluhan, lalu ratusan.')
 }
@@ -31,7 +32,7 @@ function groups(a,b,div){
  return plate(seq(a,()=>`<div class="dots" style="--cols:${Math.min(b,5)}">${seq(b,()=>'<i></i>')}</div>`),div?`${a*b} titik dibagi rata ke ${a} kelompok. Hitung isi satu kelompok.`:`Ada ${a} kelompok, masing-masing berisi ${b} titik.`)
 }
 function numberLine(a,b,d,minus){
- let sign=minus?-1:1, end=a+b*sign;
+ let sign=minus?-1:1;
  let x=i=>minus?304-i*278/b:26+i*278/b;
  return plate(`<svg viewBox="0 0 330 82" width="350" role="img" aria-label="Garis bilangan dari ${fmt(a,d)} dengan ${b} lompatan"><path d="M20 48H310" stroke="#aab6d1" stroke-width="3"/>${seq(b+1,i=>`<circle cx="${x(i)}" cy="48" r="4" fill="#7850ef"/>${i<b?`<path d="M${x(i)} 43 Q${(x(i)+x(i+1))/2} 0 ${x(i+1)} 43" stroke="#7554ef" stroke-width="2" fill="none"/><path d="M${x(i+1)-sign*7} 40l${sign*7} 4 -0.5 -8" fill="#7554ef"/>`:''}${i===0||i===b||b<=5?`<text x="${x(i)}" y="71" font-size="14" text-anchor="middle" fill="#302a59">${i===b?'?':fmt(a+sign*i,d)}</text>`:''}`)}</svg>`,`Lompat ${b} kali ke ${minus?'kiri':'kanan'}. Tiap langkah bernilai ${fmt(1,d)}.`)
 }
@@ -73,7 +74,7 @@ function makeQuestion(t,l,story=false){
   hint='Sejajarkan tanda koma sebelum menghitung.';
   reason=`Hitung dalam ${d===10?'persepuluhan':'perseratusan'}. ${a} ${sub?'−':'+'} ${b} = ${n}, jadi hasilnya ${show(n)}.`
  }else if(t===5){
-  let p=l===2?3:2;a=rnd([2,4,2][l],[5,10,6][l]);n=a**p;step=a;
+  let p=l===2?3:2;a=rnd([2,4,2][l],[6,10,6][l]);n=a**p;step=a;
   expr=a+(p===2?'²':'³');pic=square(a,p);
   words=p===2?`Lantai persegi memiliki ${a} baris ubin. Setiap baris berisi ${a} ubin. Berapa ubin yang menutup lantai?`:`${who} membuat kubus dari balok satuan. Panjang, lebar, dan tingginya masing-masing ${a} satuan. Berapa balok satuan yang dipakai?`;
   hint=`Gunakan ${a} sebagai faktor sebanyak ${p} kali.`;reason=`${expr} = ${Array(p).fill(a).join(' × ')} = ${n}.`
