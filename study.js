@@ -328,6 +328,7 @@ const Study=(()=>{
   showPanel(heading(id),`<form class="s-form" onsubmit="start(event,-1)">
    ${back(id,"+this.form.elements.level.value")}
    <h3>Kuis</h3><p>5 soal · 1 bintang untuk setiap jawaban yang langsung tepat.</p>
+   ${Quiz.picker()}
    <input type="hidden" name="topic" value="${id===11?7:id}">
    <h4>Tingkat kesulitan</h4><div class="levels">${levels.map((x,i)=>`<label><input type="radio" name="level" value="${i}" ${i===l?'checked':''}><span>${x}</span></label>`).join('')}</div>
    ${story?'<input type="hidden" name="story" value="on"><p>Setiap soal berbentuk cerita dengan topik yang berbeda.</p>':'<label class="story"><input type="checkbox" name="story"> Gunakan soal cerita</label>'}

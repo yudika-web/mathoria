@@ -142,3 +142,18 @@ Gunakan **Kembali ke menu topik** untuk berpindah kegiatan tanpa mengganti topik
 - Nyalakan titik sudut dan petak satuan pada model datar yang mendukungnya. Pada model ruang, geser untuk memutar atau gunakan tombol panah. Nyalakan rusuk dan titik untuk melihat bagian yang tersembunyi.
 - Hitung benda atau kelompok secara bertahap dan bandingkan pecahan dengan model batang atau lingkaran.
 - Prestasi menyimpan hasil per topik asal. Profil lama memperoleh tiga tempat pencatatan baru tanpa mengubah hasil lama. Persyaratan lencana Ahli Angka tetap memakai tujuh topik hitung awal.
+
+## Kuis interaktif · V6.2
+
+Di submenu **Kuis**, pilih **Bentuk kuis**. Pilihan awal **Kuis Bervariasi** memuat empat kegiatan utama serta satu soal pilihan ganda atau urutkan nilai. Pilih satu bentuk khusus untuk melatih keterampilan yang sama selama lima soal.
+
+| Bentuk | Cara menjawab |
+| --- | --- |
+| Isian Angka | Masukkan angka lewat papan tombol atau keyboard. Gunakan koma untuk desimal dan / untuk pecahan. Satuan sudah disediakan. |
+| Menjodohkan | Ketuk kartu kiri lalu pasangannya di kanan. Garis, huruf, dan warna menunjukkan tiga pasangan. Pilih ulang untuk mengubahnya. |
+| Geser Skala | Geser penanda atau gunakan tombol − dan + untuk melangkah satu tanda. |
+| Pilih Operasi | Pilih dua operasi dengan hasil sesuai target. Ketuk lagi untuk melepas pilihan. |
+| Urutkan Nilai | Hitung nilai kartu bertanda tanya lalu pilih keempat kartu dari kecil ke besar. |
+| Pilihan Ganda | Pilih satu dari empat jawaban. |
+
+Pada format angka, pertanyaan yang semula meminta nama dapat meminta jumlah benda, sisi, rusuk, atau titik sudut. Kuis cerita tetap memakai konteks pada soal. Tekan **Periksa Jawaban** jika sudah siap, kecuali pada pilihan ganda yang langsung diperiksa. Satu kegiatan lengkap dinilai sebagai satu soal, termasuk jika memiliki beberapa pasangan. Jawaban yang langsung tepat memberi satu bintang. Ada satu kesempatan perbaikan dan pembahasan setelahnya.

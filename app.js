@@ -115,10 +115,10 @@ function setup(t,g=-1,story=t===7&&g===-1){
 }
 function start(e,g){
  e.preventDefault();let data=new FormData(e.target);user.level=+data.get('level');save();
- begin(+data.get('topic'),user.level,!!data.get('story'),g)
+ begin(+data.get('topic'),user.level,!!data.get('story'),g,data.get('format')||'mix')
 }
-function begin(t,l,story,g){
- modal.close();session={t,l,story,g,list:Study.set(t,l,story),i:0,score:0,review:[]};
+function begin(t,l,story,g,format='mix'){
+ modal.close();session={t,l,story,g,format,list:Quiz.prepare(Study.set(t,l,story),l,story,format),i:0,score:0,review:[]};
  current=g<0?1:2;header();tone([520,680]);question()
 }
 function display(str){return str.replace(/(\d+)\/(\d+)/g,'<span class="frac"><span>$1</span><span>$2</span></span>')}
@@ -127,22 +127,27 @@ function question(){
  main.className='wrap round s-round';window.scrollTo(0,0);
  main.innerHTML=`<div class="roundBar"><button aria-label="Kembali" onclick="go(current)">${icon('back')}</button><b>${Study.names[q.t]}</b><span>${s.i+1} / 5</span><progress value="${s.i+1}" max="5"></progress>${icon('star')}${s.score}</div>
  <section class="quiz s-quiz" style="--tint:${['#dbf8ef','#e2f1ff','#fff1d7','#f3eaff'][q.t%4]}">
- <small>${s.story?'Soal Cerita · ':''}${levels[s.l]}</small>
- <h2 class="${s.story||q.expr.includes('?')?'word':''}">${s.story?q.prompt:display(q.expr)+(q.expr.includes('?')?'':' = ?')}</h2>
- ${Study.visual(q)}
- <div class="answers ${q.opts.some(x=>x.length>9)?'s-long':''}">${q.opts.map((x,i)=>`<button data-opt="${i}" onclick="answer(${i})" aria-label="${x}">${display(x)}</button>`).join('')}</div>
+ <small>${s.story?'Soal Cerita · ':''}${levels[s.l]} · ${Quiz.labels[q.task.mode]}</small>
+ ${Quiz.title(q,s.story)}
+ ${Quiz.worksheet(q)}
  <div id="feedback" aria-live="polite"></div>
- <details class="s-hint"><summary>${Study.item(14)} Petunjuk Milo</summary>${s.story&&!q.expr.includes('?')?q.expr+' = ? · ':''}${q.hint}</details></section>`;
- Study.mount()
+ <details class="s-hint"><summary>${Study.item(14)} Petunjuk Milo</summary>${Quiz.guide(q,s.story)}</details></section>`;
+ Study.mount();Quiz.bind()
 }
 function answer(i){
- let s=session;if(!s||s.lock||s.resolved||s.tried.includes(i))return;
- let q=s.q,ok=q.opts[i]===q.answer,f=$('#feedback');
- let btn=$('[data-opt="'+i+'"]');if(btn){btn.disabled=true;btn.classList.add(ok?'good':'bad')}
+ const s=session;if(!s||s.lock||s.resolved||s.q.task.mode!=='choice'||s.tried.includes(i))return;
+ const ok=Quiz.correct(s.q,s.q.opts[i]);
+ const btn=$('[data-opt="'+i+'"]');if(btn){btn.disabled=true;btn.classList.add(ok?'good':'bad')}
+ grade(ok,i)
+}
+function grade(ok,token){
+ const s=session;if(!s||s.lock||s.resolved||s.tried.includes(token))return;
+ const q=s.q,f=$('#feedback');
  if(!ok){
-  s.tried.push(i);tone([290,210]);
+  s.tried.push(token);tone([290,210]);
   if(s.tried.length===1){
-   f.className='retry';f.textContent='Coba lagi! '+q.hint;
+   f.className='retry';f.textContent='Coba lagi! '+Quiz.hint(q);
+   Quiz.changed();
    f.scrollIntoView({block:'nearest'});
    return
   }
@@ -156,8 +161,9 @@ function answer(i){
  save();header();
  $('.roundBar').lastChild.textContent=s.score;
  document.querySelectorAll('[data-opt]').forEach(b=>{b.disabled=true;if(q.opts[+b.dataset.opt]===q.answer)b.classList.add('good')});
+ Quiz.finish(q);
  f.className=ok?'correct':'retry';
- f.innerHTML=`<b>${win?'Tepat! +1 ⭐':ok?'Berhasil diperbaiki!':'Jawaban yang tepat adalah '+q.answer+'.'}</b><div>${s.story&&!q.expr.includes('?')?q.expr+' = '+q.answer+'. ':''}${q.reason}</div>
+ f.innerHTML=`<b>${win?'Tepat! +1 ⭐':ok?'Berhasil diperbaiki!':q.solution?'Pelajari jawabannya, yuk!':'Jawaban yang tepat adalah '+q.answer+'.'}</b><div>${s.story&&!q.expr.includes('?')?q.expr+' = '+q.answer+'. ':''}</div>${Quiz.solution(q)}
  <button class="primary" onclick="next()">${s.i===4?'Lihat Hasil':'Soal Berikutnya'} ${icon('right',16)}</button>`;
  f.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
 }
@@ -167,8 +173,8 @@ function next(){
  s.done=true;window.scrollTo(0,0);tone([523,659,784,1047]);
  main.innerHTML=`<section class="quiz finish"><div class="s-cup">${Study.item(15)}</div><h1>${s.score===5?'Sempurna':'Ronde selesai'}, ${clean(user.name)}!</h1>
  <div class="bigStars">${seq(5,i=>`<span class="${i<s.score?'':'empty'}">${icon('star',44)}</span>`)}</div><p>${s.score} dari 5 soal langsung benar. +${25+5*s.score} XP · +${s.score*2} koin</p>
- <button class="primary" onclick="begin(session.t,session.l,session.story,session.g)">Latihan Lagi</button> <button class="plain" onclick="render(1)">Pilih Topik</button>
- ${s.review.length?'<h3>Ayo pelajari kembali</h3>'+s.review.map(q=>`<details><summary>${q.prompt}</summary>${Study.visual(q)}<b>Jawaban · ${q.answer}</b><div>${q.reason}</div></details>`).join(''):''}</section>`;
+ <button class="primary" onclick="begin(session.t,session.l,session.story,session.g,session.format)">Latihan Lagi</button> <button class="plain" onclick="render(1)">Pilih Topik</button>
+ ${s.review.length?'<h3>Ayo pelajari kembali</h3>'+s.review.map(Quiz.review).join(''):''}</section>`;
  Study.mount()
 }
 render(0);

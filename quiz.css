@@ -1,0 +1,82 @@
+/* Mathoria · kegiatan kuis */
+.q-select{display:block}
+.q-select select{color:#5730bd;background:#f4f0ff;border-color:#d7ccff;cursor:pointer;font-weight:900}
+.q-board{max-width:590px;margin:0 auto}
+.q-board>p{margin:5px auto 12px;color:#524d72;font-size:15px;line-height:1.4;text-wrap:pretty}
+.q-board button:not(.primary){border:2px solid #ddd6fa;min-width:0;background:white;box-shadow:0 3px #e1dcf5;border-radius:15px;color:#39247a;font-size:20px;line-height:1.2;min-height:51px;padding:9px;position:relative;overflow-wrap:anywhere}
+.q-board button:not(.primary):active:enabled{transform:translateY(2px);box-shadow:none}
+.q-board .primary{padding:11px 22px;margin-top:12px;min-width:205px;font-size:16px}
+.q-board .primary:disabled{background:#ece9fa;box-shadow:0 3px #d8d3ed;color:#655e88}
+.q-board [hidden]{display:none!important}
+#qMessage{font-size:14px;color:#655991;line-height:1.4;font-weight:900}
+#qMessage:not(:empty){margin-top:13px}
+.q-solution{font-weight:900;font-size:16px;line-height:1.6;margin:6px auto 0;overflow-wrap:anywhere}
+.q-calculator{padding:12px 13px 16px;border-radius:22px;width:min(100%,335px);margin:auto;background:linear-gradient(145deg,#8e66ff,#5741c6);box-shadow:0 4px #413095,0 9px 18px #372b771c}
+.q-screen{display:flex;align-items:center;gap:5px;background:#e3fff8;border-radius:12px;box-shadow:inset 0 3px 5px #4c4c982e;color:#125955;padding:1px 13px;margin-bottom:10px;font-size:18px;font-weight:900}
+.q-screen input{background:none;border:0;font-size:25px;font-weight:1000;font-variant-numeric:tabular-nums;min-width:0;width:100%;height:48px;text-align:right;padding:0}
+.q-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 7px}
+.q-keys button:not(.primary){min-height:43px;padding:5px;border-radius:11px;box-shadow:0 3px #d1c8ff;border:none;font-size:21px}
+.q-keys .q-special:not(.primary){background:#ffe6ae;color:#85400f;box-shadow:0 3px #ecb358}
+.q-keys button.q-zero:nth-child(13){grid-column:1/-1}
+.q-pad .primary{margin-top:17px}
+.q-ruler{padding:14px 34px 13px;background:linear-gradient(130deg,#ece6ff,#e0f6ff);border-radius:20px;border:1px solid #e2defb}
+.q-adjust{display:flex;justify-content:center;align-items:center;gap:15px}
+.q-adjust output{font-size:26px;font-variant-numeric:tabular-nums;color:#4c2eac;min-width:120px;font-weight:1000}
+.q-adjust button:not(.primary){min-height:45px;width:45px;font-size:24px;padding:4px}
+#qRange{appearance:none;-webkit-appearance:none;width:100%;height:44px;padding:0;margin:5px 0 0;background:none;cursor:grab;display:block;touch-action:pan-y}
+#qRange::-webkit-slider-runnable-track{height:12px;border-radius:10px;background:linear-gradient(to right,#7750ec var(--progress),#c8c8e9 var(--progress))}
+#qRange::-webkit-slider-thumb{appearance:none;width:30px;height:30px;margin-top:-9px;border-radius:50%;border:4px solid white;background:#7545ef;box-shadow:0 2px 6px #493a9970}
+#qRange::-moz-range-track{height:12px;border-radius:10px;background:#c8c8e9}
+#qRange::-moz-range-progress{height:12px;border-radius:10px;background:#7750ec}
+#qRange::-moz-range-thumb{width:22px;height:22px;border:4px solid white;border-radius:50%;background:#7545ef}
+.q-ticks{position:relative;height:36px;margin:0 15px}
+.q-ticks span{position:absolute;transform:translateX(-50%);font-size:15px;font-weight:900;color:#4e4179}
+.q-ticks span:before{content:'';display:block;margin:0 auto 3px;height:7px;width:2px;background:#a79ccd}
+.q-ticks span:not(:empty):before{height:12px;background:#524493}
+.q-multi,.q-sort,.q-pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.q-pairs{column-gap:58px;position:relative}
+#qLines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.q-pairs button:not(.primary){font-size:17px;padding:9px 18px}
+.q-pairs [data-left]:not(.primary){background:#efeaff}
+.q-pairs [data-right]:not(.primary){background:#f2fbff;border-color:#d1ecff;box-shadow:0 3px #d6e7f9}
+.q-pairs [data-tag=A]{--pair:#135ab4;--wash:#e3f0ff}
+.q-pairs [data-tag=B]{--pair:#a9430b;--wash:#fff1db}
+.q-pairs [data-tag=C]{--pair:#057453;--wash:#ddfaed}
+.q-board .q-pairs button:not([data-tag=""]){border-color:var(--pair);background:var(--wash);color:var(--pair)}
+.q-board button[data-tag]:not([data-tag=""]):before{content:attr(data-tag);position:absolute;left:-6px;top:-6px;background:var(--pair,#6437db);border:2px solid white;border-radius:50%;color:white;font-size:13px;line-height:22px;min-width:22px}
+.q-board .q-pairs button[aria-pressed=true]{outline:3px solid #7240f2;outline-offset:2px}
+.q-board button[data-pick][aria-pressed=true]{border-color:#8254f7;background:#eee8ff;box-shadow:0 3px #bcacf7}
+.q-board .q-dim{opacity:.62}
+.q-sort{grid-template-columns:repeat(4,minmax(0,1fr))}
+.q-board button[data-pick]{padding:12px;min-height:62px}
+.q-board [data-pick] .frac,.q-board .q-pairs .frac{flex-shrink:0}
+@media(hover:hover){.q-board button:not(.primary):enabled:hover{border-color:#956ffa;filter:brightness(.97)}}
+@media(max-width:600px){
+ .q-board>p,#qMessage{font-size:14px}
+ .q-board .q-pairs{gap:13px 36px;margin:0 5px}
+ .q-pairs button:not(.primary){font-size:15px;padding:10px 7px;gap:3px}
+ .q-board button[data-pick]{font-size:17px;gap:5px;padding:10px 6px}
+ .q-sort{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .q-board button[data-tag]:not([data-tag=""]):before{font-size:12px;line-height:18px;min-width:18px}
+ .q-ruler{padding:10px 17px 14px}
+ .q-adjust output{font-size:22px;min-width:103px}
+ .q-keys button:not(.primary){min-height:44px}
+ .q-screen input{font-size:22px;height:42px}
+ .q-calculator{padding:10px 10px 14px}
+ .q-multi,.q-sort{margin-inline:5px}
+ .q-board .primary{width:100%}
+ .q-solution{font-size:14px}
+}
+@media(max-width:360px){
+ .q-pairs button:not(.primary){font-size:14px}
+ .q-board button[data-pick]{font-size:15px;gap:3px}
+ .q-adjust{gap:6px}
+ .q-adjust output{font-size:19px}
+ .q-ticks span{font-size:13px}
+}
+@media(min-width:750px) and (max-height:795px){
+ .s-quiz:has(.q-pad){display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:6px 20px;align-items:center}
+ .s-quiz:has(.q-pad)>:is(small,h2,#feedback,details){grid-column:1/-1}
+ .s-quiz:has(.q-pad)>.q-pad{width:100%}
+ .s-quiz:has(.q-pad) .s-visual canvas{max-width:100%}
+}
