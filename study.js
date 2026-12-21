@@ -27,7 +27,7 @@ const Study=(()=>{
  }
  function page(){
   const n=ids.filter(i=>user.stats[i][1]>0).length;
-  return `<div class="s-hero"><h1>Kelas Ajaib <em>Milo</em></h1><p>Pilih topik, coba contoh, lalu jawab 5 soal.</p>
+  return `<div class="s-hero"><h1>Kelas Ajaib <em>Milo</em></h1><p>Pilih topik untuk belajar atau mengikuti kuis.</p>
   <div class="s-progress">${icon('book',18)} ${n} dari 10 topik dicoba</div></div>
   ${title('Mau belajar apa?','book')}${cards()}`
  }
@@ -222,28 +222,117 @@ const Study=(()=>{
    else if(!box.bound){box.bound=true;Models.bind(box,v)}
   })
  }
- function setupForm(t,story){
-  const id=t===7&&!story?11:t;
-  popup(`${art(id)} ${names[id]}`,`<form class="s-form" onsubmit="start(event,-1)">
-   <label for="choose">Topik</label><select id="choose" onchange="Study.refresh()">${[...ids,7].map(i=>`<option value="${i}" ${t===i?'selected':''}>${i===7?'Campuran':names[i]}</option>`).join('')}</select>
-   <h4>Tingkat kesulitan</h4><div class="levels">${levels.map((x,i)=>`<label><input type="radio" name="level" value="${i}" onchange="Study.refresh()" ${i===user.level?'checked':''}><span>${x}</span></label>`).join('')}</div>
-   <label class="story"><input type="checkbox" name="story" onchange="Study.refresh()" ${story?'checked':''}> Gunakan soal cerita</label>
-   <button class="primary wide">${icon('play',17)} Mulai 5 soal</button>
-   <details class="s-example" ontoggle="if(this.open){Study.example();this.scrollIntoView({block:'nearest'})}"><summary>Pelajari contoh bersama Milo</summary><div></div></details></form>`);
-  modal.scrollTop=0
+ // Each entry has a short introduction followed by a guided note for each level.
+ const notes=[
+  ['Menjumlahkan berarti menggabungkan dua kumpulan. Tanda + dibaca “ditambah”.',
+   'Mulai dari bilangan yang lebih besar. Lanjutkan menghitung sebanyak bilangan yang lebih kecil.',
+   'Pisahkan puluhan dan satuan. Misalnya, untuk menambah 23, tambahkan 20 dulu lalu 3.',
+   'Susun satuan di bawah satuan. Setiap 10 satuan bisa ditukar menjadi 1 puluhan. Setiap 10 puluhan menjadi 1 ratusan.'],
+  ['Mengurangkan berarti mengambil sebagian atau mencari selisih dua jumlah. Tanda − dibaca “dikurangi”.',
+   'Amati jumlah awal, lalu coret yang diambil. Hitung benda yang tidak dicoret.',
+   'Kurangi puluhan lebih dulu, lalu satuan. Untuk mengurangi 24, kurangi 20 lalu 4.',
+   'Jika satuan kurang, tukar 1 puluhan menjadi 10 satuan. Periksa hasilnya dengan menambahkan kembali bilangan yang dikurangkan.'],
+  ['Perkalian menghitung banyak benda dalam beberapa kelompok yang sama besar. Tanda × dibaca “kali”.',
+   'Hitung kelompoknya, lalu isi satu kelompok. Tiga kelompok berisi dua benda berarti 2 + 2 + 2.',
+   'Gunakan hasil yang sudah kamu kenal. Misalnya, 6 × 7 sama dengan 5 × 7 ditambah 7.',
+   'Pecah faktor yang besar. Misalnya, 12 × 8 bisa dihitung sebagai 10 × 8 ditambah 2 × 8.'],
+  ['Pembagian membagi benda sama rata. Tanda ÷ dibaca “dibagi”.',
+   'Bagikan satu per satu ke setiap kelompok. Saat semuanya habis, hitung isi satu kelompok.',
+   'Gunakan perkalian untuk memeriksa hasil. Jika 24 ÷ 4 = 6, maka 4 × 6 harus sama dengan 24.',
+   'Pecah jumlah menjadi bagian yang mudah dibagi. Misalnya, 96 ÷ 8 sama dengan 80 ÷ 8 ditambah 16 ÷ 8.'],
+  ['Koma memisahkan bagian utuh dan bagian pecahan. Angka pertama setelah koma menunjukkan persepuluhan.',
+   'Satu langkah 0,1 berarti satu persepuluhan. Melompat ke kanan membuat nilai bertambah.',
+   'Sejajarkan koma. Bergeraklah ke kanan saat menambah dan ke kiri saat mengurangi.',
+   'Angka kedua setelah koma menunjukkan perseratusan. Nilai 0,3 sama dengan 0,30. Sepuluh langkah 0,01 bernilai 0,1.'],
+  ['Pangkat menunjukkan berapa kali bilangan pokok dipakai sebagai faktor dalam perkalian.',
+   'Kuadrat membentuk persegi. Misalnya, 3² berarti 3 baris berisi 3 kotak, sehingga 3 × 3 = 9.',
+   'Untuk menghitung kuadrat, kalikan bilangan dengan dirinya sendiri. Periksa dengan menghitung baris dan kolom.',
+   'Pangkat tiga membentuk kubus. Hitung banyak kotak di satu lapisan, lalu kalikan dengan banyak lapisan.'],
+  ['Pecahan menyatakan bagian dari satu keseluruhan. Semua bagian harus sama besar.',
+   'Pembilang di atas menunjukkan bagian yang dipilih. Penyebut di bawah menunjukkan banyak bagian seluruhnya.',
+   'Jika penyebutnya sama, jumlahkan pembilangnya. Pertahankan penyebut karena ukuran tiap bagian tetap.',
+   'Samakan penyebut dengan mengalikan pembilang dan penyebut dengan bilangan yang sama. Misalnya, 1/2 sama dengan 2/4.'],
+  ['Baca cerita sampai selesai. Cari informasi yang diketahui dan apa yang diminta.',
+   'Bayangkan kejadiannya. Apakah ada benda yang bertambah, berkurang, dikelompokkan, atau dibagi rata?',
+   'Tulis hubungan antarbilangan. Gunakan gambar untuk memilih cara menghitung, lalu cocokkan hasilnya dengan cerita.',
+   'Perhatikan satuan dan periksa kembali jawaban. Panjang memakai cm, luas memakai cm², dan volume memakai cm³.'],
+  ['Data adalah kumpulan informasi. Tabel, diagram batang, dan piktogram bisa menunjukkan jumlah yang sama.',
+   'Baca nama makanan lalu cari nilainya. Di piktogram ini, satu gambar mewakili satu makanan.',
+   'Untuk mencari total, jumlahkan nilai yang diminta. Untuk mencari selisih, kurangi nilai terbesar dengan nilai terkecil dari dua nilai itu.',
+   'Rata-rata adalah jumlah semua nilai dibagi banyak data. Median adalah nilai tengah setelah diurutkan. Jangkauan adalah nilai terbesar dikurangi nilai terkecil.'],
+  ['Bangun datar memiliki dua dimensi. Sisi adalah batas bangun. Dua sisi lurus bertemu di titik sudut.',
+   'Hitung sisi dan titik sudut. Persegi mempunyai empat sisi sama panjang dan empat sudut siku-siku.',
+   'Keliling adalah panjang seluruh tepi. Luas persegi panjang adalah panjang × lebar. Luas segitiga adalah alas × tinggi ÷ 2.',
+   'Cari ukuran yang hilang dengan operasi kebalikan. Lebar persegi panjang = luas ÷ panjang. Sisi persegi = keliling ÷ 4.'],
+  ['Bangun ruang memiliki panjang, lebar, dan tinggi. Putar model untuk mengamati bagian yang tersembunyi.',
+   'Kubus memiliki enam sisi persegi yang sama besar. Prisma segitiga memiliki dua alas segitiga sejajar. Sisi tegak limas bertemu di satu puncak.',
+   'Sisi membatasi ruang. Dua sisi bertemu di rusuk. Rusuk bertemu di titik sudut. Volume balok = panjang × lebar × tinggi.',
+   'Volume adalah isi ruang. Tinggi balok = volume ÷ luas alas. Luas permukaan kubus = 6 × panjang rusuk². Panjang semua rusuk kubus = 12 × panjang rusuk.'],
+  ['Latihan campuran menggabungkan lima topik berbeda. Kenali dulu apa yang harus dicari pada setiap contoh.',
+   'Perhatikan gambar dan tanda hitung. Coba jelaskan dengan kata-katamu sendiri apa yang terjadi.',
+   'Pilih cara yang sesuai, lalu lakukan satu langkah setiap kali. Periksa apakah jawabannya masuk akal.',
+   'Periksa tanda operasi, satuan, serta ukuran bagian. Gunakan operasi kebalikan untuk mengecek hasil bila memungkinkan.']
+ ];
+ const heading=id=>art(id)+' '+names[id];
+ function showPanel(title,body){
+  popup(title,body);
+  modal.scrollTop=0;
+  const h=$('#dialogTitle');
+  h.tabIndex=-1;h.focus({preventScroll:true})
  }
- function refresh(){
-  const t=+$('#choose').value,id=t===7&&!$('.s-form [name=story]').checked?11:t;
-  $('#dialogTitle').innerHTML=art(id)+' '+names[id];
-  if($('.s-example').open)example()
+ function menu(id,level=user.level){
+  showPanel(heading(id),`<div class="s-menu">
+   <button aria-label="Materi Belajar" onclick="Study.lesson(${id},${level})">
+    ${art(7)}<span><b>Materi Belajar</b><small>Pahami konsep dan coba contoh bersama Milo.</small></span>${icon('right')}</button>
+   <button aria-label="Kuis" onclick="Study.quiz(${id},${level})">
+    ${item(15)}<span><b>Kuis</b><small>Jawab 5 soal dan kumpulkan bintang.</small></span>${icon('right')}</button>
+  </div>`)
  }
- function example(){
-  const t=+$('#choose').value,l=+$('.s-form [name=level]:checked').value;
-  const q=make(t===7?pick(ids):t,l,$('.s-form [name=story]').checked,pick([0,1,2,3,4]));
-  $('.s-example>div').innerHTML=`<b>${q.prompt}${q.prompt.includes('?')?'':' = ?'}</b>${visual(q)}
-  <p>${q.hint}</p><b>Jawaban · ${q.answer}</b><div>${q.reason}</div>
-  <button type="button" class="plain" onclick="Study.example()">Contoh lain</button>`;
-  mount()
+ function back(id,level){
+  return `<button type="button" class="s-back" onclick="Study.menu(${id},${level})">${icon('back',16)} Kembali ke menu topik</button>`
  }
- return {names,ids,art,item,page,cards,setupForm,refresh,example,set,visual,mount,switchView,flip,count}
+ function lesson(id,l){
+  const [intro,...steps]=notes[id];
+  showPanel(heading(id),`<article class="s-lesson">
+   ${back(id,l)}
+   <h3>Materi Belajar</h3><p>${intro}</p>
+   <div class="s-controls" role="group" aria-label="Tingkat materi">${levels.map((level,i)=>`<button aria-pressed="${l===i}" onclick="Study.lesson(${id},${i})">${level}</button>`).join('')}</div>
+   <div class="s-note">${item(14)}<span>${steps[l]}</span></div>
+   <section class="s-example"></section>
+   <div class="s-actions"><button class="plain" onclick="Study.example(${id},${l})">Contoh lain</button>
+   <button class="primary" onclick="Study.quiz(${id},${l})">Ke Kuis ${icon('right',16)}</button></div>
+  </article>`);
+  example(id,l,true)
+ }
+ function example(id,l,first=false){
+  const box=$('.s-lesson .s-example');
+  const mixed=id===7||id===11;
+  const t=mixed?pick(ids.filter(x=>x!==box.previousTopic)):id;
+  const k=first?[0,2,0][l]:pick([0,1,2,3,4].filter(i=>i!==box.previousKind));
+  let q;
+  for(let i=0;i<10;i++){
+   q=make(t,l,id===7,k);
+   if(q.prompt+q.answer!==box.previous)break
+  }
+  box.previous=q.prompt+q.answer;box.previousTopic=t;box.previousKind=k;
+  box.innerHTML=`<h4>Contoh${mixed?' · '+names[t]:''}</h4>
+   <b>${q.prompt}${q.prompt.includes('?')?'':' = ?'}</b>${visual(q)}
+   <div class="s-worked"><b>Pembahasan</b><div>${q.hint}</div>
+   ${id===7&&!q.expr.includes('?')?`<div>${q.expr} = ${q.answer}</div>`:''}
+   <div>${q.reason}</div><strong>Jawaban · ${q.answer}</strong></div>`;
+  mount();
+  if(!first)box.scrollIntoView({block:'nearest'})
+ }
+ function quiz(id,l){
+  const story=id===7;
+  showPanel(heading(id),`<form class="s-form" onsubmit="start(event,-1)">
+   ${back(id,"+this.form.elements.level.value")}
+   <h3>Kuis</h3><p>5 soal · 1 bintang untuk setiap jawaban yang langsung tepat.</p>
+   <input type="hidden" name="topic" value="${id===11?7:id}">
+   <h4>Tingkat kesulitan</h4><div class="levels">${levels.map((x,i)=>`<label><input type="radio" name="level" value="${i}" ${i===l?'checked':''}><span>${x}</span></label>`).join('')}</div>
+   ${story?'<input type="hidden" name="story" value="on"><p>Setiap soal berbentuk cerita dengan topik yang berbeda.</p>':'<label class="story"><input type="checkbox" name="story"> Gunakan soal cerita</label>'}
+   <button class="primary wide">${icon('play',17)} Mulai Kuis</button>
+  </form>`)
+ }
+ return {names,ids,art,item,page,cards,menu,lesson,quiz,example,set,visual,mount,switchView,flip,count}
 })();

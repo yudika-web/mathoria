@@ -121,11 +121,16 @@ Buka **Toko** lalu pilih **Buka peti** untuk mengambil 40 koin dan 1 kristal sek
 
 Harga alat untuk level 1, 2, dan 3 berturut-turut 30, 60, dan 90 koin. Melepas alat mempertahankan level yang sudah dibeli.
 
-## Kelas Ajaib Milo · V6.0
+## Kelas Ajaib Milo · V6.1
 
 Pilih **Belajar**, lalu pilih salah satu dari sepuluh topik. **Soal Cerita** dan **Latihan Campuran** memilih lima topik berbeda. Pilihan topik di empat mini game tetap memakai tujuh materi hitung.
 
-Buka **Pelajari contoh bersama Milo** untuk mencoba model dan membaca cara menghitung sebelum mulai. Contoh tidak memengaruhi bintang atau XP. Satu ronde terdiri dari lima soal. Setelah selesai, buka soal yang perlu dipelajari kembali untuk mencoba modelnya lagi.
+Pilih kartu topik di Beranda, Belajar, atau Hasil Belajar pada halaman Prestasi. Pilih salah satu kegiatan berikut.
+
+- **Materi Belajar** memuat penjelasan, tips sesuai tingkat kesulitan, dan contoh interaktif dengan pembahasan. Pilih **Contoh lain** untuk berlatih tanpa memengaruhi nilai. **Ke Kuis** membawa tingkat materi yang sedang dipelajari ke pengaturan kuis.
+- **Kuis** memuat pengaturan tingkat kesulitan dan pilihan soal cerita. Tekan **Mulai Kuis** untuk mengerjakan lima soal. Setelah selesai, buka soal yang perlu dipelajari kembali untuk mencoba modelnya lagi.
+
+Gunakan **Kembali ke menu topik** untuk berpindah kegiatan tanpa mengganti topik.
 
 | Topik | Mudah | Sedang | Sulit |
 | --- | --- | --- | --- |

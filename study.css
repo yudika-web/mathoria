@@ -27,10 +27,6 @@
 dialog:has(.s-form){width:min(486px,94%);scrollbar-gutter:stable}
 #dialogTitle .s-art{width:46px}
 .s-example{padding:12px 4px;text-align:center;color:#45336e}
-.s-example summary{list-style:none;padding:3px 0}
-.s-example summary:after{content:' ＋'}.s-example[open] summary:after{content:' −'}
-.s-example p{margin:8px 0;color:#6246ae}
-.s-example .plain{margin-top:10px;font-size:15px}
 .s-round{max-width:830px}
 .s-round .roundBar{font-size:17px}
 .s-quiz{background:linear-gradient(180deg,color-mix(in srgb,var(--tint) 55%,white),white 175px);box-shadow:0 5px 0 #e5e2f8,0 9px 28px #48327d0d}
@@ -148,8 +144,55 @@ dialog:has(.s-form){width:min(486px,94%);scrollbar-gutter:stable}
 
 .s-visual .s-size{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;font-size:14px}
 .s-size b{background:#ffffffcf;border-radius:8px;padding:5px 8px;color:#3b306a}
-.s-form .s-example[open]{scroll-margin-top:10px}
 .s-quiz .s-old .plate>div:has(>.parts){gap:4px}
 .s-quiz .s-old .plate .parts:not(:only-child){width:41%}
 @media(max-width:600px){.s-visual .s-size{font-size:12px}.s-size b{padding-inline:5px}}
 @media(min-width:1051px) and (max-width:1200px){.s-icon{width:64px;height:64px}.s-icon i{width:56px}.s-cards button{gap:8px}}
+
+/* Pilihan topik dan materi */
+dialog:has(.s-menu){width:min(485px,94%)}
+dialog:has(.s-lesson){width:min(660px,95%);scrollbar-gutter:stable}
+dialog:has(.s-menu,.s-lesson,.s-form) #dialogTitle{margin-bottom:14px;font-size:clamp(20px,4vw,26px);outline:none}
+.s-menu{display:grid;gap:15px;padding:4px 0 6px}
+.s-menu button{width:100%;text-align:left;display:grid;grid-template-columns:auto 1fr auto;gap:14px;padding:18px 15px;border:1px solid #c5e5ff;border-radius:20px;background:linear-gradient(115deg,#ddf5ff,#eef6ff);box-shadow:0 4px #c0ddf7;color:#144482}
+.s-menu button+button{background:linear-gradient(115deg,#ffebbf,#fff7e4);border-color:#ffe0a0;box-shadow:0 4px #f5da9a;color:#85420a}
+.s-menu i{width:62px;filter:drop-shadow(0 4px 3px #34206b1f)}
+.s-menu b{display:block;font-size:21px;letter-spacing:-.4px}
+.s-menu small{display:block;line-height:1.38;margin-top:5px;color:#454967}
+.s-back{color:#6034c6;font-size:14px;gap:6px;min-height:38px;padding:4px 0}
+.s-lesson h3,.s-form h3{font-size:23px;margin-top:8px}
+.s-lesson p,.s-form p{color:#514e72;margin:8px 0 14px;line-height:1.55}
+.s-lesson>.s-controls button{flex:1}
+.s-lesson .s-note{display:flex;align-items:center;gap:12px;background:#f1edff;padding:13px 15px;border-radius:16px;margin-top:16px;color:#493480;font-size:15px}
+.s-note .s-item{width:51px}
+.s-lesson .s-example{margin:14px auto 18px;padding:0;scroll-margin:10px;overflow-wrap:anywhere}
+.s-lesson .s-example h4{font-size:15px;color:var(--purple);margin:14px 0 6px}
+.s-lesson .s-example>b{color:#231d4f;font-size:19px}
+.s-lesson .s-worked{padding:15px 17px;border-radius:16px;background:#e6faf2;color:#194e49;text-align:left;font-size:15px}
+.s-lesson .s-worked div{margin-top:4px}
+.s-lesson .s-worked strong{display:block;font-size:17px;color:#00644d;font-weight:1000;margin-top:8px}
+.s-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:6px}
+.s-actions button{font-size:16px;padding:12px}
+.s-form .story{align-items:center;cursor:pointer}
+@media(hover:hover){.s-menu button:hover{transform:translateY(-3px)}}
+@media(max-width:540px){
+ dialog:has(.s-menu,.s-lesson,.s-form){padding:20px 15px;scrollbar-gutter:auto}
+ dialog:has(.s-menu,.s-lesson,.s-form) #dialogTitle{margin-right:36px;margin-bottom:6px;line-height:1.15;gap:7px}
+ #dialogTitle .s-art{width:38px}
+ .s-menu{margin-top:12px}.s-menu button{padding:14px 11px;gap:9px}
+ .s-menu i{width:47px}.s-menu b{font-size:18px}.s-menu small{font-size:13px}
+ .s-menu svg{width:16px}
+ .s-lesson h3,.s-form h3{font-size:20px}
+ .s-lesson p,.s-form p{font-size:15px}
+ .s-lesson .s-note,.s-lesson .s-worked{font-size:14px;padding:11px;gap:9px}
+ .s-note .s-item{width:37px}
+ .s-actions button{font-size:14px;padding:11px 4px;gap:5px}
+ .s-lesson .s-example>b{font-size:17px}
+ .s-lesson>.s-controls{gap:6px}
+}
+@media(max-width:360px){
+ .s-menu i{width:38px}.s-menu button{padding:13px 8px;gap:7px}
+ .s-menu b{font-size:17px}.s-menu small{font-size:12px}
+ .s-lesson .s-note{align-items:flex-start}
+ .s-actions{gap:6px}
+}

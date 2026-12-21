@@ -111,11 +111,11 @@ function setup(t,g=-1,story=t===7&&g===-1){
  if(g===1)return Ocean.configure(t);
  if(g===2)return Labyrinth.configure(t);
  if(g===3)return Orbit.configure(t);
- Study.setupForm(t,story)
+ Study.menu(t===7&&!story?11:t)
 }
 function start(e,g){
  e.preventDefault();let data=new FormData(e.target);user.level=+data.get('level');save();
- begin(+$('#choose').value,user.level,!!data.get('story'),g)
+ begin(+data.get('topic'),user.level,!!data.get('story'),g)
 }
 function begin(t,l,story,g){
  modal.close();session={t,l,story,g,list:Study.set(t,l,story),i:0,score:0,review:[]};
