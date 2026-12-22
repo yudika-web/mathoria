@@ -2,9 +2,18 @@
 
 [Mainkan Mathoria](https://yudika-web.github.io/mathoria/)
 
-[**Mainkan Menara Kristal**](https://yudika-web.github.io/mathoria/?v=670#menara-kristal) · [**Mainkan Labirin Bintang**](https://yudika-web.github.io/mathoria/?v=660#labirin-bintang) · **[Mainkan Tambang Kristal](https://yudika-web.github.io/mathoria/?v=651#tambang-kristal)** · [Rencana Lompat Angka](RENCANA-GAME.md) · [Coba tiga contoh tantangan](https://yudika-web.github.io/mathoria/?v=670#rencana-game).
+[**Mainkan Lompat Angka**](https://yudika-web.github.io/mathoria/?v=680#lompat-angka) · [**Mainkan Menara Kristal**](https://yudika-web.github.io/mathoria/?v=670#menara-kristal) · [**Mainkan Labirin Bintang**](https://yudika-web.github.io/mathoria/?v=660#labirin-bintang) · **[Mainkan Tambang Kristal](https://yudika-web.github.io/mathoria/?v=651#tambang-kristal)** · [Rancangan empat game](RENCANA-GAME.md) · [Coba tiga contoh tantangan](https://yudika-web.github.io/mathoria/?v=680#rencana-game).
 
 Mathoria adalah aplikasi numerasi berbahasa Indonesia untuk anak. Milo si kucing penyihir mengajak pemain berlatih lewat gambar, soal cerita, dan permainan singkat.
+
+## Lompat Angka · V6.8
+
+Pilih **Mini Game → Lompat Angka**. Ekspedisi berisi sembilan lintasan. Cari kelipatan di Padang Awan, faktor di Puncak Salju, lalu susun faktorisasi prima di Langit Kristal. Untuk berlatih satu materi di ketiga zona, ganti pilihan misi. Coba satu lintasan tanpa skor untuk mempelajari kontrol.
+
+- **Gerak.** Tahan panah kanan atau kiri. Tahan spasi atau tombol Lompat untuk naik ke batu atas, lalu tekan ↓ untuk turun. Dalam mode Santai, tahan kanan agar Milo melompati celah dari jalur bawah dan berhenti di batu. Lepas dan tekan lagi untuk bergerak.
+- **Batu angka.** Tekan E atau Ambil di dekat angka yang dipilih. Ambil satu batu per pulau angka. Untuk 24, kumpulkan tiga batu 2 dan satu batu 3. Tekan R untuk kembali ke batu terlewat. Seberangi jembatan lengkap dan sentuh bendera ungu.
+- **Rintangan.** Injak kumbang dari atas. Hindari burung saat muncul tanda seru. Perhatikan angin, pijakan bergerak, dan lantai retak. Jatuh atau tersentuh musuh mengurangi hati. Saat hati habis, ulangi dari pos terakhir dengan batu yang sudah terkumpul.
+- **Hasil.** Misi tanpa kesalahan angka memberi satu bintang dan empat koin. Setelah koreksi, pemain mendapat dua koin dan ulasan jawaban. Kesalahan gerak tidak mengurangi bintang. Progres tersimpan lokal per profil. Selesaikan sembilan lintasan untuk meraih lencana Pelompat Awan.
 
 ## Waktu dan geometri · V6.7.1
 

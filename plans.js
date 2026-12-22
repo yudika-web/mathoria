@@ -5,8 +5,8 @@ window.Plans=(()=>{
   {title:'Lompat Angka',genre:'Lari & lompat',tag:'Kelipatan & faktor',color:'#813287',tint:'#fae6ff',
    goal:'Lompati lubang, hindari musuh, dan pilih angka yang tepat untuk mencapai bendera.',
    action:'Atur tinggi lompatan Milo untuk berpindah pulau. Lewati kumbang patroli dan pijakan yang runtuh. Kumpulkan angka sesuai misi untuk membangun jembatan terakhir.',
-   obstacle:'Di gerbang akhir, pilih kelipatan, faktor, atau faktor prima sesuai petunjuk. Kalau ada angka terlewat, gunakan jalur balik dari pos aman.',
-   control:'Gunakan panah kiri dan kanan serta spasi untuk melompat. Di HP, tahan tombol lompat untuk melompat lebih tinggi.',
+   obstacle:'Di setiap pulau angka, pilih kelipatan, faktor, atau faktor prima sesuai petunjuk. Kalau ada angka terlewat, gunakan jalur balik dari pos aman.',
+   control:'Gunakan panah untuk bergerak, spasi untuk melompat, panah bawah untuk turun dan E untuk mengambil batu. Di HP, tahan tombol lompat untuk melompat lebih tinggi.',
    samples:[
     {label:'Kelipatan',ask:'Pilih semua kelipatan 4 untuk membangun jembatan.',tiles:[8,10,12,15,16],key:[8,12,16],hint:'Kelipatan 4 bisa dibagi 4 tanpa sisa.',win:'8, 12, dan 16 adalah 4 × 2, 4 × 3, dan 4 × 4. Jembatan tersambung!'},
     {label:'Faktor',ask:'Dari batu yang tersedia, pilih semua faktor dari 18.',tiles:[2,4,6,8,9],key:[2,6,9],hint:'Coba bagi 18 dengan angka di batu. Pilih yang tidak bersisa.',win:'18 ÷ 2 = 9, 18 ÷ 6 = 3, dan 18 ÷ 9 = 2. Jalur aman!'},
@@ -17,17 +17,17 @@ window.Plans=(()=>{
  const theme=g=>`--accent:${g.color};--pastel:${g.tint}`;
  function cards(){
   return `<section id="rencana-game" aria-labelledby="plan-heading">
-   <h2 id="plan-heading"><span class="marker">${icon('star',25)}</span>Rencana Game</h2>
-   <p>Lompat Angka masih dalam tahap rancangan. Buka kartunya untuk mencoba contoh tantangan.</p>
-   <div class="plan-cards">${games.map((g,i)=>`<button class="plan-card" style="${theme(g)}" aria-label="Lihat rencana ${g.title}" onclick="Plans.open(${i})">
+   <h2 id="plan-heading"><span class="marker">${icon('star',25)}</span>Pemanasan</h2>
+   <p>Coba tiga misi bilangan sebelum bermain Lompat Angka. Latihan ini tidak mengubah skor.</p>
+   <div class="plan-cards">${games.map((g,i)=>`<button class="plan-card" style="${theme(g)}" aria-label="Coba latihan ${g.title}" onclick="Plans.open(${i})">
      ${art(i)}<span class="plan-info"><small>${g.genre}</small><b>${g.title}</b><span>${g.tag}</span></span>
-     <span class="plan-link">Lihat rencana ${icon('right',16)}</span>
+     <span class="plan-link">Coba latihan ${icon('right',16)}</span>
     </button>`).join('')}</div></section>`
  }
  function open(i){
   const g=games[i];
   popup(g.title,`<article class="plan-detail" style="${theme(g)}">
-   ${art(i)}<strong>Rencana game · ${g.genre}</strong><p>${g.goal}</p>
+   ${art(i)}<strong>Pemanasan · ${g.genre}</strong><p>${g.goal}</p>
    <section class="plan-sample"><h3>Coba tantangannya</h3>
     ${g.samples.length>1?`<div class="plan-modes">${g.samples.map((s,j)=>`<button onclick="Plans.sample(${i},${j})">${s.label}</button>`).join('')}</div>`:''}
     <div class="plan-task"></div>

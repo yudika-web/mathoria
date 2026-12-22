@@ -13,8 +13,8 @@ const paths={
  star:'M12 2 15 8l7 1-5 5 1.3 7L12 18l-6.3 3L7 14 2 9l7-1Z',check:'m4 12 5 5 11-11'
 };
 function icon(k,size=21){return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" fill="${k==='play'?'currentColor':k==='star'?'#ffcb24':'none'}" stroke="${k==='star'?'#f49a06':'currentColor'}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`}
-const games=['Tank Angka','Pancing Pintar','Bom Labirin','Roket Bintang','Tambang Kristal','Labirin Bintang','Menara Kristal'];
-const descriptions=['Hindari ranjau dan kalahkan Titan di Green Valley.','Hindari sengatan dan koleksi 32 jenis ikan.','Ledakkan peti, hindari monster, dan bawa kristal ke portal.','Tembus pertahanan musuh dan taklukkan tiga bos galaksi.','Ambil dua kristal angka, jebak Rone, dan buka lift menuju permukaan.','Ikuti pola angka bersama Lumi dan hindari landak di sembilan taman.','Bangun pertahanan dan lindungi tiga kastel dari serbuan jeli.'];
+const games=['Tank Angka','Pancing Pintar','Bom Labirin','Roket Bintang','Tambang Kristal','Labirin Bintang','Menara Kristal','Lompat Angka'];
+const descriptions=['Hindari ranjau dan kalahkan Titan di Green Valley.','Hindari sengatan dan koleksi 32 jenis ikan.','Ledakkan peti, hindari monster, dan bawa kristal ke portal.','Tembus pertahanan musuh dan taklukkan tiga bos galaksi.','Ambil dua kristal angka, jebak Rone, dan buka lift menuju permukaan.','Ikuti pola angka bersama Lumi dan hindari landak di sembilan taman.','Bangun pertahanan dan lindungi tiga kastel dari serbuan jeli.','Lompati jurang dan pilih batu angka untuk membangun jembatan menuju bendera.'];
 const avatars=['🐱','🐼','🐰','🦊','🐯','🐸','🐨','🦁','🐶','🐵','🦉','🐧'];
 const clean=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const fresh=(name='Petualang',av=0)=>({name,av,stats:Array.from({length:Study.names.length},()=>[0,0]),rounds:0,played:Array(games.length).fill(0),perfect:0,level:0});
@@ -83,6 +83,7 @@ function scrollToGames(){
  heading.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
 }
 function render(i){
+ window.Jump?.dispose();
  window.Tower?.dispose();
  window.Garden?.dispose();
  window.Mine?.dispose();
@@ -103,6 +104,7 @@ function achievements(){
  let total=user.stats.reduce((n,s)=>n+s[1],0);
  return `<h1>Prestasi ${clean(user.name)}</h1><p>${stars()} bintang dari ${total} soal · ${user.rounds} ronde selesai</p>
  ${Rewards.strip()}
+ ${user.jump?'<p class="tank-record">Lompat Angka · '+user.jump.wins+' kemenangan · '+user.jump.gold+' koin diraih · Rekor '+user.jump.best+' bintang dari 9</p>':''}
  ${user.tower?'<p class="tank-record">Menara Kristal · '+user.tower.wins+' kemenangan · '+user.tower.gold+' koin diraih · Rekor '+user.tower.best+' bintang dari 15</p>':''}
  ${user.garden?'<p class="tank-record">Labirin Bintang · '+user.garden.wins+' kemenangan · '+user.garden.gold+' koin diraih · Rekor '+user.garden.best+' bintang dari 9</p>':''}
  ${user.mine?'<p class="tank-record">Tambang Kristal · '+user.mine.wins+' kemenangan · '+user.mine.gold+' koin diraih · Rekor '+user.mine.best+' bintang dari 9</p>':''}
@@ -114,6 +116,7 @@ function achievements(){
  ${Study.ids.map(i=>{let name=Study.names[i],[n,m]=user.stats[i];return `<button onclick="setup(${i})">${name}<progress max="${m||1}" value="${n}"></progress>${icon('star',18)} ${n} / ${m} ${icon('right',16)}</button>`}).join('')}</div>`
 }
 function setup(t,g=-1,story=t===7&&g===-1){
+ if(g===7)return Jump.configure();
  if(g===6)return Tower.configure();
  if(g===5)return Garden.configure();
  if(g===4)return Mine.configure();

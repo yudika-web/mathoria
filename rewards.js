@@ -1,6 +1,6 @@
 'use strict';
 window.Rewards=(()=>{
- const keys=['tank','ocean','labyrinth','orbit','mine','garden','tower'];
+ const keys=['tank','ocean','labyrinth','orbit','mine','garden','tower','jump'];
  const names=['Tank Zamrud','Bahtera Giok','Milo Rimba','Sayap Zamrud',
   'Tank Rubi','Bahtera Raja','Raja Milo','Phoenix Surya',
   'Meriam Kilat','Joran Penyelamat','Sepatu Sayap','Perisai Bintang'];
@@ -41,7 +41,7 @@ window.Rewards=(()=>{
    ['🪄','Penyihir Muda','Capai level 5',wallet(u).level,5],
    ['🐠','Sahabat Laut','Kumpulkan 5 jenis ikan',species(u),5],
    ['🐋','Penjaga Samudra','Lengkapi akuariummu',species(u),32],
-   ...keys.map((k,i)=>[['🏅','🎣','💣','🚀','⛏️','🐰','🏰'][i],['Komandan','Pemancing Ulung','Ahli Labirin','Pilot Bintang','Penambang Ulung','Penjaga Taman','Pelindung Kastel'][i],'Tuntaskan '+games[i],u.played[i],1])
+   ...keys.map((k,i)=>[['🏅','🎣','💣','🚀','⛏️','🐰','🏰','🚩'][i],['Komandan','Pemancing Ulung','Ahli Labirin','Pilot Bintang','Penambang Ulung','Penjaga Taman','Pelindung Kastel','Pelompat Awan'][i],'Tuntaskan '+games[i],u.played[i],1])
   ]
  }
  function ready(u){return badges(u).filter((b,i)=>b[3]>=b[4]&&!state(u).claimed[i]).length}

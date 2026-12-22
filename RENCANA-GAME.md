@@ -1,8 +1,8 @@
 # Empat petualangan baru Mathoria
 
-[**Buka kartu dan coba tantangannya**](https://yudika-web.github.io/mathoria/?v=670#rencana-game)
+[**Buka kartu dan coba tantangannya**](https://yudika-web.github.io/mathoria/?v=680#rencana-game)
 
-**Status V6.7** — [Tambang Kristal](https://yudika-web.github.io/mathoria/?v=651#tambang-kristal), [Labirin Bintang](https://yudika-web.github.io/mathoria/?v=660#labirin-bintang) dan [Menara Kristal](https://yudika-web.github.io/mathoria/?v=670#menara-kristal) sudah bisa dimainkan. Baca [panduan bermain](README.md). Dokumen ini menyimpan rancangan awal. Lompat Angka masih berupa rencana dengan tiga contoh interaktif tanpa skor.
+**Status V6.8** — [Tambang Kristal](https://yudika-web.github.io/mathoria/?v=651#tambang-kristal), [Labirin Bintang](https://yudika-web.github.io/mathoria/?v=660#labirin-bintang), [Menara Kristal](https://yudika-web.github.io/mathoria/?v=670#menara-kristal) dan [Lompat Angka](https://yudika-web.github.io/mathoria/?v=680#lompat-angka) sudah bisa dimainkan. Baca [panduan bermain](README.md). Dokumen ini menyimpan rancangan awal. Tiga contoh interaktif tanpa skor tersedia di bagian Pemanasan.
 
 ![Empat konsep arena Mathoria](art/plans.webp)
 
