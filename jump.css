@@ -1,7 +1,8 @@
 dialog:has(#jp-setup){width:min(455px,95vw);padding:22px}
 dialog:has(#jp-setup) h2{margin:0 32px 12px 0;font-size:24px}
-#jp-setup .cover{aspect-ratio:2.45;max-width:none}
-#jp-setup .cover b{position:absolute;bottom:9px;left:10px;border-radius:16px;padding:6px 10px;background:#12204ae6;color:#fff5af;font-size:12px}
+#jp-setup .cover{aspect-ratio:1.85;max-width:none}
+#jp-setup .cover.g7:before{background-position:100% 70.5%}
+#jp-setup .cover b{position:absolute;bottom:7px;right:8px;border-radius:16px;padding:6px 10px;background:#12204ae6;color:#fff5af;font-size:12px}
 #jp-setup p{text-align:left;color:#4d4866;font-size:15px;margin:10px 0}
 #jp-setup h4{margin:12px 0 6px}
 #jp-setup .levels span{padding:9px 3px}
@@ -64,4 +65,20 @@ dialog:has(#jp-setup) h2{margin:0 32px 12px 0;font-size:24px}
 }
 @media(orientation:landscape) and (max-height:510px) and (max-width:610px){
  .jp-task{flex-direction:column;gap:0}#jpStones{font-size:11px}#jpStones b{height:18px;min-width:20px}.jp-top button{width:30px}
+}
+
+@media(max-height:785px) and (min-width:440px){
+ dialog:has(#jp-setup){padding:16px 20px}
+ #jp-setup .cover{float:left;width:42%;aspect-ratio:1.36;margin-right:14px;margin-bottom:10px}
+ #jp-setup .cover.g7:before{background-position:100% 80.5%}
+ #jp-setup .cover b{font-size:10px;padding:4px 7px}
+ #jp-setup p{font-size:14px;min-height:90px}
+ #jp-setup>label,#jp-setup .wide{clear:both;display:flex}
+ #jp-setup>label{flex-direction:column}
+ #jp-setup h4{margin-top:9px}
+ #jp-setup .levels span{padding-block:7px}
+}
+@media(max-height:575px){
+ #jp-setup .cover{display:none}
+ #jp-setup p{min-height:0}
 }
