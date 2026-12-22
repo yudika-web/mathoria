@@ -14,7 +14,6 @@
 .tm-lab label{display:block;margin-top:10px;font-size:14px}
 .tm-pick{display:flex;justify-content:center;gap:8px;margin:0 auto 10px}
 .tm-pick select,.ex-lab select{width:auto;max-width:100%;margin:0;padding:9px 12px;cursor:pointer;color:#4b328c;background:white;font-size:16px}
-.ex-lab>label{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:0}
 .ex-lab p{font-weight:850;margin:10px 0 0;color:#2e385c}
 .ex-lab .s-visual{background:#ffffffa6;margin-bottom:8px}
 .s-visual.ex-geo canvas{aspect-ratio:21/11}
@@ -68,3 +67,12 @@
 .tm-page[hidden]{display:none}
 .s-quiz .answers.s-long button{font-size:clamp(15px,3.8vw,19px)}
 @media(max-width:460px){.s-quiz .answers button{font-size:17px}.s-quiz .q-sort button{overflow-wrap:anywhere}}
+
+/* Pemilih bentuk di materi geometri */
+.ex-heading,.ex-nav{display:flex;align-items:center;gap:8px;max-width:400px;margin:0 auto}
+.ex-heading{justify-content:space-between;padding:0 3px 9px}
+.ex-heading small{margin:0;font-size:13px;color:#5638a1}
+.ex-nav button{background:white;border:1px solid #cec5fc;box-shadow:0 2px #d5d0f2;border-radius:13px;min-width:44px;height:44px;font:900 28px/1 Nunito,sans-serif;color:#573cc8}
+.ex-nav select{min-width:0;flex:1;height:44px;font-size:16px;font-weight:900;text-align:center;padding:6px}
+.ex-preview .s-visual{margin-top:12px}
+@media(max-width:360px){.ex-nav{gap:4px}.ex-nav select{padding-inline:1px}.ex-nav button{min-width:37px}}

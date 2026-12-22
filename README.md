@@ -6,12 +6,14 @@
 
 Mathoria adalah aplikasi numerasi berbahasa Indonesia untuk anak. Milo si kucing penyihir mengajak pemain berlatih lewat gambar, soal cerita, dan permainan singkat.
 
-## Waktu dan geometri · V6.6.1
+## Waktu dan geometri · V6.7.1
 
-[Waktu](https://yudika-web.github.io/mathoria/?v=661#waktu) · [Geometri 2D](https://yudika-web.github.io/mathoria/?v=661#geometri-2d) · [Geometri 3D](https://yudika-web.github.io/mathoria/?v=661#geometri-3d)
+[Waktu](https://yudika-web.github.io/mathoria/?v=661#waktu) · [Geometri 2D](https://yudika-web.github.io/mathoria/?v=671#geometri-2d) · [Geometri 3D](https://yudika-web.github.io/mathoria/?v=671#geometri-3d)
 
 - Geser jam analog atau ubah waktunya per menit. Pilih bulan, tahun, dan tanggal untuk membaca hari. Bandingkan Februari 2000 dan 2100. Pilih Satuan untuk mengonversi menit hingga milenium, termasuk pekan, triwulan, semester, lustrum, windu, dan dasawarsa.
-- Di materi geometri, pilih bentuk dan aktifkan garis bantu. Putar model bangun ruang dengan jari atau tombol. Setiap bentuk dalam daftar memiliki contoh hitungan sendiri. Jika soal menggunakan π, ikuti nilai pendekatan yang tertulis di soal.
+- **Jelajahi bentuk** tersedia di keempat tingkat materi. Gunakan daftar atau tombol sebelumnya dan berikutnya untuk memilih bentuk. Pilihan ini tidak mengubah kuis atau nilai.
+- **Geometri 2D** memuat 13 bentuk. Persegi, persegi panjang, segitiga, segi lima, dan segi enam berada di awal daftar. Nyalakan titik sudut atau petak pada model yang mendukungnya.
+- **Geometri 3D** memuat 9 bentuk. Kubus dan balok berada di awal daftar, diikuti prisma segitiga, limas persegi, tabung, kerucut, bola, setengah bola, dan kapsul. Putar model bangun ruang dengan jari atau tombol. Setiap bentuk dalam daftar memiliki contoh hitungan sendiri. Jika soal menggunakan π, ikuti nilai pendekatan yang tertulis di soal.
 - Tingkat Sangat Sulit tersedia di 14 topik, Soal Cerita, dan Latihan Campuran. Latihan meliputi operasi beberapa langkah, sifat pangkat, pecahan, desimal, rata-rata gabungan, rasio, satuan luas dan volume, diskon berturut-turut, bangun gabungan, dan waktu lintas hari.
 - Tingkat kuis tersimpan terpisah dari pengaturan tiga tingkat mini game. Nilai Waktu ditambahkan ke bagian akhir catatan profil.
 

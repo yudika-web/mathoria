@@ -194,5 +194,5 @@ if(window.location?.hash==='#rencana-game'&&window.Plans){
  const links={'#waktu':15,'#geometri-2d':9,'#geometri-3d':10};
  const topic=links[window.location?.hash];
  render(topic||window.location?.hash==='#belajar'?1:0);
- if(topic)Study.lesson(topic,topic===15?0:2)
+ if(topic)Study.lesson(topic,0)
 }

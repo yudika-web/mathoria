@@ -355,5 +355,5 @@ const Study=(()=>{
    <button class="primary wide">${icon('play',17)} Mulai Kuis</button>
   </form>`)
  }
- return {names,grades,ids,art,item,page,cards,menu,lesson,quiz,example,set,visual,mount,switchView,flip,count}
+ return {names,grades,ids,flats,solids,art,item,page,cards,menu,lesson,quiz,example,set,visual,mount,switchView,flip,count}
 })();

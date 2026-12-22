@@ -96,10 +96,61 @@ const GeoLab=(()=>{
   <button data-guide aria-pressed="false">Garis bantu</button>${space?'<button data-turn="0">Atur ulang</button>':''}</div>
   <small>${space?'Geser model untuk memutarnya.':'Aktifkan garis bantu untuk melihat ukuran acuan.'}</small></div>`
  }
- function lab(t,l){
-  const start=t===9?0:8,sel=(t===9?[0,2,5,6]:[8,9,10,12])[l];
-  return `<section class="ex-lab"><label>Jelajahi bentuk<select onchange="GeoLab.change(this)" aria-label="Pilih bangun">${names.slice(start,t===9?8:15).map((name,i)=>`<option value="${i+start}" ${i+start===sel?'selected':''}>${name}</option>`).join('')}</select></label><div>${demo(sel)}</div></section>`
+ // Use the quiz models for the basic shapes. The other entries retain their
+ // geometry IDs so that saved exercises and the challenge generators stay independent.
+ function catalog(t){
+  const flat=t===9;
+  const basic=flat?Study.flats:Study.solids.slice(0,2);
+  const more=flat?[0,1,2,3,4,5,6,7]:[13,14,8,9,10,11,12];
+  return [...basic.map((name,shape)=>({name,shape})),...more.map(i=>({name:names[i],i}))]
  }
+ function basicDemo(t,shape){
+  const space=t===10;
+  const [a,b,h,fact,example]=(space?[
+   [4,4,4,'Kubus memiliki 6 sisi persegi yang sama besar, 12 rusuk sama panjang, dan 8 titik sudut. Volume = rusuk³. Luas permukaan = 6 × rusuk².',
+    'Volume = 4 × 4 × 4 = 64 cm³. Luas permukaan = 6 × 4² = 96 cm².'],
+   [8,5,3,'Balok memiliki 6 sisi, 12 rusuk, dan 8 titik sudut. Sisi yang berhadapan sama besar. Volume = panjang × lebar × tinggi.',
+    'Volume = 8 × 5 × 3 = 120 cm³. Luas permukaan = 2 × (8 × 5 + 8 × 3 + 5 × 3) = 158 cm².']
+  ]:[
+   [5,5,0,'Persegi memiliki 4 sisi sama panjang dan 4 sudut siku-siku. Luas = sisi × sisi. Keliling = 4 × sisi.',
+    'Luas = 5 × 5 = 25 cm². Keliling = 4 × 5 = 20 cm.'],
+   [8,5,0,'Persegi panjang memiliki 4 sudut siku-siku. Sisi yang berhadapan sama panjang. Luas = panjang × lebar. Keliling = 2 × (panjang + lebar).',
+    'Luas = 8 × 5 = 40 cm². Keliling = 2 × (8 + 5) = 26 cm.'],
+   [8,6,0,'Segitiga memiliki 3 sisi dan 3 titik sudut. Pada segitiga siku-siku ini, alas dan tinggi saling tegak lurus. Luas = alas × tinggi ÷ 2.',
+    'Luas = 8 × 6 ÷ 2 = 24 cm². Nyalakan petak untuk melihat separuh persegi panjang.'],
+   [4,4,0,'Segi lima memiliki 5 sisi dan 5 titik sudut. Pada segi lima beraturan, semua sisi sama panjang dan semua sudut sama besar.',
+    'Setiap sisi panjangnya 4 cm. Keliling = 5 × 4 = 20 cm.'],
+   [4,4,0,'Segi enam memiliki 6 sisi dan 6 titik sudut. Pada segi enam beraturan, semua sisi sama panjang dan semua sudut sama besar.',
+    'Setiap sisi panjangnya 4 cm. Keliling = 6 × 4 = 24 cm.']
+  ])[shape];
+  const v={kind:space?'space':'plane',shape,a,b,h,measure:space||shape<3};
+  return Study.visual({t,visual:v})+`<p>${fact}</p><p class="ex-calc">${example}</p>`
+ }
+ function showShape(t,entry){
+  return entry.i==null?basicDemo(t,entry.shape):demo(entry.i)
+ }
+ function lab(t,l){
+  const list=catalog(t),sel=(t===9?[0,1,5,11]:[0,1,4,8])[l];
+  return `<section class="ex-lab" data-topic="${t}">
+   <div class="ex-heading"><label for="ex-shape">Jelajahi bentuk</label><small aria-live="polite">${sel+1} dari ${list.length}</small></div>
+   <div class="ex-nav">
+    <button type="button" aria-label="Bentuk sebelumnya" onclick="GeoLab.step(this,-1)">‹</button>
+    <select id="ex-shape" onchange="GeoLab.change(this)" aria-label="Pilih bangun">${list.map(({name},i)=>`<option value="${i}" ${i===sel?'selected':''}>${name}</option>`).join('')}</select>
+    <button type="button" aria-label="Bentuk berikutnya" onclick="GeoLab.step(this,1)">›</button>
+   </div><div class="ex-preview">${showShape(t,list[sel])}</div></section>`
+ }
+ function change(el){
+  const box=el.closest('.ex-lab'),t=+box.dataset.topic,list=catalog(t);
+  box.querySelector('.ex-heading small').textContent=(el.selectedIndex+1)+' dari '+list.length;
+  box.querySelector('.ex-preview').innerHTML=showShape(t,list[el.selectedIndex]);
+  Study.mount()
+ }
+ function step(el,delta){
+  const select=el.closest('.ex-nav').querySelector('select');
+  select.selectedIndex=(select.selectedIndex+delta+select.length)%select.length;
+  change(select)
+ }
+
  function demo(i){
   const n=[10,11,12].includes(i)?3:1;
   const example=[
@@ -122,7 +173,6 @@ const GeoLab=(()=>{
   const circle=i===0||i>=5&&i<=12;
   return visual(model(i,n))+'<p>'+formulas[i]+'</p><p class="ex-calc">'+example[i]+'</p><small>'+(circle?'Contoh ini menggunakan π = 22/7. Huruf r dan R menyatakan jari-jari. ':'')+(i===3||i===4?'d₁ dan d₂ adalah panjang diagonal.':i===1||i===2||[8,9,12,13,14].includes(i)?'Huruf t menyatakan tinggi.':'')+'</small>'
  }
- function change(el){el.closest('section').querySelector('div').innerHTML=demo(+el.value);Study.mount()}
 
  function bind(box,v){
   const canvas=box.querySelector('canvas'),c=canvas.getContext('2d'),i=v.i;
@@ -236,5 +286,5 @@ const GeoLab=(()=>{
   }
   draw()
  }
- return {task,bind,visual,lab,change}
+ return {task,bind,visual,lab,change,step}
 })();
