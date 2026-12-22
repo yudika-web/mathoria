@@ -2,12 +2,6 @@
 // Concept previews are independent of playable arenas, inventory and saved scores.
 window.Plans=(()=>{
  const games=[
-  {title:'Menara Kristal',genre:'Tower defense',tag:'Perkalian & strategi',color:'#314daa',tint:'#e7edff',
-   goal:'Bangun menara di tikungan untuk menjaga gerbang kastel dari serbuan monster jeli.',
-   action:'Tempatkan menara panah, es, atau petir. Es memperlambat musuh, panah membidik satu target, dan petir menyambar satu kelompok.',
-   obstacle:'Jeli kecil berlari cepat. Jeli baja punya perisai. Atur daya tembak dan hemat kristal untuk meningkatkan menara sebelum gelombang berikutnya.',
-   control:'Klik atau sentuh petak untuk membangun dan meningkatkan menara. Atur strategi saat jeda antargelombang.',
-   samples:[{label:'Perisai',ask:'Perisai jeli punya 24 poin. Tiap tembakan mengurangi 6 poin. Pilih jumlah tembakan paling sedikit untuk memecahkannya.',tiles:[3,4,5],key:[4],hint:'Tiga tembakan baru mengurangi 18 poin. Coba tambah 6 lagi.',win:'4 × 6 = 24. Perisai pecah tanpa membuang energi!'}]},
   {title:'Lompat Angka',genre:'Lari & lompat',tag:'Kelipatan & faktor',color:'#813287',tint:'#fae6ff',
    goal:'Lompati lubang, hindari musuh, dan pilih angka yang tepat untuk mencapai bendera.',
    action:'Atur tinggi lompatan Milo untuk berpindah pulau. Lewati kumbang patroli dan pijakan yang runtuh. Kumpulkan angka sesuai misi untuk membangun jembatan terakhir.',
@@ -19,12 +13,12 @@ window.Plans=(()=>{
     {label:'Faktorisasi prima',ask:'Susun 24 dari perkalian bilangan prima. Pakai tiap batu paling banyak sekali.',tiles:[2,4,2,3,6,2],key:[2,2,2,3],hint:'4 dan 6 masih bisa dipecah. Gunakan tiga batu bernilai 2 dan satu batu bernilai 3.',win:'2 × 2 × 2 × 3 = 24. Milo sampai di bendera!'}
    ]}
  ];
- const art=i=>`<span class="plan-image plan-img-${i+2}" aria-hidden="true"></span>`;
+ const art=i=>`<span class="plan-image plan-img-${i+3}" aria-hidden="true"></span>`;
  const theme=g=>`--accent:${g.color};--pastel:${g.tint}`;
  function cards(){
   return `<section id="rencana-game" aria-labelledby="plan-heading">
    <h2 id="plan-heading"><span class="marker">${icon('star',25)}</span>Rencana Game</h2>
-   <p>Dua arena ini masih dalam tahap rancangan. Buka kartunya untuk mencoba contoh tantangan.</p>
+   <p>Lompat Angka masih dalam tahap rancangan. Buka kartunya untuk mencoba contoh tantangan.</p>
    <div class="plan-cards">${games.map((g,i)=>`<button class="plan-card" style="${theme(g)}" aria-label="Lihat rencana ${g.title}" onclick="Plans.open(${i})">
      ${art(i)}<span class="plan-info"><small>${g.genre}</small><b>${g.title}</b><span>${g.tag}</span></span>
      <span class="plan-link">Lihat rencana ${icon('right',16)}</span>
@@ -74,7 +68,7 @@ window.Plans=(()=>{
    if(!ok){show(s.hint);return}
    used.push(k);
    if(used.length===s.key.length)show(s.win,true);
-   else show(next.join(s.ordered?' → ':i===1&&j===2?' × ':' · ')+'  ·  Pilih '+(s.key.length-used.length)+' lagi.')
+   else show(next.join(s.ordered?' → ':j===2?' × ':' · ')+'  ·  Pilih '+(s.key.length-used.length)+' lagi.')
   });
   board.querySelector('.plan-reset').onclick=()=>{used=[];show();buttons[0].focus({preventScroll:true})};
   show()

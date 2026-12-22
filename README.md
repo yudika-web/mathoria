@@ -2,7 +2,7 @@
 
 [Mainkan Mathoria](https://yudika-web.github.io/mathoria/)
 
-[**Mainkan Labirin Bintang**](https://yudika-web.github.io/mathoria/?v=660#labirin-bintang) · **[Mainkan Tambang Kristal](https://yudika-web.github.io/mathoria/?v=651#tambang-kristal)** · [Rencana dua arena berikutnya](RENCANA-GAME.md) · [Coba empat contoh tantangan](https://yudika-web.github.io/mathoria/?v=660#rencana-game).
+[**Mainkan Menara Kristal**](https://yudika-web.github.io/mathoria/?v=670#menara-kristal) · [**Mainkan Labirin Bintang**](https://yudika-web.github.io/mathoria/?v=660#labirin-bintang) · **[Mainkan Tambang Kristal](https://yudika-web.github.io/mathoria/?v=651#tambang-kristal)** · [Rencana Lompat Angka](RENCANA-GAME.md) · [Coba tiga contoh tantangan](https://yudika-web.github.io/mathoria/?v=670#rencana-game).
 
 Mathoria adalah aplikasi numerasi berbahasa Indonesia untuk anak. Milo si kucing penyihir mengajak pemain berlatih lewat gambar, soal cerita, dan permainan singkat.
 
@@ -37,6 +37,7 @@ Mathoria adalah aplikasi numerasi berbahasa Indonesia untuk anak. Milo si kucing
 - **Tank Angka** – kemudikan tank di Green Valley dan hancurkan tiga perisai Titan.
 - **Pancing Pintar** – jelajahi empat perairan dan kumpulkan 32 jenis ikan di akuarium.
 - **Bom Labirin** – temukan kristal jawaban dan bawa ke portal di sepuluh ruang.
+- **Menara Kristal** – jaga tiga kastel sambil berlatih perkalian, pembagian dan mengatur anggaran.
 - **Labirin Bintang** – susun deret angka dan antar Lumi ke gerbang taman.
 - **Tambang Kristal** – temukan pasangan bilangan sambil menghindari robot dan gerobak di sembilan lantai.
 - **Roket Bintang** – terbang melewati empat wilayah, kalahkan tiga bos, dan pecahkan kode angka di tiap misi.
@@ -209,3 +210,15 @@ Buka **Mini Game → Labirin Bintang**. Coba latihan dengan deret 4, 8, 12, 16 t
 - Landak ungu mengejar. Mulai taman keempat, landak jingga mencoba menghadang. Waspadai pagar yang berkedip. Ambil bunga es untuk memperlambat landak selama empat detik. Tekan spasi atau Perisai untuk berlindung dua detik.
 - Setiap angka tepat menyalakan satu lentera. Urutan yang sudah benar tetap tersimpan jika jawaban keliru atau Lumi terkena landak. Perangkat menyimpan progres per profil. Saat melanjutkan, Lumi kembali ke posisi awal taman.
 - Datangi gerbang setelah semua lentera menyala. Deret tanpa kesalahan memberi satu bintang dan empat koin taman. Setelah koreksi, pemain mendapat dua koin taman. Satu taman dihitung sebagai satu soal penjumlahan atau pengurangan. Selesaikan sembilan taman untuk mendapat lencana Penjaga Taman.
+
+## Menara Kristal · V6.7
+
+Pilih **Mini Game → Menara Kristal**. Tersedia satu gelombang latihan tanpa mengubah skor. Dalam permainan penuh, jaga Benteng Embun (3 gelombang), Celah Salju (5), lalu Bukit Senja (7). Setiap arena dimulai dengan 90 kristal dan lima hati. Tingkat soal dan kekuatan jeli dapat diatur terpisah.
+
+1. Ketuk tanda + atau pilih petak dengan tombol angka, termasuk 0 untuk petak 10. Pilih menara untuk melihat jangkauan dan sisa kristal. Tekan **Bangun** untuk membeli. Pada tahap persiapan, ketuk menara untuk menaikkan level atau menjualnya dengan pengembalian penuh.
+2. Panah berharga 30 kristal dan memberi 6 poin kerusakan per tembakan. Es seharga 40 memperlambat musuh 30% selama dua detik. Petir seharga 50 memberi 4 poin ke masing-masing dari maksimal tiga jeli yang berdekatan. Semua menara bisa mencapai level 3.
+3. Tekan **Mulai gelombang** untuk menjawab soal. Jawaban langsung benar memberi dua serangan sihir. Setelah koreksi, kamu tetap punya satu. Saat serbuan berlangsung, ketuk jeli untuk memberi 26 poin kerusakan dan memperlambat musuh di sekitarnya.
+4. Jeli hijau berlari cepat, jeli baja berperisai, dan Raja Jeli membelah menjadi dua ketika perisainya pecah. Raja yang lolos mengurangi dua hati, jeli lain satu. Gunakan jeda atau spasi untuk berhenti sementara.
+5. Bertahan sampai gelombang berakhir. Jawaban langsung benar menghasilkan satu bintang dan empat koin, jawaban yang diperbaiki menghasilkan dua koin. Setiap gelombang berikut di arena yang sama memberi tambahan 40 kristal. Selesaikan 15 gelombang untuk lencana **Pelindung Kastel**.
+
+Progres, menara, dan hasil soal disimpan per profil di perangkat. Jika keluar saat bertempur, lanjutkan dari tahap persiapan gelombang itu. Setelah kalah, susun ulang strategi tanpa kehilangan biaya menara atau mengulang soal.
