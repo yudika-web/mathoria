@@ -2,6 +2,8 @@
 
 [Mainkan Mathoria](https://yudika-web.github.io/mathoria/)
 
+**[Rencana empat mini game](RENCANA-GAME.md)** · [Coba enam contoh tantangan di Mathoria](https://yudika-web.github.io/mathoria/?v=640#rencana-game). Keempat arena baru masih berupa rancangan.
+
 Mathoria adalah aplikasi numerasi berbahasa Indonesia untuk anak. Milo si kucing penyihir mengajak pemain berlatih lewat gambar, soal cerita, dan permainan singkat.
 
 ## Rancangan belajar

@@ -93,7 +93,7 @@ function render(i){
  ${title('Pilih Topik','book','<button class="link jump" onclick="scrollToGames()">Gulir ke game '+icon('down',18)+'</button>')}${Study.cards(true)}
  ${title('Mini Game','pad','<button class="link" onclick="go(2)">Lihat semua '+icon('right',16)+'</button>')}${gameCards()}`:
  i===1?Study.page():
- i===2?`<h1>Mini Game</h1><p>Pilih arena, topik, dan tingkat kesulitanmu.</p>${gameCards(true)}${Rewards.strip()}`:i===4?Rewards.start():achievements();
+ i===2?`<h1>Mini Game</h1><p>Pilih arena, topik, dan tingkat kesulitanmu.</p>${gameCards(true)}${Rewards.strip()}${window.Plans?.cards()||''}`:i===4?Rewards.start():achievements();
 }
 function achievements(){
  let total=user.stats.reduce((n,s)=>n+s[1],0);
@@ -177,4 +177,7 @@ function next(){
  ${s.review.length?'<h3>Ayo pelajari kembali</h3>'+s.review.map(Quiz.review).join(''):''}</section>`;
  Study.mount()
 }
-render(0);
+if(window.location?.hash==='#rencana-game'&&window.Plans){
+ render(2);
+ document.getElementById('rencana-game')?.scrollIntoView({block:'start'})
+}else render(0);

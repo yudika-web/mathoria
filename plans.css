@@ -1,0 +1,55 @@
+#rencana-game{margin:30px 0 0;scroll-margin-top:20px}
+#rencana-game>p{margin:8px 0 16px;color:#585575}
+.plan-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.plan-card{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;border-radius:21px;overflow:hidden;background:white;text-align:left;box-shadow:0 4px #e2e2f3,var(--shadow)}
+.plan-image{display:block;width:100%;aspect-ratio:1.46;position:relative;overflow:hidden;background:var(--pastel)}
+.plan-image:before{content:'';position:absolute;inset:0;background:url(art/plans.webp) no-repeat;background-size:201% auto;background-position:var(--px,0%) var(--py,9%)}
+.plan-img-1{--px:100%;--py:16%}
+.plan-img-2{--py:76.5%}
+.plan-img-3{--px:100%;--py:81%}
+.plan-info{padding:14px 16px 12px;display:grid;gap:6px;flex:1;align-content:start}
+.plan-info b{font-size:clamp(17px,1.55vw,21px);letter-spacing:-.5px}
+.plan-info small{background:var(--pastel);color:var(--accent);border-radius:20px;justify-self:start;padding:4px 10px;line-height:1.25;font-size:13px;font-weight:900}
+.plan-info>span{font-size:14px;color:#5a5776;font-weight:750}
+.plan-link{display:flex;align-items:center;justify-content:space-between;color:var(--purple);font-size:15px;padding:11px 16px 13px;border-top:1px solid #eeebfa}
+dialog:has(.plan-detail){width:min(560px,94%);scrollbar-gutter:stable;padding:22px 24px}
+dialog:has(.plan-detail) h2{margin:0 38px 15px 0}
+.plan-detail .plan-image{border-radius:18px;aspect-ratio:2.35;margin-bottom:14px}
+.plan-detail .plan-img-2{--py:69%}
+.plan-detail .plan-img-3{--py:74%}
+.plan-detail>strong{display:block;color:var(--accent);font-size:14px;font-weight:1000}
+.plan-detail h3{font-size:18px;margin:16px 0 7px}
+.plan-detail p{font-size:15px;color:#504d6d;line-height:1.5;margin:6px 0 12px}
+.plan-detail .plain{background:#f0ecff;color:#5536b4}
+.plan-sample{background:linear-gradient(125deg,var(--pastel),#f8f9ff);border-radius:18px;padding:16px;text-align:center}
+.plan-sample h3{color:var(--accent);margin:0}
+.plan-sample p{color:#29284e}
+.plan-modes,.plan-tiles{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.plan-modes button,.plan-tiles button{min-height:44px;background:white;color:var(--accent);border-radius:13px;box-shadow:0 3px #40306425;padding:6px 10px;font-size:14px}
+.plan-tiles button{min-width:48px;font-size:20px}
+.plan-sample [aria-pressed=true]{color:white;background:var(--accent)}
+.plan-sample button:disabled{opacity:1}
+.plan-sample [aria-pressed=true]:disabled{background:#087253}
+.plan-answer{font-size:14px;margin-top:15px;color:#433c68;font-weight:800}
+.plan-won{color:#046445}
+.plan-reset{font-size:14px;min-height:40px;margin-bottom:-8px}
+@media(hover:hover){.plan-card:hover{transform:translateY(-4px)}.plan-sample button:enabled:hover{transform:translateY(-2px)}}
+@media(max-width:960px){.plan-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}}
+@media(max-width:560px){
+ #rencana-game>p{font-size:14px}
+ .plan-cards{gap:14px 10px}
+ .plan-card{border-radius:16px}
+ .plan-info{padding:10px 9px;gap:6px}
+ .plan-info b{font-size:clamp(14px,4vw,17px)}
+ .plan-info small{font-size:11px;padding:4px 7px}
+ .plan-info>span,.plan-link{font-size:12px}
+ .plan-link{padding:10px 9px}
+ dialog:has(.plan-detail){padding:18px 14px;scrollbar-gutter:auto}
+ dialog:has(.plan-detail) h2{font-size:21px}
+ .plan-detail .plan-image{aspect-ratio:2.1}
+ .plan-detail p{font-size:14px}
+ .plan-sample{padding:13px 9px}
+ .plan-modes button{font-size:13px;padding:6px 8px}
+ .plan-tiles{gap:8px 5px}
+ .plan-tiles button{min-width:44px;padding:5px}
+}
