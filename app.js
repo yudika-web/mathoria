@@ -121,8 +121,8 @@ function setup(t,g=-1,story=t===7&&g===-1){
  Study.menu(t===7&&!story?11:t)
 }
 function start(e,g){
- e.preventDefault();let data=new FormData(e.target);user.level=+data.get('level');save();
- begin(+data.get('topic'),user.level,!!data.get('story'),g,data.get('format')||'mix')
+ e.preventDefault();let data=new FormData(e.target);user.studyLevel=+data.get('level');save();
+ begin(+data.get('topic'),user.studyLevel,!!data.get('story'),g,data.get('format')||'mix')
 }
 function begin(t,l,story,g,format='mix'){
  modal.close();session={t,l,story,g,format,list:Quiz.prepare(Study.set(t,l,story),l,story,format),i:0,score:0,review:[]};
@@ -134,7 +134,7 @@ function question(){
  main.className='wrap round s-round';window.scrollTo(0,0);
  main.innerHTML=`<div class="roundBar"><button aria-label="Kembali" onclick="go(current)">${icon('back')}</button><b>${Study.names[q.t]}</b><span>${s.i+1} / 5</span><progress value="${s.i+1}" max="5"></progress>${icon('star')}${s.score}</div>
  <section class="quiz s-quiz" style="--tint:${['#dbf8ef','#e2f1ff','#fff1d7','#f3eaff'][q.t%4]}">
- <small>${s.story?'Soal Cerita · ':''}${levels[s.l]} · ${Quiz.labels[q.task.mode]}</small>
+ <small>${s.story?'Soal Cerita · ':''}${Study.grades[s.l]} · ${Quiz.labels[q.task.mode]}</small>
  ${Quiz.title(q,s.story)}
  ${Quiz.worksheet(q)}
  <div id="feedback" aria-live="polite"></div>
@@ -187,4 +187,9 @@ function next(){
 if(window.location?.hash==='#rencana-game'&&window.Plans){
  render(2);
  document.getElementById('rencana-game')?.scrollIntoView({block:'start'})
-}else render(0);
+}else{
+ const links={'#waktu':15,'#geometri-2d':9,'#geometri-3d':10};
+ const topic=links[window.location?.hash];
+ render(topic||window.location?.hash==='#belajar'?1:0);
+ if(topic)Study.lesson(topic,topic===15?0:2)
+}

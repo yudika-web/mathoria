@@ -1,12 +1,14 @@
 'use strict';
 // Keep the original topic IDs used by saved games. 7 is a mixed round, not a score bucket.
 const Study=(()=>{
- const names=[...topics,'Data','Geometri 2D','Geometri 3D','Latihan Campuran','Rasio','Konversi','Persen'];
- const ids=[0,1,2,3,4,5,6,8,9,10,12,13,14];
- const info=['Gabungkan dua kumpulan','Cari jumlah yang tersisa','Hitung kelompok sama besar','Bagikan secara merata','Lompat di garis bilangan','Susun kotak dan lapisan','Bandingkan bagian utuh','Pecahkan masalah sehari-hari','Baca diagram dan tabel','Jelajahi bangun datar','Putar dan amati bangun ruang','Coba lima topik berbeda','Bandingkan dua jumlah','Ubah satuan ukuran','Kenali bagian per seratus'];
- const palette=['#d4f8e7','#d9eeff','#ffedc9','#ede1ff','#ffdeee','#cbf8f3','#fff2c1','#e8e4ff','#def2ff','#ffe5d8','#d9f6e7','#efe2ff','#ffead5','#d8f5ff','#fce1f1'];
+ const grades=[...levels,'Sangat Sulit'];
+ const names=[...topics,'Data','Geometri 2D','Geometri 3D','Latihan Campuran','Rasio','Konversi','Persen','Waktu'];
+ const ids=[0,1,2,3,4,5,6,8,9,10,12,13,14,15];
+ const info=['Gabungkan dua kumpulan','Cari jumlah yang tersisa','Hitung kelompok sama besar','Bagikan secara merata','Lompat di garis bilangan','Susun kotak dan lapisan','Bandingkan bagian utuh','Pecahkan masalah sehari-hari','Baca diagram dan tabel','Jelajahi bangun datar','Putar dan amati bangun ruang','Coba lima topik berbeda','Bandingkan dua jumlah','Ubah satuan ukuran','Kenali bagian per seratus','Baca jam dan kalender'];
+ const palette=['#d4f8e7','#d9eeff','#ffedc9','#ede1ff','#ffdeee','#cbf8f3','#fff2c1','#e8e4ff','#def2ff','#ffe5d8','#d9f6e7','#efe2ff','#ffead5','#d8f5ff','#fce1f1','#d8f3ff'];
  const assets=[[12,16,346],[377,12,340],[728,15,343],[1084,16,344],[13,367,345],[373,364,342],[719,365,342],[1060,342,387],[9,710,350],[371,716,336],[714,712,346],[1063,708,374]];
  function art(id){
+  if(id===15)return TimeLab.art();
   if(id>=12)return Proportion.art(id);
   let [x,y,w]=assets[id];
   return `<i class="s-art" aria-hidden="true" style="background-size:${144800/w}% ${108600/w}%;background-position:${100*x/(1448-w)}% ${100*y/(1086-w)}%"></i>`
@@ -17,7 +19,7 @@ const Study=(()=>{
   return `<i class="s-item" aria-hidden="true" style="background-size:${125400/w}%;background-position:${100*x/(1254-w)}% ${100*y/(1254-w)}%"></i>`
  }
  function cards(home=false){
-  const order=[0,1,2,3,4,5,6,7,8,9,10,12,13,14,11];
+  const order=[0,1,2,3,4,5,6,7,8,9,10,12,13,14,15,11];
   return `<div class="s-cards ${home?'s-home':''}">${order.map(i=>{
    const [won,total]=user.stats[i]||[0,0];
    return `<button style="--tint:${palette[i]}" onclick="setup(${i===11?'7,-1,false':i})">
@@ -154,12 +156,22 @@ const Study=(()=>{
   mount()
  }
  function make(t,l,story,k){
-  if(t<7)return makeQuestion(t,l,story);
-  let q=t>=12?Proportion.make(t,l,k):[data,plane,space][t-8](l,k);
+  if(t<7&&l<3)return makeQuestion(t,l,story);
+  let q;
+  if(t===15)q=TimeLab.make(l,k);
+  else if(t===9||t===10){
+   q=GeoLab.task(t,l,k);
+   if(!q){
+    const slot=t===9?[[0,pick([0,1]),2,pick([3,4]),4],[0,1,2,pick([0,1,2,3]),4],[0,1,2,pick([1,2,3]),4]]:
+     [[0,1,2,pick([0,1,2,3]),4],[0,1,pick([0,2]),pick([1,3]),4],[0,1,2,3,rnd(0,4)]];
+    q=(t===9?plane:space)(l,slot[l][k])
+   }
+  }else if(l===3)q=Challenge.make(t,k);
+  else q=t>=12?Proportion.make(t,l,k):data(l,k);
   q.prompt=story?q.words:q.expr;return q
  }
  function set(t,l,story){
-  if(t<7)return newSet(t,l,story);
+  if(t<7&&l<3)return newSet(t,l,story);
   const order=shuffled(ids),tasks=shuffled([0,1,2,3,4]);
   let result=[];
   for(let i=0;i<5;i++){
@@ -208,6 +220,9 @@ const Study=(()=>{
  }
  const modelAttr=v=>encodeURIComponent(JSON.stringify(v));
  function visual(q){
+  if(q.t===15)return TimeLab.visual(q.visual);
+  if(q.visual?.kind==='steps')return Challenge.visual(q.visual);
+  if(q.visual?.kind==='geo')return GeoLab.visual(q.visual);
   if(q.t>=12)return Proportion.visual(q.visual);
   if(!q.visual)return `<div class="s-old">${legacy(q)}</div>`;
   const v=q.visual,space=v.kind==='space';
@@ -218,10 +233,11 @@ const Study=(()=>{
    <small>${space?'Geser model untuk melihat dari arah lain.':v.measure?'Ukuran pada gambar dalam sentimeter.':'Perhatikan sisi dan sudutnya.'}</small>`}</div>`
  }
  function mount(){
+  TimeLab.mount();
   document.querySelectorAll('.s-visual').forEach(box=>{
    const v=JSON.parse(decodeURIComponent(box.dataset.model));
    if(v.kind==='chart')box.querySelector('.s-data').model=v;
-   else if(!box.bound){box.bound=true;Models.bind(box,v)}
+   else if(!box.bound){box.bound=true;(v.kind==="geo"?GeoLab:Models).bind(box,v)}
   })
  }
  // Each entry has a short introduction followed by a guided note for each level.
@@ -265,11 +281,11 @@ const Study=(()=>{
   ['Bangun datar memiliki dua dimensi. Sisi adalah batas bangun. Dua sisi lurus bertemu di titik sudut.',
    'Hitung sisi dan titik sudut. Persegi mempunyai empat sisi sama panjang dan empat sudut siku-siku.',
    'Keliling adalah panjang seluruh tepi. Luas persegi panjang adalah panjang × lebar. Luas segitiga adalah alas × tinggi ÷ 2.',
-   'Cari ukuran yang hilang dengan operasi kebalikan. Lebar persegi panjang = luas ÷ panjang. Sisi persegi = keliling ÷ 4.'],
+   'Cari ukuran yang hilang dengan operasi kebalikan. Untuk lingkaran, diameter dua kali jari-jari. Keliling = π × diameter dan luas = π × jari-jari².'],
   ['Bangun ruang memiliki panjang, lebar, dan tinggi. Putar model untuk mengamati bagian yang tersembunyi.',
    'Kubus memiliki enam sisi persegi yang sama besar. Prisma segitiga memiliki dua alas segitiga sejajar. Sisi tegak limas bertemu di satu puncak.',
    'Sisi membatasi ruang. Dua sisi bertemu di rusuk. Rusuk bertemu di titik sudut. Volume balok = panjang × lebar × tinggi.',
-   'Volume adalah isi ruang. Tinggi balok = volume ÷ luas alas. Luas permukaan kubus = 6 × panjang rusuk². Panjang semua rusuk kubus = 12 × panjang rusuk.'],
+   'Volume menyatakan isi ruang. Tabung dan prisma memiliki volume sebesar luas alas × tinggi. Untuk kerucut dan limas, bagi hasil itu dengan tiga. Pilih model untuk mempelajari rumusnya.'],
   ['Latihan campuran menggabungkan lima topik berbeda. Kenali dulu apa yang harus dicari pada setiap contoh.',
    'Perhatikan gambar dan tanda hitung. Coba jelaskan dengan kata-katamu sendiri apa yang terjadi.',
    'Pilih cara yang sesuai, lalu lakukan satu langkah setiap kali. Periksa apakah jawabannya masuk akal.',
@@ -282,7 +298,7 @@ const Study=(()=>{
   const h=$('#dialogTitle');
   h.tabIndex=-1;h.focus({preventScroll:true})
  }
- function menu(id,level=user.level){
+ function menu(id,level=user.studyLevel??user.level){
   showPanel(heading(id),`<div class="s-menu">
    <button aria-label="Materi Belajar" onclick="Study.lesson(${id},${level})">
     ${art(7)}<span><b>Materi Belajar</b><small>Pahami konsep dan coba contoh bersama Milo.</small></span>${icon('right')}</button>
@@ -294,13 +310,14 @@ const Study=(()=>{
   return `<button type="button" class="s-back" onclick="Study.menu(${id},${level})">${icon('back',16)} Kembali ke menu topik</button>`
  }
  function lesson(id,l){
-  const [intro,...steps]=id>=12?Proportion.notes[id-12]:notes[id];
+  const [intro,...steps]=id===15?TimeLab.notes:id>=12?Proportion.notes[id-12]:notes[id];
+  if(id!==15)steps.push(Challenge.notes[id]);
   showPanel(heading(id),`<article class="s-lesson">
    ${back(id,l)}
    <h3>Materi Belajar</h3><p>${intro}</p>
-   <div class="s-controls" role="group" aria-label="Tingkat materi">${levels.map((level,i)=>`<button aria-pressed="${l===i}" onclick="Study.lesson(${id},${i})">${level}</button>`).join('')}</div>
+   <div class="s-controls" role="group" aria-label="Tingkat materi">${grades.map((level,i)=>`<button aria-pressed="${l===i}" onclick="Study.lesson(${id},${i})">${level}</button>`).join('')}</div>
    <div class="s-note">${item(14)}<span>${steps[l]}</span></div>
-   ${id>=12?Proportion.lab(id):''}
+   ${id===15?TimeLab.lab(l):id===9||id===10?GeoLab.lab(id,l):id>=12&&l<3?Proportion.lab(id):''}
    <section class="s-example"></section>
    <div class="s-actions"><button class="plain" onclick="Study.example(${id},${l})">Contoh lain</button>
    <button class="primary" onclick="Study.quiz(${id},${l})">Ke Kuis ${icon('right',16)}</button></div>
@@ -311,14 +328,14 @@ const Study=(()=>{
   const box=$('.s-lesson .s-example');
   const mixed=id===7||id===11;
   const t=mixed?pick(ids.filter(x=>x!==box.previousTopic)):id;
-  const k=first?[0,2,0][l]:pick([0,1,2,3,4].filter(i=>i!==box.previousKind));
+  const k=first?[0,2,0,0][l]:pick([0,1,2,3,4].filter(i=>i!==box.previousKind));
   let q;
   for(let i=0;i<10;i++){
    q=make(t,l,id===7,k);
    if(q.prompt+q.answer!==box.previous)break
   }
   box.previous=q.prompt+q.answer;box.previousTopic=t;box.previousKind=k;
-  box.innerHTML=`<h4>Contoh${mixed?' · '+names[t]:''}</h4>
+  box.innerHTML=`<h4>Contoh${id===9||id===10?' kuis':''}${mixed?' · '+names[t]:''}</h4>
    <b>${q.prompt}${q.prompt.includes('?')?'':' = ?'}</b>${visual(q)}
    <div class="s-worked"><b>Pembahasan</b><div>${q.hint}</div>
    ${id===7&&!q.expr.includes('?')?`<div>${q.expr} = ${q.answer}</div>`:''}
@@ -333,10 +350,10 @@ const Study=(()=>{
    <h3>Kuis</h3><p>5 soal · 1 bintang untuk setiap jawaban yang langsung tepat.</p>
    ${Quiz.picker()}
    <input type="hidden" name="topic" value="${id===11?7:id}">
-   <h4>Tingkat kesulitan</h4><div class="levels">${levels.map((x,i)=>`<label><input type="radio" name="level" value="${i}" ${i===l?'checked':''}><span>${x}</span></label>`).join('')}</div>
+   <h4>Tingkat kesulitan</h4><div class="levels">${grades.map((x,i)=>`<label><input type="radio" name="level" value="${i}" ${i===l?'checked':''}><span>${x}</span></label>`).join('')}</div>
    ${story?'<input type="hidden" name="story" value="on"><p>Setiap soal berbentuk cerita dengan topik yang berbeda.</p>':'<label class="story"><input type="checkbox" name="story"> Gunakan soal cerita</label>'}
    <button class="primary wide">${icon('play',17)} Mulai Kuis</button>
   </form>`)
  }
- return {names,ids,art,item,page,cards,menu,lesson,quiz,example,set,visual,mount,switchView,flip,count}
+ return {names,grades,ids,art,item,page,cards,menu,lesson,quiz,example,set,visual,mount,switchView,flip,count}
 })();

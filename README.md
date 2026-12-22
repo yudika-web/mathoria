@@ -6,10 +6,19 @@
 
 Mathoria adalah aplikasi numerasi berbahasa Indonesia untuk anak. Milo si kucing penyihir mengajak pemain berlatih lewat gambar, soal cerita, dan permainan singkat.
 
+## Waktu dan geometri · V6.6.1
+
+[Waktu](https://yudika-web.github.io/mathoria/?v=661#waktu) · [Geometri 2D](https://yudika-web.github.io/mathoria/?v=661#geometri-2d) · [Geometri 3D](https://yudika-web.github.io/mathoria/?v=661#geometri-3d)
+
+- Geser jam analog atau ubah waktunya per menit. Pilih bulan, tahun, dan tanggal untuk membaca hari. Bandingkan Februari 2000 dan 2100. Pilih Satuan untuk mengonversi menit hingga milenium, termasuk pekan, triwulan, semester, lustrum, windu, dan dasawarsa.
+- Di materi geometri, pilih bentuk dan aktifkan garis bantu. Putar model bangun ruang dengan jari atau tombol. Setiap bentuk dalam daftar memiliki contoh hitungan sendiri. Jika soal menggunakan π, ikuti nilai pendekatan yang tertulis di soal.
+- Tingkat Sangat Sulit tersedia di 14 topik, Soal Cerita, dan Latihan Campuran. Latihan meliputi operasi beberapa langkah, sifat pangkat, pecahan, desimal, rata-rata gabungan, rasio, satuan luas dan volume, diskon berturut-turut, bangun gabungan, dan waktu lintas hari.
+- Tingkat kuis tersimpan terpisah dari pengaturan tiga tingkat mini game. Nilai Waktu ditambahkan ke bagian akhir catatan profil.
+
 ## Rancangan belajar
 
 1. Pilih nama panggilan dan avatar dari menu profil. Gunakan profil terpisah jika perangkat dipakai bergantian.
-2. Pilih topik dan tingkat Mudah, Sedang, atau Sulit. Latihan biasa berisi lima soal acak. Satu ekspedisi Tank Angka memuat sepuluh misi. Anak dapat berlatih tanpa batas waktu.
+2. Pilih topik dan tingkat Mudah, Sedang, Sulit, atau Sangat Sulit. Latihan biasa berisi lima soal acak. Satu ekspedisi Tank Angka memuat sepuluh misi. Anak dapat berlatih tanpa batas waktu.
 3. Amati benda, kelompok, blok nilai tempat, garis bilangan, model luas, atau potongan pecahan. Buka petunjuk bila diperlukan.
 4. Coba lagi jika jawaban pertama meleset. Pelajari cara menghitung sebelum melanjutkan.
 5. Cek bintang, lencana, dan hasil per topik di Prestasi. Setiap soal menghasilkan satu bintang jika dijawab tepat pada percobaan pertama.
@@ -127,7 +136,7 @@ Harga alat untuk level 1, 2, dan 3 berturut-turut 30, 60, dan 90 koin. Melepas a
 
 ## Kelas Ajaib Milo · V6.1
 
-Pilih **Belajar**, lalu pilih salah satu dari tiga belas topik. **Soal Cerita** dan **Latihan Campuran** memilih lima topik berbeda. Empat mini game pertama memakai tujuh materi hitung. Tambang Kristal memakai penjumlahan, pengurangan dan perkalian.
+Pilih **Belajar**, lalu pilih salah satu dari empat belas topik. **Soal Cerita** dan **Latihan Campuran** memilih lima topik berbeda. Empat mini game pertama memakai tujuh materi hitung. Tambang Kristal memakai penjumlahan, pengurangan dan perkalian.
 
 Pilih kartu topik di Beranda, Belajar, atau Hasil Belajar pada halaman Prestasi. Pilih salah satu kegiatan berikut.
 

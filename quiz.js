@@ -15,6 +15,7 @@ const Quiz=(()=>{
  const bare=s=>s.split(' ')[0];
  function convert(q,story,i){
   if(parse(bare(q.answer)))return;
+  if(q.alt){Object.assign(q,q.alt);q.prompt=story?q.words:q.expr;return}
   const v=q.visual;
   let n,hint,expr,words,reason;
   if(q.t===8){
@@ -35,7 +36,7 @@ const Quiz=(()=>{
  function lattice(q,l){
   const [n,d]=parse(bare(q.answer));
   const parts=[...(q.pic||'').matchAll(/class="parts" style="--cols:(\d+)"/g)].map(m=>+m[1]);
-  const den=q.t===4?(l===2?100:10):q.t===6?Math.max(d,...parts):(q.den||1);
+  const den=q.den||(q.t===4?(l===2?100:10):q.t===6?Math.max(d,...parts):1);
   const stride=q.stride||1;
   const at=n*den/(d*stride),unit=q.answer.slice(bare(q.answer).length);
   const show=x=>(q.t===6?frac(x,den):fmt(x*stride,den));
@@ -50,7 +51,7 @@ const Quiz=(()=>{
  }
  function operation(q,l,story){
   const {at,unit,show,den}=lattice(q,l);
-  const inverse=!story&&q.t<=6&&!q.expr.includes('?');
+  const inverse=l<3&&!story&&q.t<=6&&!q.expr.includes('?');
   const items=[];
   function add(text,n){
    if(!items.some(x=>x.text===text))items.push({text,result:show(n),ok:n===at})
@@ -78,10 +79,12 @@ const Quiz=(()=>{
   const add=(left,right)=>{
    if(!rows.some(r=>r.left===left||r.right===String(right)))rows.push({left,right:String(right)})
   };
-  const direct=!story&&q.t<7&&!q.expr.includes('?');
+  const direct=l<3&&!story&&q.t<7&&!q.expr.includes('?');
   const first=direct?q.expr:'Jawaban soal';
   add(first,q.answer);
-  if(q.t<7){
+  if((l===3||q.t===15)&&Challenge.pairs[q.t]){
+   Challenge.pairs[q.t].forEach(row=>add(...row))
+  }else if(q.t<7){
    for(let i=0;i<30&&rows.length<3;i++){
     const extra=makeQuestion(q.t,l);
     if(q.t===6&&!l){
