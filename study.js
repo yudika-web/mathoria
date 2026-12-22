@@ -1,12 +1,13 @@
 'use strict';
 // Keep the original topic IDs used by saved games. 7 is a mixed round, not a score bucket.
 const Study=(()=>{
- const names=[...topics,'Data','Geometri 2D','Geometri 3D','Latihan Campuran'];
- const ids=[0,1,2,3,4,5,6,8,9,10];
- const info=['Gabungkan dua kumpulan','Cari jumlah yang tersisa','Hitung kelompok sama besar','Bagikan secara merata','Lompat di garis bilangan','Susun kotak dan lapisan','Bandingkan bagian utuh','Pecahkan masalah sehari-hari','Baca diagram dan tabel','Jelajahi bangun datar','Putar dan amati bangun ruang','Coba lima topik berbeda'];
- const palette=['#d4f8e7','#d9eeff','#ffedc9','#ede1ff','#ffdeee','#cbf8f3','#fff2c1','#e8e4ff','#def2ff','#ffe5d8','#d9f6e7','#efe2ff'];
+ const names=[...topics,'Data','Geometri 2D','Geometri 3D','Latihan Campuran','Rasio','Konversi','Persen'];
+ const ids=[0,1,2,3,4,5,6,8,9,10,12,13,14];
+ const info=['Gabungkan dua kumpulan','Cari jumlah yang tersisa','Hitung kelompok sama besar','Bagikan secara merata','Lompat di garis bilangan','Susun kotak dan lapisan','Bandingkan bagian utuh','Pecahkan masalah sehari-hari','Baca diagram dan tabel','Jelajahi bangun datar','Putar dan amati bangun ruang','Coba lima topik berbeda','Bandingkan dua jumlah','Ubah satuan ukuran','Kenali bagian per seratus'];
+ const palette=['#d4f8e7','#d9eeff','#ffedc9','#ede1ff','#ffdeee','#cbf8f3','#fff2c1','#e8e4ff','#def2ff','#ffe5d8','#d9f6e7','#efe2ff','#ffead5','#d8f5ff','#fce1f1'];
  const assets=[[12,16,346],[377,12,340],[728,15,343],[1084,16,344],[13,367,345],[373,364,342],[719,365,342],[1060,342,387],[9,710,350],[371,716,336],[714,712,346],[1063,708,374]];
  function art(id){
+  if(id>=12)return Proportion.art(id);
   let [x,y,w]=assets[id];
   return `<i class="s-art" aria-hidden="true" style="background-size:${144800/w}% ${108600/w}%;background-position:${100*x/(1448-w)}% ${100*y/(1086-w)}%"></i>`
  }
@@ -16,7 +17,7 @@ const Study=(()=>{
   return `<i class="s-item" aria-hidden="true" style="background-size:${125400/w}%;background-position:${100*x/(1254-w)}% ${100*y/(1254-w)}%"></i>`
  }
  function cards(home=false){
-  const order=[0,1,2,3,4,5,6,7,8,9,10,11];
+  const order=[0,1,2,3,4,5,6,7,8,9,10,12,13,14,11];
   return `<div class="s-cards ${home?'s-home':''}">${order.map(i=>{
    const [won,total]=user.stats[i]||[0,0];
    return `<button style="--tint:${palette[i]}" onclick="setup(${i===11?'7,-1,false':i})">
@@ -28,7 +29,7 @@ const Study=(()=>{
  function page(){
   const n=ids.filter(i=>user.stats[i][1]>0).length;
   return `<div class="s-hero"><h1>Kelas Ajaib <em>Milo</em></h1><p>Pilih topik untuk belajar atau mengikuti kuis.</p>
-  <div class="s-progress">${icon('book',18)} ${n} dari 10 topik dicoba</div></div>
+  <div class="s-progress">${icon('book',18)} ${n} dari ${ids.length} topik dicoba</div></div>
   ${title('Mau belajar apa?','book')}${cards()}`
  }
  function numeric(t,expr,words,answer,hint,reason,visual,unit='',step=1){
@@ -154,7 +155,7 @@ const Study=(()=>{
  }
  function make(t,l,story,k){
   if(t<7)return makeQuestion(t,l,story);
-  let q=[data,plane,space][t-8](l,k);
+  let q=t>=12?Proportion.make(t,l,k):[data,plane,space][t-8](l,k);
   q.prompt=story?q.words:q.expr;return q
  }
  function set(t,l,story){
@@ -207,6 +208,7 @@ const Study=(()=>{
  }
  const modelAttr=v=>encodeURIComponent(JSON.stringify(v));
  function visual(q){
+  if(q.t>=12)return Proportion.visual(q.visual);
   if(!q.visual)return `<div class="s-old">${legacy(q)}</div>`;
   const v=q.visual,space=v.kind==='space';
   return `<div class="s-visual" data-model="${modelAttr(v)}">${v.kind==='chart'?chart(v,v.view):`${space&&v.measure?`<div class="s-size"><b>Panjang ${v.a} cm</b><b>Lebar ${v.b} cm</b><b>Tinggi ${v.unknown?'?':v.h} cm</b></div>`:''}<canvas width="780" height="390" aria-label="${Models.description(v)}"></canvas>
@@ -292,12 +294,13 @@ const Study=(()=>{
   return `<button type="button" class="s-back" onclick="Study.menu(${id},${level})">${icon('back',16)} Kembali ke menu topik</button>`
  }
  function lesson(id,l){
-  const [intro,...steps]=notes[id];
+  const [intro,...steps]=id>=12?Proportion.notes[id-12]:notes[id];
   showPanel(heading(id),`<article class="s-lesson">
    ${back(id,l)}
    <h3>Materi Belajar</h3><p>${intro}</p>
    <div class="s-controls" role="group" aria-label="Tingkat materi">${levels.map((level,i)=>`<button aria-pressed="${l===i}" onclick="Study.lesson(${id},${i})">${level}</button>`).join('')}</div>
    <div class="s-note">${item(14)}<span>${steps[l]}</span></div>
+   ${id>=12?Proportion.lab(id):''}
    <section class="s-example"></section>
    <div class="s-actions"><button class="plain" onclick="Study.example(${id},${l})">Contoh lain</button>
    <button class="primary" onclick="Study.quiz(${id},${l})">Ke Kuis ${icon('right',16)}</button></div>

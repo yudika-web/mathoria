@@ -17,13 +17,13 @@ const games=['Tank Angka','Pancing Pintar','Bom Labirin','Roket Bintang'];
 const descriptions=['Hindari ranjau dan kalahkan Titan di Green Valley.','Hindari sengatan dan koleksi 32 jenis ikan.','Ledakkan peti, hindari monster, dan bawa kristal ke portal.','Tembus pertahanan musuh dan taklukkan tiga bos galaksi.'];
 const avatars=['🐱','🐼','🐰','🦊','🐯','🐸','🐨','🦁','🐶','🐵','🦉','🐧'];
 const clean=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const fresh=(name='Petualang',av=0)=>({name,av,stats:Array.from({length:11},()=>[0,0]),rounds:0,played:[0,0,0,0],perfect:0,level:0});
+const fresh=(name='Petualang',av=0)=>({name,av,stats:Array.from({length:Study.names.length},()=>[0,0]),rounds:0,played:[0,0,0,0],perfect:0,level:0});
 const key='mathoria-v1';
 let db={people:[fresh()],id:0,sound:true},current=0,ctx,session=null;
 function warn(){ $('#warning').textContent='Penyimpanan lokal tidak tersedia. Progres hanya berlaku selama halaman ini terbuka.' }
 try{let data=JSON.parse(localStorage.getItem(key));if(data?.people?.[data.id])db=data}catch{warn()}
 for(const profile of db.people){
- while(profile.stats.length<11)profile.stats.push([0,0])
+ while(profile.stats.length<Study.names.length)profile.stats.push([0,0])
 }
 let user=db.people[db.id];
 function save(){try{localStorage.setItem(key,JSON.stringify(db));return true}catch{warn();return false}}

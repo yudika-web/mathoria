@@ -123,7 +123,7 @@ Harga alat untuk level 1, 2, dan 3 berturut-turut 30, 60, dan 90 koin. Melepas a
 
 ## Kelas Ajaib Milo · V6.1
 
-Pilih **Belajar**, lalu pilih salah satu dari sepuluh topik. **Soal Cerita** dan **Latihan Campuran** memilih lima topik berbeda. Pilihan topik di empat mini game tetap memakai tujuh materi hitung.
+Pilih **Belajar**, lalu pilih salah satu dari tiga belas topik. **Soal Cerita** dan **Latihan Campuran** memilih lima topik berbeda. Pilihan topik di empat mini game tetap memakai tujuh materi hitung.
 
 Pilih kartu topik di Beranda, Belajar, atau Hasil Belajar pada halaman Prestasi. Pilih salah satu kegiatan berikut.
 
@@ -157,3 +157,13 @@ Di submenu **Kuis**, pilih **Bentuk kuis**. Pilihan awal **Kuis Bervariasi** mem
 | Pilihan Ganda | Pilih satu dari empat jawaban. |
 
 Pada format angka, pertanyaan yang semula meminta nama dapat meminta jumlah benda, sisi, rusuk, atau titik sudut. Kuis cerita tetap memakai konteks pada soal. Tekan **Periksa Jawaban** jika sudah siap, kecuali pada pilihan ganda yang langsung diperiksa. Satu kegiatan lengkap dinilai sebagai satu soal, termasuk jika memiliki beberapa pasangan. Jawaban yang langsung tepat memberi satu bintang. Ada satu kesempatan perbaikan dan pembahasan setelahnya.
+
+## Rasio, Konversi, dan Persen · V6.3
+
+Ketiga topik tersedia di Beranda, Belajar, Prestasi, Soal Cerita, dan Latihan Campuran. Setiap materi dilengkapi percobaan interaktif, contoh dengan pembahasan dan kuis dalam enam bentuk.
+
+- **Rasio** — ubah jumlah paket apel dan jeruk. Pelajari perbandingan senilai, penyederhanaan, jumlah dan selisih.
+- **Konversi** — pilih pasangan satuan panjang, massa, volume atau waktu. Berlatih dari satuan besar ke kecil, sebaliknya, dan ukuran gabungan.
+- **Persen** — ubah jumlah petak berwarna dan bandingkan dengan pecahan serta desimal. Pelajari persentase suatu jumlah dan harga setelah diskon.
+
+Hasil profil lama tetap tersimpan. Membaca materi dan mencoba alat peraga tidak mengubah nilai.

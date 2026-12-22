@@ -35,9 +35,10 @@ const Quiz=(()=>{
  function lattice(q,l){
   const [n,d]=parse(bare(q.answer));
   const parts=[...(q.pic||'').matchAll(/class="parts" style="--cols:(\d+)"/g)].map(m=>+m[1]);
-  const den=q.t===4?(l===2?100:10):q.t===6?Math.max(d,...parts):1;
-  const at=n*den/d,unit=q.answer.slice(bare(q.answer).length);
-  const show=x=>(q.t===6?frac(x,den):fmt(x,den));
+  const den=q.t===4?(l===2?100:10):q.t===6?Math.max(d,...parts):(q.den||1);
+  const stride=q.stride||1;
+  const at=n*den/(d*stride),unit=q.answer.slice(bare(q.answer).length);
+  const show=x=>(q.t===6?frac(x,den):fmt(x*stride,den));
   return {at,den,unit,show}
  }
  function scale(q,l){
@@ -87,6 +88,8 @@ const Quiz=(()=>{
      const [a,b]=parse(extra.answer);add(2*a+'/'+(2*b),extra.answer)
     }else add(extra.expr,extra.answer)
    }
+  }else if(q.t>=12){
+   Proportion.pairs(q,add)
   }else if(q.t===8){
    if(parse(q.answer)){
     v.rows.forEach(([name],i)=>{if(!v.missing||i)add(name+' terjual',v.values[i])})
@@ -168,7 +171,7 @@ const Quiz=(()=>{
   let ui='',help='';
   if(a.mode==='pad'){
    const unit=q.answer.slice(bare(q.answer).length),frac=q.t===6;
-   const special=frac?'/':q.t===4?',':null;
+   const special=frac?'/':q.t===4||q.t===13?',':null;
    const keys=['7','8','9','⌫','4','5','6','C','1','2','3',special,'0'];
    help=frac?'Ketik pecahan dengan tanda / atau ketik bilangan bulat.':'Masukkan jawabanmu.';
    ui=`<div class="q-calculator"><div class="q-screen"><input id="qEntry" aria-label="Jawaban angka" inputmode="none" maxlength="13" autocomplete="off" placeholder="?" oninput="Quiz.changed()" onkeydown="if(event.key==='Enter'){event.preventDefault();Quiz.check()}">${unit}</div>
@@ -184,7 +187,7 @@ const Quiz=(()=>{
    ui=`<div class="q-pairs"><canvas id="qLines" aria-hidden="true"></canvas>${a.items.map((r,i)=>`<button data-left="${i}" onclick="Quiz.pair(0,${i})">${display(r.left)}</button>
     <button data-right="${i}" onclick="Quiz.pair(1,${i})">${display(a.right[i])}</button>`).join('')}</div>`
   }else if(a.mode==='ops'){
-   help=a.inverse?'Pilih dua kartu. Ketuk lagi untuk membatalkan.':'Pilih dua operasi yang hasilnya sama dengan jawaban soal di atas.';
+   help=q.t>=12?'Pilih dua operasi yang menghasilkan angka jawaban, tanpa satuannya.':a.inverse?'Pilih dua kartu. Ketuk lagi untuk membatalkan.':'Pilih dua operasi yang hasilnya sama dengan jawaban soal di atas.';
    ui=`<div class="q-multi">${a.items.map((r,i)=>`<button data-pick="${i}" onclick="Quiz.pickCard(${i})">${display(r.text)}</button>`).join('')}</div>`
   }else{
    help='Urutkan dari kecil ke besar. Kartu ? mewakili jawaban soal di atas. Ketuk lagi untuk melepas.';
