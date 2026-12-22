@@ -1,8 +1,8 @@
 # Empat petualangan baru Mathoria
 
-[**Buka kartu dan coba tantangannya**](https://yudika-web.github.io/mathoria/?v=640#rencana-game)
+[**Buka kartu dan coba tantangannya**](https://yudika-web.github.io/mathoria/?v=650#rencana-game)
 
-**Status V6.4** — Empat rancangan dan enam contoh matematika interaktif tersedia di menu Mini Game. Gerakan, lawan, arena dan hadiah di bawah ini adalah usulan untuk tahap pengembangan berikutnya. Contoh dapat dicoba tanpa menyimpan skor.
+**Status V6.5** — [Tambang Kristal sudah bisa dimainkan](https://yudika-web.github.io/mathoria/?v=650#tambang-kristal). Baca [panduan dan aturan aktual](README.md#tambang-kristal--v65). Dokumen ini menyimpan rancangan awal. Labirin Bintang, Menara Kristal dan Lompat Angka masih berupa rencana dengan lima contoh interaktif tanpa skor.
 
 ![Empat konsep arena Mathoria](art/plans.webp)
 

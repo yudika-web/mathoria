@@ -1,6 +1,6 @@
 'use strict';
 window.Rewards=(()=>{
- const keys=['tank','ocean','labyrinth','orbit'];
+ const keys=['tank','ocean','labyrinth','orbit','mine'];
  const names=['Tank Zamrud','Bahtera Giok','Milo Rimba','Sayap Zamrud',
   'Tank Rubi','Bahtera Raja','Raja Milo','Phoenix Surya',
   'Meriam Kilat','Joran Penyelamat','Sepatu Sayap','Perisai Bintang'];
@@ -35,13 +35,13 @@ window.Rewards=(()=>{
   return [
    ['🌱','Langkah Pertama','Selesaikan satu ronde',u.rounds,1],
    ['🎯','Tepat Semua','Raih semua bintang dalam satu ronde',u.perfect,1],
-   ['🕹️','Penjelajah','Tuntaskan keempat mini game',u.played.filter(Boolean).length,4],
+   ['🕹️','Penjelajah','Tuntaskan empat mini game berbeda',Math.min(4,u.played.filter(Boolean).length),4],
    ['🏆','Ahli Angka','Raih 5 bintang di setiap topik hitung',u.stats.slice(0,7).filter(p=>p[0]>=5).length,7],
    ['🔥','Tak Terhenti','Jawab tepat 10 kali beruntun',state(u).best,10],
    ['🪄','Penyihir Muda','Capai level 5',wallet(u).level,5],
    ['🐠','Sahabat Laut','Kumpulkan 5 jenis ikan',species(u),5],
    ['🐋','Penjaga Samudra','Lengkapi akuariummu',species(u),32],
-   ...keys.map((k,i)=>[['🏅','🎣','💣','🚀'][i],['Komandan','Pemancing Ulung','Ahli Labirin','Pilot Bintang'][i],'Tuntaskan '+games[i],u.played[i],1])
+   ...keys.map((k,i)=>[['🏅','🎣','💣','🚀','⛏️'][i],['Komandan','Pemancing Ulung','Ahli Labirin','Pilot Bintang','Penambang Ulung'][i],'Tuntaskan '+games[i],u.played[i],1])
   ]
  }
  function ready(u){return badges(u).filter((b,i)=>b[3]>=b[4]&&!state(u).claimed[i]).length}
@@ -54,7 +54,7 @@ window.Rewards=(()=>{
   c.drawImage(atlas,...rects[id],-w/2,-h/2,w,h);c.restore();return true
  }
  function loadout(g){
-  if(g<0)return '';
+  if(g<0||g>=4)return '';
   const s=state(user),n=tier(user,g),id=s.skin[g];
   if(id!=null)preload();
   const items=[names[id],n?names[8+g]+' Lv. '+n:''].filter(Boolean);
@@ -154,10 +154,10 @@ window.Rewards=(()=>{
    ${s.chest?'':`<div class="r-gift">${pic(14)}<div><b>Peti selamat datang</b><br>40 koin + 1 kristal</div><button class="r-btn" onclick="Rewards.act('gift')">Buka peti</button></div>`}
    <div class="r-notice" role="status">${msg}</div>
    <div class="r-tabs">${['Toko','Inventaris','Lencana'].map((v,i)=>`<button aria-pressed="${i===tab}" onclick="Rewards.select(${i})">${v}${i===2&&count?' <b>'+count+'</b>':''}</button>`).join('')}</div>
-   ${tab===2?`<div class="r-info">${badges(user).filter(b=>b[3]>=b[4]).length} / 12 lencana · Kombo ${s.combo} · Rekor ${s.best}</div>
+   ${tab===2?`<div class="r-info">${badges(user).filter(b=>b[3]>=b[4]).length} / ${badges(user).length} lencana · Kombo ${s.combo} · Rekor ${s.best}</div>
     <div class="r-grid">${badges(user).map(badge).join('')}</div>`:
    `${tab?`<div class="r-collection">${pic(15)} <b>${owned} / 12 barang</b><button onclick="Ocean.collection()">Akuarium · ${species(user)}/32 ${icon('right',16)}</button></div>`:''}
-   <div class="r-filters">${['Semua',...games].map((v,i)=>`<button aria-pressed="${filter===i-1}" onclick="Rewards.select(${tab},${i-1})">${v}</button>`).join('')}</div>
+   <div class="r-filters">${['Semua',...games.slice(0,4)].map((v,i)=>`<button aria-pressed="${filter===i-1}" onclick="Rewards.select(${tab},${i-1})">${v}</button>`).join('')}</div>
    ${list.length?`<div class="r-grid">${list.map(id=>card(id,w,s)).join('')}</div>`:
     `<div class="r-empty">${pic(15)}<h3>Belum ada barang${filter>=0?' untuk '+games[filter]:''}</h3><button class="r-btn" onclick="Rewards.select(0,${filter})">Pilih di toko</button></div>`}`}
   </section>`

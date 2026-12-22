@@ -13,16 +13,17 @@ const paths={
  star:'M12 2 15 8l7 1-5 5 1.3 7L12 18l-6.3 3L7 14 2 9l7-1Z',check:'m4 12 5 5 11-11'
 };
 function icon(k,size=21){return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" fill="${k==='play'?'currentColor':k==='star'?'#ffcb24':'none'}" stroke="${k==='star'?'#f49a06':'currentColor'}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`}
-const games=['Tank Angka','Pancing Pintar','Bom Labirin','Roket Bintang'];
-const descriptions=['Hindari ranjau dan kalahkan Titan di Green Valley.','Hindari sengatan dan koleksi 32 jenis ikan.','Ledakkan peti, hindari monster, dan bawa kristal ke portal.','Tembus pertahanan musuh dan taklukkan tiga bos galaksi.'];
+const games=['Tank Angka','Pancing Pintar','Bom Labirin','Roket Bintang','Tambang Kristal'];
+const descriptions=['Hindari ranjau dan kalahkan Titan di Green Valley.','Hindari sengatan dan koleksi 32 jenis ikan.','Ledakkan peti, hindari monster, dan bawa kristal ke portal.','Tembus pertahanan musuh dan taklukkan tiga bos galaksi.','Ambil dua kristal angka, jebak Rone, dan buka lift menuju permukaan.'];
 const avatars=['🐱','🐼','🐰','🦊','🐯','🐸','🐨','🦁','🐶','🐵','🦉','🐧'];
 const clean=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const fresh=(name='Petualang',av=0)=>({name,av,stats:Array.from({length:Study.names.length},()=>[0,0]),rounds:0,played:[0,0,0,0],perfect:0,level:0});
+const fresh=(name='Petualang',av=0)=>({name,av,stats:Array.from({length:Study.names.length},()=>[0,0]),rounds:0,played:[0,0,0,0,0],perfect:0,level:0});
 const key='mathoria-v1';
 let db={people:[fresh()],id:0,sound:true},current=0,ctx,session=null;
 function warn(){ $('#warning').textContent='Penyimpanan lokal tidak tersedia. Progres hanya berlaku selama halaman ini terbuka.' }
 try{let data=JSON.parse(localStorage.getItem(key));if(data?.people?.[data.id])db=data}catch{warn()}
 for(const profile of db.people){
+ while(profile.played.length<games.length)profile.played.push(0);
  while(profile.stats.length<Study.names.length)profile.stats.push([0,0])
 }
 let user=db.people[db.id];
@@ -82,6 +83,7 @@ function scrollToGames(){
  heading.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
 }
 function render(i){
+ window.Mine?.dispose();
  window.Tank?.dispose();
  window.Labyrinth?.dispose();
  window.Ocean?.dispose();
@@ -99,6 +101,7 @@ function achievements(){
  let total=user.stats.reduce((n,s)=>n+s[1],0);
  return `<h1>Prestasi ${clean(user.name)}</h1><p>${stars()} bintang dari ${total} soal · ${user.rounds} ronde selesai</p>
  ${Rewards.strip()}
+ ${user.mine?'<p class="tank-record">Tambang Kristal · '+user.mine.wins+' kemenangan · '+user.mine.gold+' koin diraih · Rekor '+user.mine.best+' bintang dari 9</p>':''}
  ${user.tank?'<p class="tank-record">Tank Angka · '+user.tank.wins+' kemenangan · '+user.tank.gold+' koin diraih · Rekor '+user.tank.best+' bintang dari 10</p>':''}
  ${user.labyrinth?'<p class="tank-record">Bom Labirin · '+user.labyrinth.wins+' kemenangan · '+user.labyrinth.gold+' koin diraih · Rekor '+user.labyrinth.best+' bintang dari 10</p>':''}
  ${user.orbit?'<p class="tank-record">Roket Bintang · '+user.orbit.wins+' kemenangan · '+user.orbit.gold+' koin diraih · Rekor '+user.orbit.best+' bintang dari 10</p>':''}
@@ -107,6 +110,7 @@ function achievements(){
  ${Study.ids.map(i=>{let name=Study.names[i],[n,m]=user.stats[i];return `<button onclick="setup(${i})">${name}<progress max="${m||1}" value="${n}"></progress>${icon('star',18)} ${n} / ${m} ${icon('right',16)}</button>`}).join('')}</div>`
 }
 function setup(t,g=-1,story=t===7&&g===-1){
+ if(g===4)return Mine.configure();
  if(g===0)return Tank.configure(t);
  if(g===1)return Ocean.configure(t);
  if(g===2)return Labyrinth.configure(t);

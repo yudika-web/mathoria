@@ -2,7 +2,7 @@
 
 [Mainkan Mathoria](https://yudika-web.github.io/mathoria/)
 
-**[Rencana empat mini game](RENCANA-GAME.md)** · [Coba enam contoh tantangan di Mathoria](https://yudika-web.github.io/mathoria/?v=640#rencana-game). Keempat arena baru masih berupa rancangan.
+**[Mainkan Tambang Kristal](https://yudika-web.github.io/mathoria/?v=650#tambang-kristal)** · [Rencana tiga arena berikutnya](RENCANA-GAME.md) · [Coba lima contoh tantangan](https://yudika-web.github.io/mathoria/?v=650#rencana-game).
 
 Mathoria adalah aplikasi numerasi berbahasa Indonesia untuk anak. Milo si kucing penyihir mengajak pemain berlatih lewat gambar, soal cerita, dan permainan singkat.
 
@@ -28,6 +28,7 @@ Mathoria adalah aplikasi numerasi berbahasa Indonesia untuk anak. Milo si kucing
 - **Tank Angka** – kemudikan tank di Green Valley dan hancurkan tiga perisai Titan.
 - **Pancing Pintar** – jelajahi empat perairan dan kumpulkan 32 jenis ikan di akuarium.
 - **Bom Labirin** – temukan kristal jawaban dan bawa ke portal di sepuluh ruang.
+- **Tambang Kristal** – temukan pasangan bilangan sambil menghindari robot dan gerobak di sembilan lantai.
 - **Roket Bintang** – terbang melewati empat wilayah, kalahkan tiga bos, dan pecahkan kode angka di tiap misi.
 
 ## Menjalankan aplikasi
@@ -125,7 +126,7 @@ Harga alat untuk level 1, 2, dan 3 berturut-turut 30, 60, dan 90 koin. Melepas a
 
 ## Kelas Ajaib Milo · V6.1
 
-Pilih **Belajar**, lalu pilih salah satu dari tiga belas topik. **Soal Cerita** dan **Latihan Campuran** memilih lima topik berbeda. Pilihan topik di empat mini game tetap memakai tujuh materi hitung.
+Pilih **Belajar**, lalu pilih salah satu dari tiga belas topik. **Soal Cerita** dan **Latihan Campuran** memilih lima topik berbeda. Empat mini game pertama memakai tujuh materi hitung. Tambang Kristal memakai penjumlahan, pengurangan dan perkalian.
 
 Pilih kartu topik di Beranda, Belajar, atau Hasil Belajar pada halaman Prestasi. Pilih salah satu kegiatan berikut.
 
@@ -169,3 +170,22 @@ Ketiga topik tersedia di Beranda, Belajar, Prestasi, Soal Cerita, dan Latihan Ca
 - **Persen** — ubah jumlah petak berwarna dan bandingkan dengan pecahan serta desimal. Pelajari persentase suatu jumlah dan harga setelah diskon.
 
 Hasil profil lama tetap tersimpan. Membaca materi dan mencoba alat peraga tidak mengubah nilai.
+
+## Tambang Kristal · V6.5
+
+Pilih **Mini Game → Tambang Kristal**. Coba latihan satu lantai dengan target 20 tanpa mengubah skor atau simpanan ekspedisi. Ekspedisi membawa Milo dari Gua Madu (jumlah) ke Danau Safir (selisih), lalu Jantung Lava (hasil kali). Setiap zona terdiri dari tiga lantai. Pilih satu operasi bila ingin berlatih operasi yang sama di semua zona. Tingkat soal terpisah dari kecepatan Rone.
+
+| Aksi | Komputer | HP |
+| --- | --- | --- |
+| Bergerak dan memanjat | Panah, WASD atau klik tujuan | Tahan tombol arah atau ketuk tujuan |
+| Bergelantungan | Bergerak mendatar di tali, tekan bawah untuk turun | Tombol kiri, kanan, bawah |
+| Menggali kiri atau kanan | Z atau X | Tombol Gali kiri atau kanan |
+| Mengaktifkan perisai 2,5 detik | Spasi | Perisai |
+| Mengembalikan kristal | 1 atau 2 | Ketuk angka di tas |
+| Jeda | P atau Esc | Jeda |
+
+Ambil dua kristal, lalu masuk ke lift. Gerak manual mengambil kristal yang dilewati. Ketukan tujuan hanya mengambil kristal di tempat tujuan. Untuk selisih, angka besar ditempatkan di kiri secara otomatis. Jika hasil belum sesuai, lift menunjukkan selisih terhadap target dan menawarkan pilihan kristal untuk dikembalikan.
+
+Rone mengejar melalui tangga. Gali tanah cokelat untuk menjebaknya selama tiga detik. Milo bisa jatuh melalui galian. Saat tanda seru muncul, jauhi rel. Lantai lanjut menghadirkan robot kedua yang memotong jalur Milo. Benturan mengurangi nyawa tanpa menghapus isi tas atau mengurangi nilai matematika. Nyawa terisi saat berganti zona. Jika habis, ulangi lantai yang sama.
+
+Setiap lift memberi empat koin tambang dan satu bintang jika pasangan pertama benar, atau dua koin setelah diperbaiki. Seperti biasa, bintang juga bernilai dua koin toko. Menyelesaikan sembilan lantai membuka lencana Penambang Ulung. Target, isi tas, hasil dan nomor lantai disimpan per profil di perangkat. Saat melanjutkan permainan, Milo dan para robot kembali ke posisi awal lantai.
