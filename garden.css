@@ -1,0 +1,81 @@
+.cover.g5:before{background-image:url(art/plans.webp);background-position:100% 16%}
+@media(min-width:721px){.games:has(.g5){grid-template-columns:repeat(3,minmax(0,1fr))}.games:has(.g5) .gameTitle{font-size:19px;padding:12px 15px}}
+@media(max-width:720px){.game .cover.g4,.game .cover.g5{aspect-ratio:1.36}}
+@media(min-width:700px){#rencana-game .plan-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+dialog:has(#garden-setup){width:min(455px,95vw);padding:20px}
+dialog:has(#garden-setup) h2{margin:0 32px 12px 0;font-size:24px}
+#garden-setup .cover{aspect-ratio:2.65;max-width:none}
+#garden-setup .cover b{position:absolute;bottom:9px;left:10px;border-radius:16px;padding:6px 10px;background:#063435eb;color:#fff4b0;font-size:12px}
+#garden-setup p{text-align:left;color:#4d4866;font-size:15px;margin:10px 0 15px}
+#garden-setup h4{margin:11px 0 6px}
+#garden-setup .levels span{padding:8px 3px}
+#garden-setup small{display:block;font-size:13px;margin:10px 0}
+#garden-setup .plain{background:var(--soft);color:#5831be}
+.gg-result{background:#dffaf4;color:#115277;border-radius:16px;padding:14px;text-align:center;font-size:clamp(16px,4vw,23px);font-weight:1000}
+.garden-game{
+ --key:clamp(46px,6.8dvh,62px);--gap:clamp(8px,1.6dvh,18px);
+ background:radial-gradient(ellipse at 30% 36%,#154962,transparent 60%),linear-gradient(125deg,#092c3b,#151535 75%);
+ height:100vh;height:100dvh;color:white;display:grid;position:fixed;inset:0;z-index:20;
+ grid-template:"top top" auto "board mission" minmax(0,1fr) "board msg" auto "board controls" minmax(0,1fr) / minmax(0,1fr) clamp(270px,26vw,345px);
+ user-select:none;-webkit-user-select:none;touch-action:none;gap:var(--gap);text-align:center;
+ padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))
+}
+.garden-game button{color:white;border:1px solid #ffffff26;background:linear-gradient(#3b506d,#263653);border-radius:14px;min-width:40px;min-height:40px;touch-action:none;box-shadow:0 3px #080e26}
+.garden-game button:active{background:#327b87;transform:translateY(2px)}
+.gg-top{grid-area:top;display:flex;align-items:center;gap:clamp(6px,1.4vw,22px);width:min(100%,1320px);margin:auto;font-size:19px}
+.gg-top div{text-align:left;line-height:1.22;margin-right:auto}
+.gg-top small{display:block;font-size:14px;color:#a8e8e0}
+.gg-top span{border-radius:19px;background:#00142780;font-weight:1000;padding:5px 13px;color:#ff96b5;white-space:nowrap}
+#gStars{color:#ffdf69}
+.gg-frame{grid-area:board;min-height:0;min-width:0;display:grid;grid-template:100% /100%;place-items:center;container-type:size}
+.gg-frame canvas{width:min(100cqw,122.22cqh,1188px);height:auto;border-radius:18px;cursor:crosshair;box-shadow:0 0 0 3px #51e6c94a,0 8px 25px #080d2a80}
+.gg-mission{grid-area:mission;align-self:end;background:linear-gradient(140deg,#1e4960,#233452);border-radius:22px;border:1px solid #87fff342;padding:19px 6px}
+#gRule{color:#90f9dd;font-weight:900}
+#gSum{font-size:clamp(25px,2.4vw,34px);font-weight:1000;margin:6px 0;color:#fff6c3}
+#gList{display:flex;gap:5px;justify-content:center}
+#gList span{min-width:32px;padding:5px;border-radius:10px;background:#0a223ac9;color:#a0bdce;font-size:16px;font-weight:1000}
+#gList .lit{background:linear-gradient(#ffe995,#ffbe3a);color:#4b2b05;box-shadow:inset 0 -3px #ca7028}
+#gList .next{box-shadow:inset 0 0 0 2px #5eeccc;color:#a2ffec}
+#gMsg{grid-area:msg;align-self:center;display:grid;place-items:center;color:#ccf5ff;min-height:3em;font-size:16px}
+.gg-controls{grid-area:controls;display:flex;align-items:center;justify-content:center;align-self:start;gap:14px}
+.gg-pad{display:grid;grid-template:repeat(2,var(--key))/repeat(3,var(--key));gap:5px}
+.gg-pad button{font:900 27px/1 system-ui}
+.gg-pad button:nth-child(1){grid-column:2}
+.gg-pad button:nth-child(2){grid-area:2/3}
+.gg-pad button:nth-child(3){grid-area:2/2}
+.gg-pad button:nth-child(4){grid-area:2/1}
+.gg-tools{display:grid;gap:6px}
+.gg-tools button{height:var(--key);width:95px;font-size:15px}
+#gShield{background:linear-gradient(145deg,#33eed7,#14c7a5);color:#073f44;box-shadow:0 3px #057d76}
+#gShield:disabled{background:#253d57;color:#b2eae5;box-shadow:0 3px #0e2139}
+@media(max-aspect-ratio:1/1),(max-width:680px) and (min-height:520px){
+ .garden-game{grid-template:"top" auto "mission" auto "board" minmax(0,1fr) "msg" auto "controls" auto/100%;padding-inline:8px;--gap:clamp(4px,1dvh,10px)}
+ .gg-mission{padding:7px 4px;width:min(100%,500px);justify-self:center;border-radius:16px}
+ #gSum{font-size:25px;margin:0}
+ #gList span{padding:3px 6px}
+ .gg-top{font-size:15px;gap:5px}.gg-top span{padding:4px 7px}.gg-top small{font-size:12px}
+ #gMsg{font-size:14px;min-height:2.8em}
+ .gg-controls{gap:clamp(15px,10vw,100px)}
+ .gg-frame canvas{border-radius:13px}
+}
+@media(max-width:370px),(max-height:640px){
+ .garden-game{--gap:5px;--key:43px}
+ .gg-top{font-size:14px;gap:4px}.gg-top span{padding:4px 6px}
+ .gg-top small{font-size:12px}
+ .gg-mission{padding:5px}
+ #gSum{font-size:21px;margin:0}
+ #gRule,#gMsg{font-size:13px}
+ #gList span{font-size:14px;padding:3px;min-width:27px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .garden-game{padding-block:4px 7px;grid-template-columns:minmax(0,1fr) 247px;--key:41px}
+ .gg-controls{gap:8px}
+ .gg-tools button{font-size:14px;width:88px}
+ .gg-mission{border-radius:12px}
+ #gMsg{min-height:2.6em}
+}
+@media(max-height:340px) and (orientation:landscape){
+ .garden-game{--gap:2px}
+ #gMsg{line-height:1.15;min-height:2.4em}
+ .gg-mission{padding:2px}
+}

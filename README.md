@@ -2,7 +2,7 @@
 
 [Mainkan Mathoria](https://yudika-web.github.io/mathoria/)
 
-**[Mainkan Tambang Kristal](https://yudika-web.github.io/mathoria/?v=651#tambang-kristal)** · [Rencana tiga arena berikutnya](RENCANA-GAME.md) · [Coba lima contoh tantangan](https://yudika-web.github.io/mathoria/?v=650#rencana-game).
+[**Mainkan Labirin Bintang**](https://yudika-web.github.io/mathoria/?v=660#labirin-bintang) · **[Mainkan Tambang Kristal](https://yudika-web.github.io/mathoria/?v=651#tambang-kristal)** · [Rencana dua arena berikutnya](RENCANA-GAME.md) · [Coba empat contoh tantangan](https://yudika-web.github.io/mathoria/?v=660#rencana-game).
 
 Mathoria adalah aplikasi numerasi berbahasa Indonesia untuk anak. Milo si kucing penyihir mengajak pemain berlatih lewat gambar, soal cerita, dan permainan singkat.
 
@@ -28,6 +28,7 @@ Mathoria adalah aplikasi numerasi berbahasa Indonesia untuk anak. Milo si kucing
 - **Tank Angka** – kemudikan tank di Green Valley dan hancurkan tiga perisai Titan.
 - **Pancing Pintar** – jelajahi empat perairan dan kumpulkan 32 jenis ikan di akuarium.
 - **Bom Labirin** – temukan kristal jawaban dan bawa ke portal di sepuluh ruang.
+- **Labirin Bintang** – susun deret angka dan antar Lumi ke gerbang taman.
 - **Tambang Kristal** – temukan pasangan bilangan sambil menghindari robot dan gerobak di sembilan lantai.
 - **Roket Bintang** – terbang melewati empat wilayah, kalahkan tiga bos, dan pecahkan kode angka di tiap misi.
 
@@ -189,3 +190,13 @@ Ambil dua kristal, lalu masuk ke lift. Gerak manual mengambil kristal yang dilew
 Rone mengejar melalui tangga. Gali tanah cokelat untuk menjebaknya selama tiga detik. Milo bisa jatuh melalui galian. Saat tanda seru muncul, jauhi rel. Lantai lanjut menghadirkan robot kedua yang memotong jalur Milo. Benturan mengurangi nyawa tanpa menghapus isi tas atau mengurangi nilai matematika. Nyawa terisi saat berganti zona. Jika habis, ulangi lantai yang sama.
 
 Setiap lift memberi empat koin tambang dan satu bintang jika pasangan pertama benar, atau dua koin setelah diperbaiki. Seperti biasa, bintang juga bernilai dua koin toko. Menyelesaikan sembilan lantai membuka lencana Penambang Ulung. Target, isi tas, hasil dan nomor lantai disimpan per profil di perangkat. Saat melanjutkan permainan, Milo dan para robot kembali ke posisi awal lantai.
+
+## Labirin Bintang · V6.6
+
+Buka **Mini Game → Labirin Bintang**. Coba latihan dengan deret 4, 8, 12, 16 tanpa mengubah progres atau pilih ekspedisi sembilan taman. Kebun Embun melatih penjumlahan berulang, Telaga Bulan melatih pengurangan, dan Taman Aurora memakai dua langkah tambah secara bergantian. Satu jenis pola juga bisa dipilih untuk seluruh ekspedisi.
+
+- Ketuk bintang untuk memilih angka. Lumi mengikuti jalur dan mengabaikan angka yang dilewati. Pada mode Santai, landak berhenti ketika Lumi tiba di bintang pilihan.
+- Geser jari, gunakan tombol arah atau WASD untuk berlari dan mengambil angka di sepanjang jalur. Belokan bisa disiapkan sebelum simpang. Terowongan ungu menghubungkan tepi kiri dan kanan.
+- Landak ungu mengejar. Mulai taman keempat, landak jingga mencoba menghadang. Waspadai pagar yang berkedip. Ambil bunga es untuk memperlambat landak selama empat detik. Tekan spasi atau Perisai untuk berlindung dua detik.
+- Setiap angka tepat menyalakan satu lentera. Urutan yang sudah benar tetap tersimpan jika jawaban keliru atau Lumi terkena landak. Perangkat menyimpan progres per profil. Saat melanjutkan, Lumi kembali ke posisi awal taman.
+- Datangi gerbang setelah semua lentera menyala. Deret tanpa kesalahan memberi satu bintang dan empat koin taman. Setelah koreksi, pemain mendapat dua koin taman. Satu taman dihitung sebagai satu soal penjumlahan atau pengurangan. Selesaikan sembilan taman untuk mendapat lencana Penjaga Taman.

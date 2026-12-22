@@ -2,12 +2,6 @@
 // Concept previews are independent of playable arenas, inventory and saved scores.
 window.Plans=(()=>{
  const games=[
-  {title:'Labirin Bintang',genre:'Kejar-kejaran',tag:'Pola bilangan',color:'#126254',tint:'#dcf8f0',
-   goal:'Pandu Lumi si kelinci melewati taman dan nyalakan bintang sesuai urutan.',
-   action:'Lumi terus berlari. Pilih belokan sebelum simpang, lewati terowongan, dan hindari dua landak. Satu mengejar dari belakang, satu lagi memotong jalan.',
-   obstacle:'Bintang yang tepat menyalakan lentera. Ambil bunga es untuk memperlambat landak, lalu capai gerbang saat semua lentera menyala.',
-   control:'Gunakan tombol arah atau geser jari untuk berbelok. Di HP juga tersedia tombol arah.',
-   samples:[{label:'Lentera',ask:'Mulai dari 4. Tambah 4 setiap kali. Pilih tiga bintang berikutnya secara berurutan.',tiles:[12,8,18,16],key:[8,12,16],ordered:true,hint:'Maju empat langkah dari angka terakhir.',win:'4 → 8 → 12 → 16. Gerbang taman terbuka!'}]},
   {title:'Menara Kristal',genre:'Tower defense',tag:'Perkalian & strategi',color:'#314daa',tint:'#e7edff',
    goal:'Bangun menara di tikungan untuk menjaga gerbang kastel dari serbuan monster jeli.',
    action:'Tempatkan menara panah, es, atau petir. Es memperlambat musuh, panah membidik satu target, dan petir menyambar satu kelompok.',
@@ -25,12 +19,12 @@ window.Plans=(()=>{
     {label:'Faktorisasi prima',ask:'Susun 24 dari perkalian bilangan prima. Pakai tiap batu paling banyak sekali.',tiles:[2,4,2,3,6,2],key:[2,2,2,3],hint:'4 dan 6 masih bisa dipecah. Gunakan tiga batu bernilai 2 dan satu batu bernilai 3.',win:'2 × 2 × 2 × 3 = 24. Milo sampai di bendera!'}
    ]}
  ];
- const art=i=>`<span class="plan-image plan-img-${i+1}" aria-hidden="true"></span>`;
+ const art=i=>`<span class="plan-image plan-img-${i+2}" aria-hidden="true"></span>`;
  const theme=g=>`--accent:${g.color};--pastel:${g.tint}`;
  function cards(){
   return `<section id="rencana-game" aria-labelledby="plan-heading">
    <h2 id="plan-heading"><span class="marker">${icon('star',25)}</span>Rencana Game</h2>
-   <p>Tiga arena ini masih dalam tahap rancangan. Buka kartunya untuk mencoba contoh tantangan.</p>
+   <p>Dua arena ini masih dalam tahap rancangan. Buka kartunya untuk mencoba contoh tantangan.</p>
    <div class="plan-cards">${games.map((g,i)=>`<button class="plan-card" style="${theme(g)}" aria-label="Lihat rencana ${g.title}" onclick="Plans.open(${i})">
      ${art(i)}<span class="plan-info"><small>${g.genre}</small><b>${g.title}</b><span>${g.tag}</span></span>
      <span class="plan-link">Lihat rencana ${icon('right',16)}</span>
@@ -80,7 +74,7 @@ window.Plans=(()=>{
    if(!ok){show(s.hint);return}
    used.push(k);
    if(used.length===s.key.length)show(s.win,true);
-   else show(next.join(s.ordered?' → ':i===2&&j===2?' × ':' · ')+'  ·  Pilih '+(s.key.length-used.length)+' lagi.')
+   else show(next.join(s.ordered?' → ':i===1&&j===2?' × ':' · ')+'  ·  Pilih '+(s.key.length-used.length)+' lagi.')
   });
   board.querySelector('.plan-reset').onclick=()=>{used=[];show();buttons[0].focus({preventScroll:true})};
   show()
