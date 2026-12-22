@@ -78,3 +78,4 @@ dialog:has(#mine-setup,.mine-panel) h2{margin:0 32px 12px 0;font-size:24px}
 @media(prefers-reduced-motion:reduce){.mine-game button{transition:none}}
 @media(min-width:701px) and (orientation:landscape) and (min-height:561px){.mine-arrows [data-move="-1"]{order:-1}}
 #mTrial{width:100%;min-height:42px;margin-top:7px;font-size:14px}
+dialog:has(.mine-panel) .x[hidden]{display:none!important}

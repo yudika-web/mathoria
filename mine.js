@@ -105,7 +105,7 @@ window.Mine=(()=>{
   function panel(title,content,actions,canResume=false){
    paused=true;reset();b.route=[];
    popup(title,`<div class="mine-panel">${content}${actions.map(([text],i)=>`<button data-action-m="${i}" class="wide ${i?'plain':'primary'}">${text}</button>`).join('')}</div>`);
-   const close=modal.querySelector('.x');close.hidden=!canResume;close.onclick=resume;
+   const close=modal.querySelector('.x');close.hidden=!canResume;close.onclick=canResume?resume:null;
    actions.forEach(([,fn],i)=>modal.querySelector('[data-action-m="'+i+'"]').onclick=fn);
    modal.scrollTop=0;modal.querySelector('[data-action-m]').focus({preventScroll:true})
   }

@@ -2,7 +2,7 @@
 
 [Mainkan Mathoria](https://yudika-web.github.io/mathoria/)
 
-**[Mainkan Tambang Kristal](https://yudika-web.github.io/mathoria/?v=650#tambang-kristal)** · [Rencana tiga arena berikutnya](RENCANA-GAME.md) · [Coba lima contoh tantangan](https://yudika-web.github.io/mathoria/?v=650#rencana-game).
+**[Mainkan Tambang Kristal](https://yudika-web.github.io/mathoria/?v=651#tambang-kristal)** · [Rencana tiga arena berikutnya](RENCANA-GAME.md) · [Coba lima contoh tantangan](https://yudika-web.github.io/mathoria/?v=650#rencana-game).
 
 Mathoria adalah aplikasi numerasi berbahasa Indonesia untuk anak. Milo si kucing penyihir mengajak pemain berlatih lewat gambar, soal cerita, dan permainan singkat.
 

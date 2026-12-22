@@ -2,7 +2,7 @@
 
 [**Buka kartu dan coba tantangannya**](https://yudika-web.github.io/mathoria/?v=650#rencana-game)
 
-**Status V6.5** — [Tambang Kristal sudah bisa dimainkan](https://yudika-web.github.io/mathoria/?v=650#tambang-kristal). Baca [panduan dan aturan aktual](README.md#tambang-kristal--v65). Dokumen ini menyimpan rancangan awal. Labirin Bintang, Menara Kristal dan Lompat Angka masih berupa rencana dengan lima contoh interaktif tanpa skor.
+**Status V6.5** — [Tambang Kristal sudah bisa dimainkan](https://yudika-web.github.io/mathoria/?v=651#tambang-kristal). Baca [panduan dan aturan aktual](README.md#tambang-kristal--v65). Dokumen ini menyimpan rancangan awal. Labirin Bintang, Menara Kristal dan Lompat Angka masih berupa rencana dengan lima contoh interaktif tanpa skor.
 
 ![Empat konsep arena Mathoria](art/plans.webp)
 
